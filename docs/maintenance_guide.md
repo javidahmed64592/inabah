@@ -165,7 +165,12 @@ npm test
 
 # Run the tests again whenever a file changes
 npm run test:watch
+
+# Check the content files (also part of npm test)
+npm run validate:content
 ```
+
+Prettier uses its default style (`.prettierrc`); editors that format with Prettier pick it up from there.
 
 Tests live in `__tests__/` and are named `*-test.tsx`. They aren't put in `src/app/`, because every file there becomes a screen.
 
@@ -177,11 +182,29 @@ The database's version is kept in `PRAGMA user_version`. To change its tables, a
 
 To check on a phone that data survives a restart, change the theme in Settings and, in a development build, tick the sample line in Settings → "Developer: check saved data". Then close the app fully and open it again.
 
-Prettier uses its default style (`.prettierrc`); editors that format with Prettier pick it up from there.
+## Content
+
+Religious content is in JSON files in `src/content/`, never in components. Their shape is defined in `src/content/schema.ts`, which the TypeScript types also come from:
+
+- **Lines** (`lines.json`): the words said in the prayer or a guide. Each has an `id`, its `arabic`, `transliteration` and English `meaning`, and the `source` of the Arabic. A line from a hadith also has its `grading` and who graded it.
+- **Prayers** (`prayers/<school>.json`): each prayer is an ordered list of steps, each with its rakah, position (`standing`, `bowing`, `prostrating` or `sitting`), title, instruction and the lines said in it. A line in a step can have a `repeat` count and a `cue`, such as "as you bow".
+- **Guides** (`guides/<school>.json`): ordered steps for something done around the prayer, such as wudu.
+
+Prayers and guides are keyed by school: each file is for one school, named after it, so another school is a new file, not new code.
+
+Every text that can be wrong on its own (Arabic, transliteration, meaning, instruction and cue) is an object with its own review status, because the Arabic may be approved while its transliteration is still a draft:
+
+```json
+{ "text": "…", "status": "draft" }
+```
+
+Only the owner changes a status to `reviewed`, after a named reviewer approves the text, and then adds who and when: `"reviewedBy": "…", "reviewedOn": "2027-01-15"`. A text taken from somewhere other than its item's source has its own `source`. A source has a `type` (`quran`, `hadith` or `scholarly`), `name`, an https `url` and a `reference`, such as `2:255`.
+
+A new file must be listed in `src/content/index.ts`. `npm run validate:content` (and CI's "Validate content" step) checks every file with `validateContent()` in `src/content/validate.ts`, and fails on a missing source, an invalid status, an unknown field, an id used twice, a line id that doesn't exist, a file whose school doesn't match its name, or a file that isn't listed. Each problem names the file and where in it. `src/content/samples/` holds content used only to check rendering, and isn't checked.
 
 ## CI
 
-`.github/workflows/ci.yml` runs on every pull request and on pushes to `main`. It installs the dependencies with `npm ci`, then runs the type check, lint, format check and tests as separate steps, so a failed run shows which one failed.
+`.github/workflows/ci.yml` runs on every pull request and on pushes to `main`. It installs the dependencies with `npm ci`, then runs the type check, lint, format check, content check and tests as separate steps, so a failed run shows which one failed.
 
 ## Project Layout
 
@@ -195,7 +218,7 @@ inabah/
 ├── docs/               # This guide
 ├── src/app/            # Screens: each file is a screen (Expo Router), _layout.tsx wraps them
 ├── src/components/     # Shared components
-├── src/content/        # Religious content in data files, each item with its source
+├── src/content/        # Religious content in JSON files, its schema and its validator
 ├── src/storage/        # The on-device database: opening it, migrations, reading and writing data
 ├── src/theme/          # Colours and fonts
 └── test-utils/         # Helpers for tests

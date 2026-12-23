@@ -1,5 +1,6 @@
-// The parts of Node's built-in SQLite (Node 22.13 and later) that the tests
-// use. Declared here so Node's types don't leak into the app's code.
+// The parts of Node's built-in modules that the tests use, such as SQLite
+// (Node 22.13 and later). Declared here so Node's types don't leak into the
+// app's code.
 declare module "node:sqlite" {
   type Value = string | number | bigint | null | Uint8Array;
 
@@ -19,6 +20,10 @@ declare module "node:sqlite" {
 
 declare module "node:fs" {
   export function mkdtempSync(prefix: string): string;
+  export function readdirSync(
+    path: string,
+    options: { recursive: true },
+  ): string[];
   export function rmSync(
     path: string,
     options: { recursive: boolean; force: boolean },

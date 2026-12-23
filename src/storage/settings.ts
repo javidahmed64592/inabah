@@ -1,9 +1,11 @@
+import { schools, type School } from "@/content/schools";
+
 import type { Db } from "./db";
 
 /** Every setting, with the values it can take. */
 export type Settings = {
   /** The school of law the guidance follows. Only Hanafi so far. */
-  school: "hanafi";
+  school: School;
   /** Light or dark, or follow the system. */
   theme: "system" | "light" | "dark";
 };
@@ -17,7 +19,7 @@ export const defaultSettings: Settings = {
 };
 
 const allowedValues: { [K in SettingKey]: readonly Settings[K][] } = {
-  school: ["hanafi"],
+  school: schools,
   theme: ["system", "light", "dark"],
 };
 
