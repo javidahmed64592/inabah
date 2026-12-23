@@ -5,28 +5,25 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { getKnownLines, setLineKnown } from "@/storage/known-lines";
 import { databaseVersion } from "@/storage/migrations";
-import { getSettings, setSetting, type Settings } from "@/storage/settings";
 import type { Db } from "@/storage/db";
 import { useDb } from "@/storage/storage-provider";
 import { useColors } from "@/theme/use-colors";
 
 const SAMPLE_LINE = "storage-check-sample";
-const THEMES: Settings["theme"][] = ["system", "light", "dark"];
 
-type Saved = { version: number; theme: Settings["theme"]; known: boolean };
+type Saved = { version: number; known: boolean };
 
 async function readSaved(db: Db): Promise<Saved> {
-  const [version, settings, known] = await Promise.all([
+  const [version, known] = await Promise.all([
     databaseVersion(db),
-    getSettings(db),
     getKnownLines(db),
   ]);
-  return { version, theme: settings.theme, known: known.has(SAMPLE_LINE) };
+  return { version, known: known.has(SAMPLE_LINE) };
 }
 
-// For developers: changes saved data, to check it is still there after the
-// app is closed and opened again. Only in development builds. The theme
-// setting is saved but not used yet.
+// For developers: shows the database's version and ticks a sample line, to
+// check saved data is still there after the app is closed and opened again.
+// Only in development builds. Settings are checked on the Settings screen.
 export default function StorageCheckScreen() {
   const db = useDb();
   const colors = useColors();
@@ -44,7 +41,6 @@ export default function StorageCheckScreen() {
     return null;
   }
 
-  const nextTheme = THEMES[(THEMES.indexOf(saved.theme) + 1) % THEMES.length];
   const text = [styles.text, { color: colors.text }];
   const button = [styles.button, { borderColor: colors.primary }];
   const buttonText = [styles.text, { color: colors.primary }];
@@ -58,17 +54,6 @@ export default function StorageCheckScreen() {
       ]}
     >
       <Text style={text}>Database version: {saved.version}</Text>
-      <Text style={text}>Theme setting: {saved.theme}</Text>
-      <Pressable
-        accessibilityRole="button"
-        onPress={async () => {
-          await setSetting(db, "theme", nextTheme);
-          setSaved(await readSaved(db));
-        }}
-        style={button}
-      >
-        <Text style={buttonText}>Save theme as {nextTheme}</Text>
-      </Pressable>
       <Text style={text}>
         Sample line: {saved.known ? "known" : "not known"}
       </Text>

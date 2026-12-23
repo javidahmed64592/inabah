@@ -4,6 +4,7 @@ import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { useCallback, useEffect, useState } from "react";
 
+import { SettingsProvider } from "@/storage/settings-provider";
 import { StorageProvider } from "@/storage/storage-provider";
 import { colors } from "@/theme/colors";
 import { appFonts } from "@/theme/fonts";
@@ -37,41 +38,46 @@ const navigationThemes = {
 };
 
 export default function RootLayout() {
-  const scheme = useScheme();
   const [fontsLoaded, fontError] = useFonts(appFonts);
   const fontsSettled = fontsLoaded || fontError != null;
-  const [storageSettled, setStorageSettled] = useState(false);
-  const onStorageSettled = useCallback(() => setStorageSettled(true), []);
+  const [dataSettled, setDataSettled] = useState(false);
+  const onDataSettled = useCallback(() => setDataSettled(true), []);
 
   // Keep the splash screen up until the Arabic font is ready, so Arabic text
-  // never shows in a fallback font first, and the saved data is open. If the
-  // font fails to load, carry on without it.
+  // never shows in a fallback font first, and the saved settings are applied,
+  // so the app never shows in the wrong theme first. If the font fails to
+  // load, carry on without it; if the saved data can't be opened, show why.
   useEffect(() => {
-    if (fontsSettled && storageSettled) {
+    if (fontsSettled && dataSettled) {
       SplashScreen.hideAsync();
     }
-  }, [fontsSettled, storageSettled]);
+  }, [fontsSettled, dataSettled]);
 
   if (!fontsSettled) {
     return null;
   }
 
   return (
-    <ThemeProvider value={navigationThemes[scheme]}>
-      <StorageProvider onSettled={onStorageSettled}>
-        <Stack>
-          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-          <Stack.Screen
-            name="arabic-check"
-            options={{ title: "Arabic text" }}
-          />
-          <Stack.Screen
-            name="storage-check"
-            options={{ title: "Saved data" }}
-          />
-        </Stack>
+    <>
+      <StorageProvider onFailed={onDataSettled}>
+        <SettingsProvider onLoaded={onDataSettled}>
+          <Navigation />
+        </SettingsProvider>
       </StorageProvider>
       <StatusBar style="auto" />
+    </>
+  );
+}
+
+function Navigation() {
+  const scheme = useScheme();
+  return (
+    <ThemeProvider value={navigationThemes[scheme]}>
+      <Stack>
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="arabic-check" options={{ title: "Arabic text" }} />
+        <Stack.Screen name="storage-check" options={{ title: "Saved data" }} />
+      </Stack>
     </ThemeProvider>
   );
 }

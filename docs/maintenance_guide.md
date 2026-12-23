@@ -175,7 +175,7 @@ Storage tests use real SQLite: `openNodeDb()` in `test-utils/node-db.ts` gives t
 
 The database's version is kept in `PRAGMA user_version`. To change its tables, add a migration to the end of the list in `src/storage/migrations.ts`, numbered one after the last, and never change one that has been released: phones that already ran it won't run it again. Each migration runs in a transaction with the version change, so if it fails, the database stays at the old version with its data. Add a test that makes a database at the previous version, puts data in it, upgrades it and checks the data is still there. A phone with a database from a newer version of the app than the one installed shows an error instead of opening it.
 
-To check on a phone that data survives a restart, open Settings → "Developer: check saved data" in a development build, change the theme and tick the sample line, then close the app fully and open it again.
+To check on a phone that data survives a restart, change the theme in Settings and, in a development build, tick the sample line in Settings → "Developer: check saved data". Then close the app fully and open it again.
 
 Prettier uses its default style (`.prettierrc`); editors that format with Prettier pick it up from there.
 
