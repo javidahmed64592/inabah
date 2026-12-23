@@ -4,7 +4,10 @@ How to set up a development environment for Inabah, run the app on a phone, and 
 The [README](../README.md) is for the app's users, so technical details like these belong here: keep this guide up to date as the project changes.
 
 Inabah is built with [Expo](https://docs.expo.dev/) (SDK 58), React Native and TypeScript.
-While developing, the app runs on your phone in **Expo Go**, an app that loads the project straight from your computer over your home network, with no build needed.
+There are two ways to run it on a phone while developing:
+
+- **Expo Go**, an app from the store that loads the project straight from your computer over your home network. No build is needed, but it only has Expo's own native modules.
+- **A development build**: Inabah's own version of Expo Go, built on your computer and installed over USB (see [Android Builds](#android-builds)). It works the same way, reloading as you save, and also has any native libraries the app adds. Use it once the app needs a native library that Expo Go lacks.
 
 ## Requirements
 
@@ -12,7 +15,7 @@ While developing, the app runs on your phone in **Expo Go**, an app that loads t
 - [Git](https://git-scm.com/).
 - An Android or iOS phone with [Expo Go](https://expo.dev/go) installed, on the same network as your computer. Expo Go must support SDK 58: if it says the project's SDK isn't supported, install the matching version from https://expo.dev/go.
 
-Android Studio, a JDK and Xcode are not needed to run the app in Expo Go.
+Android Studio, a JDK and Xcode are not needed to run the app in Expo Go. Building for Android needs more; see [Android Builds](#android-builds).
 
 ## Running
 
@@ -24,7 +27,7 @@ npm start
 ```
 
 `npm start` starts the Expo development server (Metro, on port 8081) and prints a QR code.
-Scan it with Expo Go on Android, or with the Camera app on iOS.
+It opens the app in the development build if one is installed. To use Expo Go instead, press `s` in the terminal to switch, then scan the QR code with Expo Go on Android, or with the Camera app on iOS.
 The first load takes a few seconds while the app is bundled; after that, saving a file reloads the app on the phone.
 
 In the terminal running `npm start`, press `r` to reload the app and `m` to open the developer menu on the phone (shaking the phone opens it too). Press `Ctrl+C` to stop the server.
@@ -46,6 +49,96 @@ In the terminal running `npm start`, press `r` to reload the app and `m` to open
   ```
 
 - **Still no connection** (a guest network, or a router that keeps devices apart): use Expo's tunnel, which goes through the internet instead of your home network: `npx expo start --tunnel`. It is slower, and if it stops at the tunnel step, a DNS filter on your network may be blocking Expo's tunnel service.
+
+## Android Builds
+
+Builds are made on your own computer: no Expo account is needed. Building for iOS needs a Mac and isn't set up yet.
+
+### Setting Up the Computer
+
+These steps are for CachyOS and other Arch-based distributions; package names differ elsewhere, but the parts are the same.
+
+1. **JDK 17**, which Expo SDK 58 needs:
+
+   ```sh
+   sudo pacman -S --needed jdk17-openjdk
+   ```
+
+   `java -version` should show 17. If you have other JDKs, `archlinux-java status` shows the default.
+
+2. **Android Studio**, from the AUR with an AUR helper such as `yay` (or `paru`), or the tarball from https://developer.android.com/studio:
+
+   ```sh
+   yay -S android-studio
+   ```
+
+   Open it once and run its setup wizard with the **Standard** options, which installs the Android SDK in `~/Android/Sdk`. Then, in **More Actions → SDK Manager** (tick **Show Package Details**), install **Android SDK Platform 37** (under Android 17.0) and, in **SDK Tools**, **Android SDK Build-Tools** and **Android SDK Platform-Tools**. Android Studio isn't needed open after this. The first build downloads the NDK, CMake and other tools it needs by itself.
+
+3. **Environment variables**, in `~/.bashrc` (or your shell's config), then open a new terminal:
+
+   ```sh
+   export ANDROID_HOME=$HOME/Android/Sdk
+   export PATH=$PATH:$ANDROID_HOME/emulator
+   export PATH=$PATH:$ANDROID_HOME/platform-tools
+   ```
+
+4. **The phone**: in **Settings → About phone** (on Samsung, **Software information**), tap **Build number** seven times to turn on **Developer options**, then turn on **USB debugging** there. Plug the phone in and accept the "Allow USB debugging?" prompt. `adb devices` should list it as `device`. If it says `no permissions`, install `android-udev` and plug it in again.
+
+### Development Build
+
+With the phone plugged in:
+
+```sh
+npm run android
+```
+
+This generates the native `android/` folder, builds the app, installs it on the phone, opens it and starts the development server.
+The first build takes about 10 minutes, since Gradle downloads itself and the Android tools; later ones are much quicker. If the phone is locked when it finishes, unlock it and open **Inabah**.
+
+After that, `npm start` is enough day to day: the development build on the phone connects to it, and saving a file reloads the app.
+Build again (`npm run android`) only after adding a library with native code, changing `app.json`, or upgrading the Expo SDK. If a build behaves oddly after such a change, run `npx expo prebuild --clean` first to make `android/` again from scratch.
+
+### Release APK
+
+A release APK is a standalone app that doesn't need the development server, for testers to install.
+Android only installs an update over an app signed with the same key, so release builds are signed with an **upload key** that stays on your computer and out of the repository.
+
+Create the key once:
+
+```sh
+mkdir -p ~/.keystores && chmod 700 ~/.keystores
+keytool -genkeypair -v -keystore ~/.keystores/inabah-upload.jks -alias inabah-upload -keyalg RSA -keysize 2048 -validity 10000
+```
+
+It asks for a password, then for the certificate's details: your name is enough, and the rest can be left blank. Then add the key to `~/.gradle/gradle.properties` (create it if it doesn't exist), using the full path and the same password for both:
+
+```properties
+INABAH_UPLOAD_STORE_FILE=/home/<you>/.keystores/inabah-upload.jks
+INABAH_UPLOAD_KEY_ALIAS=inabah-upload
+INABAH_UPLOAD_STORE_PASSWORD=<password>
+INABAH_UPLOAD_KEY_PASSWORD=<password>
+```
+
+and make that file private with `chmod 600 ~/.gradle/gradle.properties`.
+**Back up the `.jks` file and its password**: without them, testers have to uninstall the app before they can install a newer version.
+
+Build the APK:
+
+```sh
+npm run build:apk
+```
+
+It's written to `android/app/build/outputs/apk/release/app-release.apk`.
+The config plugin `plugins/with-android-release-signing.js` makes release builds use the upload key whenever those properties are set; without them, they are signed with Expo's shared debug key, which is fine for trying a release build yourself but not for sharing.
+To check which key signed an APK:
+
+```sh
+$ANDROID_HOME/build-tools/37.0.0/apksigner verify --print-certs android/app/build/outputs/apk/release/app-release.apk
+```
+
+The certificate should show your name, not `CN=Android Debug`.
+
+The development build and the release APK have the same application ID but different keys, so one has to be uninstalled before the other can be installed on the same phone.
 
 ## Testing, Linting and Formatting
 
@@ -90,8 +183,9 @@ inabah/
 ├── __tests__/          # Tests (*-test.tsx)
 ├── app.json            # App name, version, identifiers, icons and Expo plugins
 ├── assets/images/      # App icon and splash image
+├── plugins/            # Expo config plugins, which change the generated native projects
 ├── docs/               # This guide
 └── src/app/            # Screens: each file is a screen (Expo Router), _layout.tsx wraps them
 ```
 
-The `android/` and `ios/` folders are generated by Expo when a native build is made, and are not committed.
+The `android/` and `ios/` folders are generated by Expo when a native build is made, and are not committed: change native settings in `app.json` or a config plugin, never in `android/` itself.
