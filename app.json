@@ -31,7 +31,8 @@
           "imageWidth": 76
         }
       ],
-      "./plugins/with-android-release-signing"
+      "./plugins/with-android-release-signing",
+      "expo-sqlite"
     ],
     "experiments": {
       "typedRoutes": true,

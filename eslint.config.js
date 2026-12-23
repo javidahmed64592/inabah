@@ -11,6 +11,8 @@ module.exports = defineConfig([
       "dist/*",
       "coverage/*",
       ".expo/*",
+      // Another tool's files on the owner's computer, ignored by git.
+      ".github/modernize/*",
       "expo-env.d.ts",
       "android/*",
       "ios/*",
