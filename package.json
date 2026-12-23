@@ -17,7 +17,8 @@
     "test": "jest",
     "validate:content": "jest content-files",
     "test:watch": "jest --watchAll",
-    "build:apk": "expo prebuild --platform android && cd android && ./gradlew assembleRelease"
+    "build:apk": "expo prebuild --platform android && cd android && ./gradlew assembleRelease -PinabahTestBuild",
+    "check:release-content": "node scripts/check-release-content.js"
   },
   "jest": {
     "preset": "jest-expo"

@@ -7,6 +7,11 @@ module.exports = defineConfig([
   expoConfig,
   eslintPluginPrettierRecommended,
   {
+    // Scripts run in Node, from npm scripts and the Android build.
+    files: ["scripts/**/*.js"],
+    languageOptions: { globals: { __dirname: "readonly" } },
+  },
+  {
     ignores: [
       "dist/*",
       "coverage/*",

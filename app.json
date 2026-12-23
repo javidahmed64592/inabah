@@ -32,6 +32,7 @@
         }
       ],
       "./plugins/with-android-release-signing",
+      "./plugins/with-release-content-check",
       "expo-sqlite"
     ],
     "experiments": {
