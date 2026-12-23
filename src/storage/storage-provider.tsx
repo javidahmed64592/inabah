@@ -21,8 +21,11 @@ const StorageContext = createContext<Db | null>(null);
 
 type Props = {
   children: ReactNode;
-  /** Called once the database is open, or has failed to open. */
-  onSettled?: () => void;
+  /**
+   * Called if the database can't be opened, when the app shows the error
+   * instead of its screens.
+   */
+  onFailed?: () => void;
   /** Opens the database; tests pass their own. */
   open?: () => Promise<Db>;
 };
@@ -34,7 +37,7 @@ type Props = {
  */
 export function StorageProvider({
   children,
-  onSettled,
+  onFailed,
   open = openAppDatabase,
 }: Props) {
   const [state, setState] = useState<State>({ status: "opening" });
@@ -55,8 +58,8 @@ export function StorageProvider({
   }, [open]);
 
   useEffect(() => {
-    if (state.status !== "opening") onSettled?.();
-  }, [state.status, onSettled]);
+    if (state.status === "failed") onFailed?.();
+  }, [state.status, onFailed]);
 
   if (state.status === "opening") return null;
   if (state.status === "failed") return <StorageError error={state.error} />;

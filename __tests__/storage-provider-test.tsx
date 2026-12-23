@@ -20,22 +20,22 @@ async function openMigrated(): Promise<Db> {
 
 describe("<StorageProvider />", () => {
   test("shows the app once the database is open", async () => {
-    const onSettled = jest.fn();
+    const onFailed = jest.fn();
     await render(
-      <StorageProvider open={openMigrated} onSettled={onSettled}>
+      <StorageProvider open={openMigrated} onFailed={onFailed}>
         <ShowsDb />
       </StorageProvider>,
     );
 
     expect(await screen.findByText("has the database")).toBeOnTheScreen();
-    expect(onSettled).toHaveBeenCalledTimes(1);
+    expect(onFailed).not.toHaveBeenCalled();
   });
 
   test("says the data couldn't be opened, and that nothing was deleted", async () => {
-    const onSettled = jest.fn();
+    const onFailed = jest.fn();
     const failing = () => Promise.reject(new Error("migration 2 failed"));
     await render(
-      <StorageProvider open={failing} onSettled={onSettled}>
+      <StorageProvider open={failing} onFailed={onFailed}>
         <ShowsDb />
       </StorageProvider>,
     );
@@ -47,7 +47,7 @@ describe("<StorageProvider />", () => {
     ).toBeOnTheScreen();
     expect(screen.getByText(/Nothing has been deleted/)).toBeOnTheScreen();
     expect(screen.queryByText("has the database")).toBeNull();
-    expect(onSettled).toHaveBeenCalledTimes(1);
+    expect(onFailed).toHaveBeenCalledTimes(1);
   });
 
   test("useDb needs a provider", async () => {
