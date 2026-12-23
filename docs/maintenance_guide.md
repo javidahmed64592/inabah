@@ -92,11 +92,11 @@ With the phone plugged in:
 npm run android
 ```
 
-This generates the native `android/` folder, builds the app, installs it on the phone, opens it and starts the development server.
+This makes the native `android/` folder again from `app.json` and the config plugins (`npx expo prebuild`), builds the app, installs it on the phone, opens it and starts the development server.
 The first build takes about 10 minutes, since Gradle downloads itself and the Android tools; later ones are much quicker. If the phone is locked when it finishes, unlock it and open **Inabah**.
 
 After that, `npm start` is enough day to day: the development build on the phone connects to it, and saving a file reloads the app.
-Build again (`npm run android`) only after adding a library with native code, changing `app.json`, or upgrading the Expo SDK. If a build behaves oddly after such a change, run `npx expo prebuild --clean` first to make `android/` again from scratch.
+Build again (`npm run android`) only after adding a library with native code, changing `app.json`, or upgrading the Expo SDK; with Gradle's downloads cached, this takes about a minute. Always build with `npm run android` rather than `npx expo run:android` on its own: that only makes `android/` when the folder is missing, so changes to `app.json` would be left out.
 
 ### Release APK
 

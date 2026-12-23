@@ -22,8 +22,11 @@ The owner is a developer, not a religious authority, so religious content is sou
 
 Keep this section true: update it in the same change that adds or changes a part of the app.
 
-- **Start screen** (`src/app/index.tsx`): shows the name Inabah. It is the only screen so far.
-- Not built yet: Learn to Pray (the practice screen, follow-along, help levels, the words of the prayer, wudu and sources), prayer times, Qibla, settings, and the personal collection.
+- **Tabs** (`src/app/(tabs)/`): Learn to Pray (`index`), Prayer Times, Qibla and Settings, using Expo Router's native tabs. Each shows its title and a line saying what will be there; none has its feature yet. Labels always show; when the system font size would cut them off, "Learn to Pray" and "Prayer Times" become "Learn" and "Times" (`src/components/tab-labels.ts`). Android's tab bar holds at most five tabs.
+- **Theme** (`src/theme/`): light and dark colours that follow the system setting (turquoise main colour, cobalt accent, red for the prayer mat). Screens get them from `useColors()`; never hard-code a colour.
+- **Arabic** (`src/components/arabic-text.tsx`): `ArabicText` shows Arabic right to left in Amiri Quran, with a line height of about twice the font size so marks aren't clipped. The font is loaded behind the splash screen in `src/app/_layout.tsx`. Use `ArabicText` for all Arabic.
+- **Arabic check** (`src/app/arabic-check.tsx`): development builds only, linked from Settings. Shows Qur'an 2:255 from `src/content/samples/arabic-check.json` at two sizes, to check rendering.
+- Not built yet: Learn to Pray's content (the practice screen, follow-along, help levels, the words of the prayer, wudu and sources), prayer times, Qibla, settings, and the personal collection.
 
 ## Where to Look
 
@@ -34,7 +37,9 @@ Keep this section true: update it in the same change that adds or changes a part
 
 ## Layout
 
-- `src/app/`: screens. Every file here becomes a route (Expo Router); `_layout.tsx` wraps the screens in it. Keep components, hooks and other code that isn't a screen outside this folder.
+- `src/app/`: screens. Every file here becomes a route (Expo Router); `_layout.tsx` wraps the screens in it. `(tabs)/` holds the tabs. Keep components, hooks and other code that isn't a screen outside this folder.
+- `src/components/`, `src/theme/`: shared components, and the colours and fonts.
+- `src/content/`: religious content in data files, each item with its source and review status. `samples/` holds content used only to check rendering.
 - `__tests__/`: tests, named `*-test.tsx`. Not in `src/app/`, for the reason above.
 - `assets/images/`: the app icon and splash image (placeholders from Expo's template for now).
 - `plugins/`: Expo config plugins, which change the generated native projects. `with-android-release-signing.js` signs release builds with the upload key named in `~/.gradle/gradle.properties`.
@@ -49,7 +54,7 @@ Keep this section true: update it in the same change that adds or changes a part
 ```sh
 npm install          # install dependencies
 npm start            # start the dev server; the development build (or Expo Go) on the phone connects to it
-npm run android      # build the development build, install it on the USB-connected phone and start the dev server
+npm run android      # regenerate android/, build the development build, install it on the USB-connected phone, start the dev server
 npm run build:apk    # build a release APK, signed with the upload key, in android/app/build/outputs/apk/release/
 npm run check        # every check below; all must pass before a PR (CI runs them too)
 npm run typecheck    # tsc --noEmit
