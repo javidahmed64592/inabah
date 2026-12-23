@@ -29,6 +29,7 @@ Keep this section true: update it in the same change that adds or changes a part
 - **Storage** (`src/storage/`): one SQLite database on the device (`inabah.db`, expo-sqlite), opened behind the splash screen by `StorageProvider` in `src/app/_layout.tsx`; if it can't be opened, a screen says so and nothing is deleted. Screens get it from `useDb()` and read and write it only through the functions in `src/storage/` (settings and known lines so far), never with SQL of their own. The schema changes only through numbered migrations in `src/storage/migrations.ts`, each run in a transaction with `PRAGMA user_version`, so a failed migration leaves the old data as it was.
 - **Settings** (`src/app/(tabs)/settings.tsx`, `src/storage/settings-provider.tsx`): the school of law (only Hanafi, with a note that others will follow) and the theme, as lists of choices (`src/components/choice-list.tsx`). `SettingsProvider` loads them behind the splash screen and applies the theme with `Appearance.setColorScheme`, so the app, including the native tab bar, never shows in the wrong theme first. Screens read settings with `useSettings()` and change them with its `changeSetting`, which saves the change and shows it on every screen straight away; never call `setSetting` from a screen. A new setting goes in `src/storage/settings.ts` with its default and allowed values.
 - **Saved data check** (`src/app/storage-check.tsx`): development builds only, linked from Settings. Shows the database version and ticks a sample line, to check it is still there after the app restarts.
+- **Content** (`src/content/`): lines (`lines.json`), prayers (`prayers/<school>.json`) and guides (`guides/<school>.json`) in JSON, listed in `src/content/index.ts`. Their shape is a zod schema in `src/content/schema.ts`, which the types come from; zod is a dev dependency, so the app imports only types from it (`import type`). `validateContent()` in `src/content/validate.ts` checks every file in CI (`npm run validate:content`). The files are empty so far. The list of schools is in `src/content/schools.ts`, which settings use too.
 - Not built yet: Learn to Pray's content (the practice screen, follow-along, help levels, the words of the prayer, wudu and sources), prayer times, Qibla, and the personal collection.
 
 ## Where to Look
@@ -42,7 +43,7 @@ Keep this section true: update it in the same change that adds or changes a part
 
 - `src/app/`: screens. Every file here becomes a route (Expo Router); `_layout.tsx` wraps the screens in it. `(tabs)/` holds the tabs. Keep components, hooks and other code that isn't a screen outside this folder.
 - `src/components/`, `src/theme/`: shared components, and the colours and fonts.
-- `src/content/`: religious content in data files, each item with its source and review status. `samples/` holds content used only to check rendering.
+- `src/content/`: religious content in JSON files, with its schema and validator. `samples/` holds content used only to check rendering, and isn't validated.
 - `src/storage/`: the on-device database: opening it, migrations, and the functions that read and write each kind of data.
 - `__tests__/`: tests, named `*-test.tsx`. Not in `src/app/`, for the reason above.
 - `test-utils/`: helpers for tests, such as `openNodeDb()`, which runs the storage code against real SQLite in Node.
@@ -66,6 +67,7 @@ npm run typecheck    # tsc --noEmit
 npm run lint         # ESLint with eslint-config-expo and Prettier; warnings fail
 npm run format       # format everything with Prettier (format:check only reports)
 npm test             # Jest with jest-expo and React Native Testing Library
+npm run validate:content  # check the content files (also part of npm test)
 ```
 
 ## Rules That Are Easy to Break
@@ -82,7 +84,8 @@ npm test             # Jest with jest-expo and React Native Testing Library
 ## Conventions
 
 - Religious content lives in data files, never hard-coded in components.
-- Every content item has a source and a review status of `draft` or `reviewed`. Code never changes a status to `reviewed`; only the owner does, after a named reviewer approves it.
+- Every content item has a source, and every text in it that can be wrong on its own (Arabic, transliteration, meaning, instruction, cue) has its own review status, `draft` or `reviewed`. Code never changes a status to `reviewed`; only the owner does, after a named reviewer approves it, and records `reviewedBy` and `reviewedOn`.
+- Test fixtures use placeholder text such as "(Arabic)", never real or made-up Qur'an or hadith text.
 - Never write, paraphrase or "correct" Qur'an or hadith text. Copy it exactly from the named source. No AI-generated recitation.
 - Content is keyed by school of law (`hanafi` first), so other schools are added as content, not code.
 - Everything works offline. Any feature that needs a connection must fail quietly without affecting the rest.
