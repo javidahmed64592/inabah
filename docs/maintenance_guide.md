@@ -140,6 +140,18 @@ The certificate should show your name, not `CN=Android Debug`.
 
 The development build and the release APK have the same application ID but different keys, so one has to be uninstalled before the other can be installed on the same phone.
 
+### Draft Content and Public Releases
+
+A public release can't contain religious content still marked `draft`. `npm run build:apk` makes a **test build** (it passes `-PinabahTestBuild` to Gradle), which may contain drafts and shows "Draft, not yet reviewed" on each of them. Any other release build, such as `./gradlew assembleRelease` or `./gradlew bundleRelease` for Google Play, is a **public release**: before it builds anything, it runs `scripts/check-release-content.js`, and fails with a list of every draft text if there is one:
+
+```
+A public release can't contain content still marked draft. 3 texts are not reviewed yet:
+  lines.json [0].arabic (takbir)
+  ...
+```
+
+The config plugin `plugins/with-release-content-check.js` adds this check to the Android build. Run it on its own with `npm run check:release-content`. Content in `src/content/samples/` isn't checked, because only development builds load it.
+
 ## Testing, Linting and Formatting
 
 Run every check, as CI does on each pull request and on `main`:
@@ -200,6 +212,8 @@ Every text that can be wrong on its own (Arabic, transliteration, meaning, instr
 
 Only the owner changes a status to `reviewed`, after a named reviewer approves the text, and then adds who and when: `"reviewedBy": "…", "reviewedOn": "2027-01-15"`. A text taken from somewhere other than its item's source has its own `source`. A source has a `type` (`quran`, `hadith` or `scholarly`), `name`, an https `url` and a `reference`, such as `2:255`.
 
+Show a reviewed text's status with `DraftLabel` (`src/components/draft-label.tsx`), which shows "Draft, not yet reviewed" for a draft and nothing otherwise. A public release can't contain drafts (see [Draft Content and Public Releases](#draft-content-and-public-releases)).
+
 A new file must be listed in `src/content/index.ts`. `npm run validate:content` (and CI's "Validate content" step) checks every file with `validateContent()` in `src/content/validate.ts`, and fails on a missing source, an invalid status, an unknown field, an id used twice, a line id that doesn't exist, a file whose school doesn't match its name, or a file that isn't listed. Each problem names the file and where in it. `src/content/samples/` holds content used only to check rendering, and isn't checked.
 
 ## CI
@@ -215,6 +229,7 @@ inabah/
 ├── app.json            # App name, version, identifiers, icons and Expo plugins
 ├── assets/images/      # App icon and splash image
 ├── plugins/            # Expo config plugins, which change the generated native projects
+├── scripts/            # Node scripts, such as the check for draft content in public releases
 ├── docs/               # This guide
 ├── src/app/            # Screens: each file is a screen (Expo Router), _layout.tsx wraps them
 ├── src/components/     # Shared components

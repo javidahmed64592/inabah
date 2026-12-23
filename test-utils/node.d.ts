@@ -20,6 +20,8 @@ declare module "node:sqlite" {
 
 declare module "node:fs" {
   export function mkdtempSync(prefix: string): string;
+  export function mkdirSync(path: string, options: { recursive: true }): void;
+  export function writeFileSync(path: string, data: string): void;
   export function readdirSync(
     path: string,
     options: { recursive: true },
