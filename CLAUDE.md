@@ -26,6 +26,8 @@ Keep this section true: update it in the same change that adds or changes a part
 - **Theme** (`src/theme/`): light and dark colours that follow the system setting (turquoise main colour, cobalt accent, red for the prayer mat). Screens get them from `useColors()`; never hard-code a colour.
 - **Arabic** (`src/components/arabic-text.tsx`): `ArabicText` shows Arabic right to left in Amiri Quran, with a line height of about twice the font size so marks aren't clipped. The font is loaded behind the splash screen in `src/app/_layout.tsx`. Use `ArabicText` for all Arabic.
 - **Arabic check** (`src/app/arabic-check.tsx`): development builds only, linked from Settings. Shows Qur'an 2:255 from `src/content/samples/arabic-check.json` at two sizes, to check rendering.
+- **Storage** (`src/storage/`): one SQLite database on the device (`inabah.db`, expo-sqlite), opened behind the splash screen by `StorageProvider` in `src/app/_layout.tsx`; if it can't be opened, a screen says so and nothing is deleted. Screens get it from `useDb()` and read and write it only through the functions in `src/storage/` (settings and known lines so far), never with SQL of their own. The schema changes only through numbered migrations in `src/storage/migrations.ts`, each run in a transaction with `PRAGMA user_version`, so a failed migration leaves the old data as it was.
+- **Saved data check** (`src/app/storage-check.tsx`): development builds only, linked from Settings. Changes a setting and ticks a sample line, to check they are still there after the app restarts.
 - Not built yet: Learn to Pray's content (the practice screen, follow-along, help levels, the words of the prayer, wudu and sources), prayer times, Qibla, settings, and the personal collection.
 
 ## Where to Look
@@ -40,7 +42,9 @@ Keep this section true: update it in the same change that adds or changes a part
 - `src/app/`: screens. Every file here becomes a route (Expo Router); `_layout.tsx` wraps the screens in it. `(tabs)/` holds the tabs. Keep components, hooks and other code that isn't a screen outside this folder.
 - `src/components/`, `src/theme/`: shared components, and the colours and fonts.
 - `src/content/`: religious content in data files, each item with its source and review status. `samples/` holds content used only to check rendering.
+- `src/storage/`: the on-device database: opening it, migrations, and the functions that read and write each kind of data.
 - `__tests__/`: tests, named `*-test.tsx`. Not in `src/app/`, for the reason above.
+- `test-utils/`: helpers for tests, such as `openNodeDb()`, which runs the storage code against real SQLite in Node.
 - `assets/images/`: the app icon and splash image (placeholders from Expo's template for now).
 - `plugins/`: Expo config plugins, which change the generated native projects. `with-android-release-signing.js` signs release builds with the upload key named in `~/.gradle/gradle.properties`.
 - `docs/`: the maintenance guide.
@@ -68,6 +72,7 @@ npm test             # Jest with jest-expo and React Native Testing Library
 - **Add packages with `npx expo install <package>`** (add `--dev` for dev tools), not `npm install <package>`, so the version matches the Expo SDK. `npx expo install --check` reports any that don't.
 - **`react-dom` stays at exactly the same version as `react`.** Without it, a fresh install pulls a newer `react-dom` as an optional peer of Expo Router, and `npm install` fails with `ERESOLVE`. Only a clean install shows this, so test dependency changes with `npm ci` in a fresh copy.
 - **Adding a library with native code, or changing `app.json`, needs a new development build** (`npm run android`); JavaScript changes don't. Expo Go only has Expo's own native modules, so it can't run the app once one of those is added.
+- **Never change a migration once it has been released; add a new one.** Each new migration needs a test that upgrades a database made by the previous version, with data in it, without losing that data (see `__tests__/storage-migrations-test.ts`).
 - **Never create or edit `android/` or `ios/` by hand.** Native settings go in `app.json` and config plugins (`plugins/`); a plugin that changes generated files throws if they no longer look as it expects, and has a test.
 - **Signing keys and their passwords never go in the repository.** The upload key and its passwords live in `~/.gradle/gradle.properties` on the owner's computer.
 - **The Android application ID `io.github.javidahmed64592.inabah` can never change** once the app is on Google Play. The iOS bundle identifier is the same.

@@ -1,2 +1,4 @@
 package-lock.json
 coverage/
+# Another tool's files on the owner's computer, ignored by git.
+.github/modernize/

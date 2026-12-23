@@ -2,8 +2,9 @@ import { useFonts } from "expo-font";
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
-import { useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 
+import { StorageProvider } from "@/storage/storage-provider";
 import { colors } from "@/theme/colors";
 import { appFonts } from "@/theme/fonts";
 import { useScheme } from "@/theme/use-colors";
@@ -38,25 +39,38 @@ const navigationThemes = {
 export default function RootLayout() {
   const scheme = useScheme();
   const [fontsLoaded, fontError] = useFonts(appFonts);
-
-  useEffect(() => {
-    if (fontsLoaded || fontError) {
-      SplashScreen.hideAsync();
-    }
-  }, [fontsLoaded, fontError]);
+  const fontsSettled = fontsLoaded || fontError != null;
+  const [storageSettled, setStorageSettled] = useState(false);
+  const onStorageSettled = useCallback(() => setStorageSettled(true), []);
 
   // Keep the splash screen up until the Arabic font is ready, so Arabic text
-  // never shows in a fallback font first. If the font fails to load, carry on.
-  if (!fontsLoaded && !fontError) {
+  // never shows in a fallback font first, and the saved data is open. If the
+  // font fails to load, carry on without it.
+  useEffect(() => {
+    if (fontsSettled && storageSettled) {
+      SplashScreen.hideAsync();
+    }
+  }, [fontsSettled, storageSettled]);
+
+  if (!fontsSettled) {
     return null;
   }
 
   return (
     <ThemeProvider value={navigationThemes[scheme]}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="arabic-check" options={{ title: "Arabic text" }} />
-      </Stack>
+      <StorageProvider onSettled={onStorageSettled}>
+        <Stack>
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen
+            name="arabic-check"
+            options={{ title: "Arabic text" }}
+          />
+          <Stack.Screen
+            name="storage-check"
+            options={{ title: "Saved data" }}
+          />
+        </Stack>
+      </StorageProvider>
       <StatusBar style="auto" />
     </ThemeProvider>
   );

@@ -1,5 +1,17 @@
 import { renderRouter, screen } from "expo-router/testing-library";
 
+// The root layout opens the app's database, which needs expo-sqlite's native
+// code; use a real SQLite database in memory instead.
+jest.mock("@/storage/open", () => ({
+  openAppDatabase: async () => {
+    const { openNodeDb } = jest.requireActual("../test-utils/node-db");
+    const { migrate } = jest.requireActual("@/storage/migrations");
+    const db = openNodeDb();
+    await migrate(db);
+    return db;
+  },
+}));
+
 describe("tabs", () => {
   test.each([
     ["/", "Learn to Pray"],

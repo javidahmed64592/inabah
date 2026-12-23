@@ -10,12 +10,20 @@ export default function SettingsScreen() {
     <Screen title="Settings">
       <Body>Your settings will be here.</Body>
       {__DEV__ && (
-        <Link
-          href="/arabic-check"
-          style={[styles.link, { color: colors.primary }]}
-        >
-          <Text>Developer: check Arabic text</Text>
-        </Link>
+        <>
+          <Link
+            href="/arabic-check"
+            style={[styles.link, { color: colors.primary }]}
+          >
+            <Text>Developer: check Arabic text</Text>
+          </Link>
+          <Link
+            href="/storage-check"
+            style={[styles.link, { color: colors.primary }]}
+          >
+            <Text>Developer: check saved data</Text>
+          </Link>
+        </>
       )}
     </Screen>
   );
