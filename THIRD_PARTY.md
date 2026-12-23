@@ -6,11 +6,15 @@ Religious text (Qur'an, hadith and the words of the prayer) is only ever taken f
 
 ## Content
 
-None yet.
+| What                                                                                                      | Where                                   | Source                                                                                     | Terms                                                                                                                                                                                                                                                      |
+| --------------------------------------------------------------------------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Qur'an 2:255 (Ayat al-Kursi), Uthmani script, used only in development builds to check how Arabic renders | `src/content/samples/arabic-check.json` | [Tanzil Quran Text](https://tanzil.net) (Uthmani, version 1.1), © 2007-2026 Tanzil Project | [Creative Commons Attribution 3.0](https://creativecommons.org/licenses/by/3.0/). Verbatim copies only: the text must not be changed. Tanzil Project must be credited, with a link to [tanzil.net](https://tanzil.net) so users can keep track of changes. |
 
 ## Fonts
 
-None yet.
+| What                                      | Where                                                                                | Source                                                                                  | Terms                                                                                                          |
+| ----------------------------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Amiri Quran, for Arabic and Qur'anic text | The [`@expo-google-fonts/amiri-quran`](https://github.com/expo/google-fonts) package | [Amiri](https://github.com/aliftype/amiri), © 2010-2022 The Amiri Quran Project Authors | [SIL Open Font License 1.1](https://openfontlicense.org); the licence comes with the package as `LICENSE_FONT` |
 
 ## Images
 
