@@ -115,8 +115,10 @@ describe("choosing a location", () => {
     await fireEvent.press(button("Use my location"));
 
     expect(screen.getByRole("alert")).toHaveTextContent(
-      /doesn't have permission.*search for your city/,
+      /doesn't have permission.*Search for your city/,
     );
+    // It takes the introduction's place, so nothing below it moves.
+    expect(screen.queryByText(/Prayer times depend/)).toBeNull();
     expect(screen.queryByRole("button", { name: "Open settings" })).toBeNull();
 
     await pickLeeds();

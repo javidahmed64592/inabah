@@ -1,6 +1,5 @@
 import { Link } from "expo-router";
-import { useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { Alert, StyleSheet, Text, View } from "react-native";
 
 import { ChoiceList, type Choice } from "@/components/choice-list";
 import { Credits } from "@/components/credits";
@@ -23,14 +22,16 @@ const themes: Choice<Settings["theme"]>[] = [
 export default function SettingsScreen() {
   const colors = useColors();
   const { settings, changeSetting } = useSettings();
-  const [saveFailed, setSaveFailed] = useState(false);
 
   async function change<K extends SettingKey>(key: K, value: Settings[K]) {
-    setSaveFailed(false);
     try {
       await changeSetting(key, value);
     } catch {
-      setSaveFailed(true);
+      // A message on the screen would move what is below it.
+      Alert.alert(
+        "Setting not saved",
+        "Inabah couldn't save that setting. Please try again.",
+      );
     }
   }
 
@@ -58,14 +59,6 @@ export default function SettingsScreen() {
         </Text>
         <LocationLink />
       </View>
-      {saveFailed && (
-        <Text
-          accessibilityRole="alert"
-          style={[styles.error, { color: colors.mat }]}
-        >
-          Inabah couldn&apos;t save that setting. Please try again.
-        </Text>
-      )}
       <Credits />
       {__DEV__ && (
         <>
@@ -100,10 +93,6 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: "600",
-  },
-  error: {
-    fontSize: 16,
-    lineHeight: 24,
   },
   link: {
     fontSize: 16,

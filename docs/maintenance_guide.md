@@ -198,6 +198,8 @@ The figure (`PrayerFigure`) is drawn from the joints in `src/components/prayer-f
 
 To check it on a phone, open Settings → "Developer: check prayer figure" in a development build and choose each position in turn. It should move smoothly and be easy to recognise. Then turn on **Remove animations** in Android's accessibility settings: the figure should switch position straight away.
 
+To check the Prayer Times screen on a phone, in a development build made after adding expo-localization and the date picker (`npm run android`): choose a location; compare the day's times with a local timetable; tap the date and pick another in the calendar; switch the phone between 12- and 24-hour time; and leave the app open, or in the background, past a prayer's time to see it move on.
+
 ### Changing the Database
 
 The database's version is kept in `PRAGMA user_version`. To change its tables, add a migration to the end of the list in `src/storage/migrations.ts`, numbered one after the last, and never change one that has been released: phones that already ran it won't run it again. Each migration runs in a transaction with the version change, so if it fails, the database stays at the old version with its data. Add a test that makes a database at the previous version, puts data in it, upgrades it and checks the data is still there. A phone with a database from a newer version of the app than the one installed shows an error instead of opening it.
