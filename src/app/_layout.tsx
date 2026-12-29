@@ -78,6 +78,10 @@ function Navigation() {
         <Stack.Screen name="location" options={{ title: "Location" }} />
         <Stack.Screen name="arabic-check" options={{ title: "Arabic text" }} />
         <Stack.Screen name="storage-check" options={{ title: "Saved data" }} />
+        <Stack.Screen
+          name="figure-check"
+          options={{ title: "Prayer figure" }}
+        />
       </Stack>
     </ThemeProvider>
   );

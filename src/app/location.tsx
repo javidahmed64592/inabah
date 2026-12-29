@@ -91,7 +91,7 @@ export default function LocationScreen() {
     else router.replace("/prayer-times");
   }
 
-  async function usePhone() {
+  async function locate() {
     setProblem(null);
     setLocating(true);
     const result = await findPhoneLocation();
@@ -131,7 +131,7 @@ export default function LocationScreen() {
         accessibilityRole="button"
         accessibilityState={{ busy: locating, disabled: locating }}
         disabled={locating}
-        onPress={usePhone}
+        onPress={() => void locate()}
         style={[styles.button, { borderColor: colors.primary }]}
       >
         {locating && <ActivityIndicator color={colors.primary} />}
@@ -140,11 +140,12 @@ export default function LocationScreen() {
         </Text>
       </Pressable>
       {problem != null && (
-        <View accessibilityRole="alert">
-          <Text style={[styles.text, { color: colors.mat }]}>
-            {problem.message}
-          </Text>
-        </View>
+        <Text
+          accessibilityRole="alert"
+          style={[styles.text, { color: colors.mat }]}
+        >
+          {problem.message}
+        </Text>
       )}
       {problem?.openSettings && (
         <Pressable

@@ -6,6 +6,7 @@
 // The data comes from two packages that republish GeoNames' files, pinned to
 // a version and checked against its hash, so everyone gets the same list. To
 // update it, change both, and the date in THIRD_PARTY.md.
+const { Buffer } = require("node:buffer");
 const { execFileSync } = require("node:child_process");
 const { createHash } = require("node:crypto");
 const fs = require("node:fs");

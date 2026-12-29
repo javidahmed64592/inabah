@@ -51,6 +51,8 @@ afterEach(() => {
 
 async function openLocation() {
   await renderRouter("./src/app", { initialUrl: "/location" });
+  // The app opens its database before it shows a screen.
+  await screen.findByLabelText("City");
 }
 
 const button = (name: string | RegExp) => screen.getByRole("button", { name });
@@ -65,14 +67,18 @@ async function pickLeeds() {
 }
 
 describe("choosing a location", () => {
-  test("Prayer Times and Settings link to it", async () => {
-    for (const url of ["/prayer-times", "/settings"]) {
-      await renderRouter("./src/app", { initialUrl: url });
-      const [link] = screen.getAllByText("Choose a location", { hidden: true });
-      await fireEvent.press(link);
-      expect(screen).toHavePathname("/location");
-      screen.unmount();
-    }
+  // Every tab's screen is there at once: Prayer Times' link comes first.
+  test.each([
+    ["/prayer-times", 0],
+    ["/settings", 1],
+  ])("%s links to it", async (url, index) => {
+    await renderRouter("./src/app", { initialUrl: url });
+    const links = await screen.findAllByText("Choose a location", {
+      hidden: true,
+    });
+    expect(links).toHaveLength(2);
+    await fireEvent.press(links[index]);
+    expect(screen).toHavePathname("/location");
   });
 
   test("a city can be searched for and picked", async () => {
@@ -175,7 +181,9 @@ describe("choosing a location", () => {
     await setSetting(db, "location", nearLeeds);
     await renderRouter("./src/app", { initialUrl: "/prayer-times" });
     expect(
-      screen.getAllByText("Near Leeds, United Kingdom", { hidden: true }),
+      await screen.findAllByText("Near Leeds, United Kingdom", {
+        hidden: true,
+      }),
     ).not.toHaveLength(0);
     expect(
       screen.getAllByText("Change location", { hidden: true }),

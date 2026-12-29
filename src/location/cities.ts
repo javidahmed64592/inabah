@@ -44,7 +44,6 @@ let loaded: LoadedList | null = null;
 /** Reads the list the first time it's needed: most launches don't need it. */
 function cityList(): LoadedList {
   if (loaded == null) {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
     const list = require("./cities.json") as CityList;
     const names = `${list.plainNames}\n${list.accentedNames}`;
     loaded = {
@@ -111,21 +110,21 @@ function populationAt(list: LoadedList, id: number): number {
 /** How well a city's names match, 0 being best, or null if they don't. */
 function rank(names: string, name: string): number | null {
   const start = names.indexOf(`|${name}`);
-  if (start === -1) return names.includes(` ${name}`) ? 4 : null;
+  if (start === -1) return names.includes(` ${name}`) ? 3 : null;
   const isWhole = (at: number) => {
     const end = at + 1 + name.length;
     return end === names.length || names[end] === "|";
   };
-  if (start === 0 && isWhole(0)) return 0;
   for (let at = start; at !== -1; at = names.indexOf(`|${name}`, at + 1)) {
-    if (isWhole(at)) return 1;
+    if (isWhole(at)) return 0;
   }
-  return start === 0 ? 2 : 3;
+  return start === 0 ? 1 : 2;
 }
 
 /**
  * Cities whose name, or another name for them, has a word that starts with
- * what was typed: exact names first, then the largest. A region or country
+ * what was typed: whole names first, then the largest. Other names count as
+ * much as the main one, so "Mecca" finds Makkah before a town in California. A region or country
  * can follow a comma, as in "Springfield, Illinois". Works offline: what is
  * typed never leaves the phone.
  */
@@ -133,7 +132,7 @@ export function searchCities(query: string, limit = 20): City[] {
   const [name, ...places] = fold(query)
     .split(",")
     .map((part) => part.trim().replace(/[\s|]+/g, " "));
-  if (name === "") return [];
+  if (!/[a-z0-9]/.test(name)) return [];
 
   const list = cityList();
   const matches: { id: number; rank: number; population: number }[] = [];

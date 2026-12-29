@@ -22,6 +22,27 @@ export type ThemeColors = {
   accent: string;
   /** Red: the prayer mat. */
   mat: string;
+  /** The prayer figure and the arch it stands in. */
+  scene: SceneColors;
+};
+
+/** The colours of the drawing in `PrayerFigure`. */
+export type SceneColors = {
+  /** The tiled wall around the arch, and the floor. */
+  wall: string;
+  tile: string;
+  floor: string;
+  /** The arch's edge, and the space inside it, behind the figure. */
+  archEdge: string;
+  arch: string;
+  mat: string;
+  matBorder: string;
+  /** The figure's clothes; the arm is darker, to show against the body. */
+  clothes: string;
+  sleeve: string;
+  cap: string;
+  hair: string;
+  skin: string;
 };
 
 export const colors: Record<ColorScheme, ThemeColors> = {
@@ -34,6 +55,20 @@ export const colors: Record<ColorScheme, ThemeColors> = {
     primary: "#0A7373",
     accent: "#1E4DB7",
     mat: "#A8322D",
+    scene: {
+      wall: "#0F8B8D",
+      tile: "#1B4B9B",
+      floor: "#0A5F62",
+      archEdge: "#FFFFFF",
+      arch: "#D5EFEC",
+      mat: "#C93A26",
+      matBorder: "#FFFFFF",
+      clothes: "#1B4B9B",
+      sleeve: "#0E2D63",
+      cap: "#FFFFFF",
+      hair: "#2A1C15",
+      skin: "#A8704D",
+    },
   },
   dark: {
     background: "#0C1519",
@@ -44,5 +79,19 @@ export const colors: Record<ColorScheme, ThemeColors> = {
     primary: "#4CC9C0",
     accent: "#8FAEFF",
     mat: "#F08A80",
+    scene: {
+      wall: "#0B4F52",
+      tile: "#173A75",
+      floor: "#083B3E",
+      archEdge: "#8FBDBB",
+      arch: "#A9CFCC",
+      mat: "#A8322D",
+      matBorder: "#E3C9C4",
+      clothes: "#1B4B9B",
+      sleeve: "#0E2D63",
+      cap: "#FFFFFF",
+      hair: "#2A1C15",
+      skin: "#A8704D",
+    },
   },
 };
