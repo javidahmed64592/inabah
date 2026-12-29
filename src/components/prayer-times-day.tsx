@@ -85,6 +85,22 @@ export function PrayerTimesDay({ location }: { location: Location }) {
           onPress={() => show(addDays(date, 1))}
         />
       </View>
+      {/* Always there, so nothing moves when another day is shown. */}
+      <View style={styles.today}>
+        {isToday ? (
+          <Text style={[styles.text, { color: colors.textMuted }]}>Today</Text>
+        ) : (
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => setPicked(null)}
+            style={styles.todayButton}
+          >
+            <Text style={[styles.text, { color: colors.primary }]}>
+              Back to today
+            </Text>
+          </Pressable>
+        )}
+      </View>
       <View
         style={[
           styles.times,
@@ -138,27 +154,16 @@ export function PrayerTimesDay({ location }: { location: Location }) {
           );
         })}
       </View>
-      {!isToday && (
-        <Pressable
-          accessibilityRole="button"
-          onPress={() => setPicked(null)}
-          style={styles.today}
-        >
-          <Text style={[styles.text, { color: colors.primary }]}>
-            Back to today
-          </Text>
-        </Pressable>
-      )}
+      <Text style={[styles.note, { color: colors.textMuted }]}>
+        Worked out on your phone with the Muslim World League method and the
+        Hanafi time for Asr. Your mosque&apos;s times may differ.
+      </Text>
       {timeNames.some((name) => times[name] == null) && (
         <Text style={[styles.note, { color: colors.textMuted }]}>
           The sun doesn&apos;t rise or set as usual here on this date, so some
           times can&apos;t be worked out. Ask a local mosque which times to use.
         </Text>
       )}
-      <Text style={[styles.note, { color: colors.textMuted }]}>
-        Worked out on your phone with the Muslim World League method and the
-        Hanafi time for Asr. Your mosque&apos;s times may differ.
-      </Text>
     </>
   );
 }
@@ -212,9 +217,14 @@ const styles = StyleSheet.create({
     lineHeight: 36,
   },
   today: {
-    alignSelf: "center",
+    alignItems: "center",
     justifyContent: "center",
     minHeight: 48,
+  },
+  todayButton: {
+    justifyContent: "center",
+    minHeight: 48,
+    paddingHorizontal: 16,
   },
   times: {
     borderRadius: 12,
@@ -239,6 +249,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     borderWidth: 1,
     fontSize: 14,
+    lineHeight: 18,
     paddingHorizontal: 8,
     paddingVertical: 2,
   },

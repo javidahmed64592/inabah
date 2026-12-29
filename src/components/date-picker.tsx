@@ -43,7 +43,14 @@ export function DatePicker({ date, onChange }: Props) {
       onPress={() => DateTimePickerAndroid.open(picker)}
       style={styles.button}
     >
-      <Text style={[styles.text, { color: colors.primary }]}>{label}</Text>
+      {/* One line, so that a long date doesn't push the times down. */}
+      <Text
+        adjustsFontSizeToFit
+        numberOfLines={1}
+        style={[styles.text, { color: colors.primary }]}
+      >
+        {label}
+      </Text>
     </Pressable>
   );
 }

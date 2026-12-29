@@ -128,9 +128,12 @@ describe("the prayer times of a day", () => {
 describe("other days", () => {
   test("can be stepped through, and back to today", async () => {
     await showAt("2026-12-29T15:00:00Z");
+    // "Today" keeps the button's place, so nothing moves when it appears.
+    expect(screen.getByText("Today")).toBeOnTheScreen();
     expect(screen.queryByText("Back to today")).toBeNull();
 
     await press("Next day");
+    expect(screen.queryByText("Today")).toBeNull();
     expect(screen.getByText("Wednesday, 30 December 2026")).toBeOnTheScreen();
     expect(row("Asr")).not.toMatch(/Now/);
     // The next prayer is still today's.

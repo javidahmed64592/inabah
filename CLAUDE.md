@@ -106,6 +106,7 @@ npm run validate:content  # check the content files (also part of npm test)
 - No streaks, guilt messages or usage-time mechanics. No analytics or tracking.
 - Notes about someone's faith are private: never log them or send them anywhere.
 - Arabic is right-to-left, uses a font with full Qur'anic marks, and is never cut off.
+- Keep moving parts to a minimum: nothing already on a screen moves when something else appears, disappears or changes. Keep room for text that comes and goes, swap it for other text of the same height, or put it last, with nothing under it.
 - Every behaviour change has a test.
 - Prettier's default style (`.prettierrc`); run `npm run format` rather than formatting by hand.
 

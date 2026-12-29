@@ -1,5 +1,5 @@
 import { fireEvent, renderRouter, screen } from "expo-router/testing-library";
-import { Appearance } from "react-native";
+import { Alert, Appearance } from "react-native";
 
 import type { Db } from "@/storage/db";
 import { migrate } from "@/storage/migrations";
@@ -103,9 +103,13 @@ describe("Settings", () => {
       run: () => Promise.reject(new Error("disk full")),
     });
 
+    const alert = jest.spyOn(Alert, "alert").mockImplementation(() => {});
+
     await fireEvent.press(choice("Light"));
 
-    expect(screen.getByRole("alert", { hidden: true })).toHaveTextContent(
+    // In a dialog, so that nothing on the screen moves.
+    expect(alert).toHaveBeenCalledWith(
+      "Setting not saved",
       "Inabah couldn't save that setting. Please try again.",
     );
     expect(choice("Same as the phone")).toBeChecked();
