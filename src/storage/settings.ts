@@ -1,6 +1,6 @@
 import { schools, type School } from "@/content/schools";
 import { isSavedLocation, type SavedLocation } from "@/location/saved-location";
-
+import { hijriShifts, type HijriShift } from "@/prayer-times/hijri";
 import {
   defaultSavedPrayerTimeSettings,
   isSavedPrayerTimeSettings,
@@ -19,6 +19,8 @@ export type Settings = {
   location: SavedLocation | null;
   /** How prayer times are worked out. */
   prayerTimes: SavedPrayerTimeSettings;
+  /** How many days later than calculated Hijri months start. */
+  hijriShift: HijriShift;
 };
 
 export type SettingKey = keyof Settings;
@@ -29,6 +31,7 @@ export const defaultSettings: Settings = {
   theme: "system",
   location: null,
   prayerTimes: defaultSavedPrayerTimeSettings,
+  hijriShift: 0,
 };
 
 function isOneOf(values: readonly unknown[]) {
@@ -41,6 +44,7 @@ const checks: Record<SettingKey, (value: unknown) => boolean> = {
   theme: isOneOf(["system", "light", "dark"]),
   location: (value) => value === null || isSavedLocation(value),
   prayerTimes: isSavedPrayerTimeSettings,
+  hijriShift: isOneOf(hijriShifts),
 };
 
 function isSettingKey(key: string): key is SettingKey {

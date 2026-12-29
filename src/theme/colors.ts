@@ -20,6 +20,8 @@ export type ThemeColors = {
   primary: string;
   /** Cobalt: highlights that need to stand apart from the primary colour. */
   accent: string;
+  /** A pale cobalt behind text, such as the days of Ramadan. */
+  accentSurface: string;
   /** Red: the prayer mat. */
   mat: string;
   /** The prayer figure and the arch it stands in. */
@@ -54,6 +56,7 @@ export const colors: Record<ColorScheme, ThemeColors> = {
     textMuted: "#4B5E66",
     primary: "#0A7373",
     accent: "#1E4DB7",
+    accentSurface: "#E3EAFB",
     mat: "#A8322D",
     scene: {
       wall: "#0F8B8D",
@@ -78,6 +81,7 @@ export const colors: Record<ColorScheme, ThemeColors> = {
     textMuted: "#A2B4B9",
     primary: "#4CC9C0",
     accent: "#8FAEFF",
+    accentSurface: "#1C2B4F",
     mat: "#F08A80",
     scene: {
       wall: "#0B4F52",

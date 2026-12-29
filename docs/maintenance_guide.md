@@ -198,7 +198,13 @@ The figure (`PrayerFigure`) is drawn from the joints in `src/components/prayer-f
 
 To check it on a phone, open Settings → "Developer: check prayer figure" in a development build and choose each position in turn. It should move smoothly and be easy to recognise. Then turn on **Remove animations** in Android's accessibility settings: the figure should switch position straight away.
 
-To check the Prayer Times screen on a phone, in a development build made after adding expo-localization and the date picker (`npm run android`): choose a location; compare the day's times with a local timetable; tap the date and pick another in the calendar; switch the phone between 12- and 24-hour time; and leave the app open, or in the background, past a prayer's time to see it move on. Then tap **Change how times are worked out**, choose another method and move a time by a few minutes: the times at the top should change at once, Prayer Times should show the same, and both should still be there after closing and reopening the app.
+To check the Prayer Times screen on a phone, in a development build made after adding expo-localization and the date picker (`npm run android`): choose a location; compare the day's times with a local timetable; tap the date and pick another in the calendar; switch the phone between 12- and 24-hour time; and leave the app open, or in the background, past a prayer's time to see it move on. Then tap **Change times and Hijri dates**, choose another method and move a time by a few minutes: the times at the top should change at once, Prayer Times should show the same, and both should still be there after closing and reopening the app.
+
+For the week and month: choose **Week**, then **Month**, and check that all seven columns fit and nothing above them moves; go to February 2027, where Ramadan should be shaded from the 8th; tap a day to see it; then choose **1 day later** under Hijri dates, and check that Ramadan moves to the 9th. With Android's largest font size, the table should scroll sideways rather than cut times off.
+
+### Hijri Dates
+
+`src/prayer-times/hijri-months.ts` holds the length of every month from 1420 to 1500 AH, from [hijridate](https://github.com/dralshehri/hijridate), a Python package checked against the published Umm al-Qura calendar. The npm package `@umalqura/core` gives the same dates for all those years. The calendar in Unicode's data, which `Intl` uses in Node, agrees up to 1450 AH (2029) and is a day out in about a third of the months after it, so the tests compare with it only up to then.
 
 To check the wudu guide on a phone, open Learn to Pray → **Wudu**: the six steps should show in order with their counts, and the link at the end should open the hadith on Sunnah.com. Then set the largest font size in Android's settings and check that no text is cut off.
 

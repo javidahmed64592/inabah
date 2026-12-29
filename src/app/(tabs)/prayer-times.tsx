@@ -1,11 +1,11 @@
 import { LocationLink } from "@/components/location-link";
-import { PrayerTimesDay } from "@/components/prayer-times-day";
+import { PrayerTimesViews } from "@/components/prayer-times-views";
 import { Body, Screen } from "@/components/screen";
 import { resolvePrayerTimeSettings } from "@/prayer-times/saved-settings";
 import { useSettings } from "@/storage/settings-provider";
 
 export default function PrayerTimesScreen() {
-  const { location, prayerTimes } = useSettings().settings;
+  const { location, prayerTimes, hijriShift } = useSettings().settings;
   return (
     <Screen title="Prayer Times">
       {location == null && (
@@ -15,12 +15,13 @@ export default function PrayerTimesScreen() {
       )}
       <LocationLink />
       {location != null && (
-        <PrayerTimesDay
+        <PrayerTimesViews
           location={location}
           settings={resolvePrayerTimeSettings(
             prayerTimes,
             location.countryCode,
           )}
+          hijriShift={hijriShift}
         />
       )}
     </Screen>

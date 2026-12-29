@@ -34,15 +34,23 @@ export type DayTimes = Record<TimeName, Date | null>;
 
 const dayInMs = 24 * 60 * 60 * 1000;
 
+// Making a formatter is slow, and a month of times needs one for each day.
+const dateFormatters = new Map<string, Intl.DateTimeFormat>();
+
 /** The date at a moment in a time zone. Throws if the time zone is unknown. */
 export function dateInTimeZone(moment: Date, timeZone: string): CalendarDate {
   // Uses format, not formatToParts, which Hermes doesn't list as supported.
-  const text = new Intl.DateTimeFormat("en-US", {
-    timeZone,
-    year: "numeric",
-    month: "numeric",
-    day: "numeric",
-  }).format(moment);
+  let formatter = dateFormatters.get(timeZone);
+  if (formatter == null) {
+    formatter = new Intl.DateTimeFormat("en-US", {
+      timeZone,
+      year: "numeric",
+      month: "numeric",
+      day: "numeric",
+    });
+    dateFormatters.set(timeZone, formatter);
+  }
+  const text = formatter.format(moment);
   const [month, day, year] = (text.match(/\d+/g) ?? []).map(Number);
   return { year, month, day };
 }
