@@ -45,7 +45,7 @@ const sitting: Joints = {
 /** Every position in the content has its joints here. */
 export const joints: Record<Position, Joints> = {
   "standing-hands-raised": { ...standing, elbow: [224, 114], hand: [225, 68] },
-  "standing-hands-folded": { ...standing, elbow: [204, 130], hand: [230, 122] },
+  "standing-hands-folded": { ...standing, elbow: [197, 130], hand: [223, 151] },
   standing: { ...standing, elbow: [199, 130], hand: [206, 164] },
   bowing: {
     toe: [202, 257],

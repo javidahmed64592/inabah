@@ -23,7 +23,7 @@ export const MOVE_DURATION = 800;
 /** What a screen reader says for each position. */
 export const positionLabels: Record<Position, string> = {
   "standing-hands-raised": "Figure standing with hands raised beside the head",
-  "standing-hands-folded": "Figure standing with hands folded in front",
+  "standing-hands-folded": "Figure standing with hands folded below the navel",
   standing: "Figure standing with arms at the sides",
   bowing: "Figure bowing with a level back and hands on the knees",
   prostrating:

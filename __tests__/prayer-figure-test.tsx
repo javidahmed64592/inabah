@@ -98,6 +98,14 @@ describe("the drawings", () => {
     expect(neck).toBe(`M${at(joints[p].shoulder)}L${at(joints[p].head)}`);
     expect(hand).toMatch(new RegExp(`^M${at(joints[p].hand)}L`));
   });
+
+  test("hands are folded below the navel, as Hanafi men fold them", () => {
+    const { shoulder, hip, hand } = joints["standing-hands-folded"];
+    // The navel is about three quarters of the way from shoulder to hip.
+    const navel = shoulder[1] + (hip[1] - shoulder[1]) * 0.75;
+
+    expect(hand[1]).toBeGreaterThan(navel);
+  });
 });
 
 describe("<PrayerFigure />", () => {
