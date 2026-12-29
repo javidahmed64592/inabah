@@ -1,4 +1,5 @@
 import { schools, type School } from "@/content/schools";
+import { isSavedLocation, type SavedLocation } from "@/location/saved-location";
 
 import type { Db } from "./db";
 
@@ -8,6 +9,8 @@ export type Settings = {
   school: School;
   /** Light or dark, or follow the system. */
   theme: "system" | "light" | "dark";
+  /** Where prayer times are for. Null until the person chooses. */
+  location: SavedLocation | null;
 };
 
 export type SettingKey = keyof Settings;
@@ -16,22 +19,29 @@ export type SettingKey = keyof Settings;
 export const defaultSettings: Settings = {
   school: "hanafi",
   theme: "system",
+  location: null,
 };
 
-const allowedValues: { [K in SettingKey]: readonly Settings[K][] } = {
-  school: schools,
-  theme: ["system", "light", "dark"],
+function isOneOf(values: readonly unknown[]) {
+  return (value: unknown) => values.includes(value);
+}
+
+/** Whether a value is one each setting can take. */
+const checks: Record<SettingKey, (value: unknown) => boolean> = {
+  school: isOneOf(schools),
+  theme: isOneOf(["system", "light", "dark"]),
+  location: (value) => value === null || isSavedLocation(value),
 };
 
 function isSettingKey(key: string): key is SettingKey {
-  return Object.hasOwn(allowedValues, key);
+  return Object.hasOwn(checks, key);
 }
 
 function isAllowed<K extends SettingKey>(
   key: K,
   value: unknown,
 ): value is Settings[K] {
-  return (allowedValues[key] as readonly unknown[]).includes(value);
+  return checks[key](value);
 }
 
 /**
@@ -65,7 +75,8 @@ export async function setSetting<K extends SettingKey>(
   value: Settings[K],
 ): Promise<void> {
   if (!isAllowed(key, value)) {
-    throw new Error(`${String(value)} isn't a value of the ${key} setting.`);
+    // Leaves out the value, which could say where someone is.
+    throw new Error(`That isn't a value of the ${key} setting.`);
   }
   await db.run(
     "INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value",
