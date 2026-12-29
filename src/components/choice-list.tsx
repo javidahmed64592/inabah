@@ -2,7 +2,12 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { useColors } from "@/theme/use-colors";
 
-export type Choice<T extends string> = { value: T; label: string };
+export type Choice<T extends string> = {
+  value: T;
+  label: string;
+  /** A smaller line under the label, such as where a choice is used. */
+  detail?: string;
+};
 
 type Props<T extends string> = {
   /** The heading above the choices, also read out as the group's name. */
@@ -39,7 +44,7 @@ export function ChoiceList<T extends string>({
           { backgroundColor: colors.surface, borderColor: colors.border },
         ]}
       >
-        {choices.map(({ value, label }, index) => {
+        {choices.map(({ value, label, detail }, index) => {
           const checked = value === selected;
           return (
             <Pressable
@@ -70,9 +75,16 @@ export function ChoiceList<T extends string>({
                   />
                 )}
               </View>
-              <Text style={[styles.label, { color: colors.text }]}>
-                {label}
-              </Text>
+              <View style={styles.labels}>
+                <Text style={[styles.label, { color: colors.text }]}>
+                  {label}
+                </Text>
+                {detail != null && (
+                  <Text style={[styles.note, { color: colors.textMuted }]}>
+                    {detail}
+                  </Text>
+                )}
+              </View>
             </Pressable>
           );
         })}
@@ -118,8 +130,10 @@ const styles = StyleSheet.create({
     height: 10,
     width: 10,
   },
-  label: {
+  labels: {
     flexShrink: 1,
+  },
+  label: {
     fontSize: 16,
   },
   note: {

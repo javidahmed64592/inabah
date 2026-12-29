@@ -1,6 +1,7 @@
 import { Link } from "expo-router";
 import { Alert, StyleSheet, Text, View } from "react-native";
 
+import { CalculationLink } from "@/components/calculation-link";
 import { ChoiceList, type Choice } from "@/components/choice-list";
 import { Credits } from "@/components/credits";
 import { LocationLink } from "@/components/location-link";
@@ -58,6 +59,15 @@ export default function SettingsScreen() {
           Location
         </Text>
         <LocationLink />
+      </View>
+      <View style={styles.section}>
+        <Text
+          accessibilityRole="header"
+          style={[styles.title, { color: colors.text }]}
+        >
+          Prayer times
+        </Text>
+        <CalculationLink />
       </View>
       <Credits />
       {__DEV__ && (

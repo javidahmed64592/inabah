@@ -2,6 +2,7 @@ import { useCalendars } from "expo-localization";
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
+import { CalculationLink } from "@/components/calculation-link";
 import { DatePicker } from "@/components/date-picker";
 import { useNow } from "@/components/use-now";
 import {
@@ -16,30 +17,28 @@ import {
   formatTimeLeft,
   isSameDate,
 } from "@/prayer-times/dates";
+import { asrLabels, methodLabels, timeLabels } from "@/prayer-times/labels";
 import { prayersNow, type PrayerOnDate } from "@/prayer-times/now";
-import { timeNames, type TimeName } from "@/prayer-times/settings";
+import {
+  timeNames,
+  type PrayerTimeSettings,
+  type TimeName,
+} from "@/prayer-times/settings";
 import { useColors } from "@/theme/use-colors";
 
-const labels: Record<TimeName, string> = {
-  fajr: "Fajr",
-  sunrise: "Sunrise",
-  dhuhr: "Dhuhr",
-  asr: "Asr",
-  maghrib: "Maghrib",
-  isha: "Isha",
-};
+type Props = { location: Location; settings: PrayerTimeSettings };
 
 /** The next prayer, and the times of a day: today, until another is picked. */
-export function PrayerTimesDay({ location }: { location: Location }) {
+export function PrayerTimesDay({ location, settings }: Props) {
   const colors = useColors();
   const uses24HourClock = useCalendars()[0].uses24hourClock ?? true;
   const now = useNow();
   // Null follows today, so the screen moves on at midnight.
   const [picked, setPicked] = useState<CalendarDate | null>(null);
 
-  const { today, current, next } = prayersNow(location, now);
+  const { today, current, next } = prayersNow(location, now, settings);
   const date = picked ?? today;
-  const times = calculatePrayerTimes(location, date);
+  const times = calculatePrayerTimes(location, date, settings);
   const isToday = isSameDate(date, today);
 
   const show = (chosen: CalendarDate) =>
@@ -60,7 +59,7 @@ export function PrayerTimesDay({ location }: { location: Location }) {
             Next prayer
           </Text>
           <Text style={[styles.nextPrayer, { color: colors.background }]}>
-            {labels[next.name]} {clock(next.time)}
+            {timeLabels[next.name]} {clock(next.time)}
           </Text>
           <Text style={[styles.nextLabel, { color: colors.background }]}>
             {isSameDate(dateInTimeZone(next.time, location.timeZone), today)
@@ -140,7 +139,7 @@ export function PrayerTimesDay({ location }: { location: Location }) {
                 },
               ]}
             >
-              <Text style={[text, styles.name]}>{labels[name]}</Text>
+              <Text style={[text, styles.name]}>{timeLabels[name]}</Text>
               {tag != null && (
                 <Text style={[styles.tag, { color, borderColor: color }]}>
                   {tag}
@@ -155,9 +154,10 @@ export function PrayerTimesDay({ location }: { location: Location }) {
         })}
       </View>
       <Text style={[styles.note, { color: colors.textMuted }]}>
-        Worked out on your phone with the Muslim World League method and the
-        Hanafi time for Asr. Your mosque&apos;s times may differ.
+        Method: {methodLabels[settings.method].label}. Asr:{" "}
+        {asrLabels[settings.asr].label}. Your mosque&apos;s times may differ.
       </Text>
+      <CalculationLink />
       {timeNames.some((name) => times[name] == null) && (
         <Text style={[styles.note, { color: colors.textMuted }]}>
           The sun doesn&apos;t rise or set as usual here on this date, so some

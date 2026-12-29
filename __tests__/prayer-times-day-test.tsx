@@ -5,7 +5,9 @@ import { AppState, Platform } from "react-native";
 
 import { PrayerTimesDay } from "@/components/prayer-times-day";
 import type { Location } from "@/prayer-times/calculate";
+import { defaultPrayerTimeSettings } from "@/prayer-times/settings";
 
+jest.mock("expo-router", () => ({ Link: () => null }));
 jest.mock("expo-localization", () => ({ useCalendars: jest.fn() }));
 jest.mock("@react-native-community/datetimepicker", () => ({
   __esModule: true,
@@ -40,9 +42,13 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-async function showAt(moment: string, location = london) {
+async function showAt(
+  moment: string,
+  location = london,
+  settings = defaultPrayerTimeSettings,
+) {
   jest.useFakeTimers({ now: new Date(moment) });
-  await render(<PrayerTimesDay location={location} />);
+  await render(<PrayerTimesDay location={location} settings={settings} />);
 }
 
 /** The text of a row of the day's times, such as "Asr Now 14:12". */
@@ -77,6 +83,24 @@ describe("the prayer times of a day", () => {
   test("agrees with a London timetable", async () => {
     await showAt("2026-06-10T12:00:00Z");
     expect(row("Asr")).toMatch(/ 18:3[567]$/);
+  });
+
+  test("uses the chosen settings, for the next prayer too, and names them", async () => {
+    await showAt("2026-06-10T17:00:00Z", london, {
+      ...defaultPrayerTimeSettings,
+      method: "MoonsightingCommittee",
+      asr: "standard",
+      adjustments: { maghrib: 10 },
+    });
+    // The timetable's 17:22 and 21:20, the second moved by 10 minutes.
+    expect(row("Asr")).toMatch(/^Asr Now 17:2[123]$/);
+    expect(row("Maghrib")).toMatch(/^Maghrib Next 21:(29|3[01])$/);
+    expect(screen.getByText(/^Maghrib 21:(29|3[01])$/)).toBeOnTheScreen();
+    expect(
+      screen.getByText(
+        /^Method: Moonsighting Committee. Asr: Shafi, Maliki and Hanbali./,
+      ),
+    ).toBeOnTheScreen();
   });
 
   test("follows the phone's 12-hour clock", async () => {
