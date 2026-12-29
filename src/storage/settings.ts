@@ -1,6 +1,12 @@
 import { schools, type School } from "@/content/schools";
 import { isSavedLocation, type SavedLocation } from "@/location/saved-location";
 
+import {
+  defaultSavedPrayerTimeSettings,
+  isSavedPrayerTimeSettings,
+  type SavedPrayerTimeSettings,
+} from "@/prayer-times/saved-settings";
+
 import type { Db } from "./db";
 
 /** Every setting, with the values it can take. */
@@ -11,6 +17,8 @@ export type Settings = {
   theme: "system" | "light" | "dark";
   /** Where prayer times are for. Null until the person chooses. */
   location: SavedLocation | null;
+  /** How prayer times are worked out. */
+  prayerTimes: SavedPrayerTimeSettings;
 };
 
 export type SettingKey = keyof Settings;
@@ -20,6 +28,7 @@ export const defaultSettings: Settings = {
   school: "hanafi",
   theme: "system",
   location: null,
+  prayerTimes: defaultSavedPrayerTimeSettings,
 };
 
 function isOneOf(values: readonly unknown[]) {
@@ -31,6 +40,7 @@ const checks: Record<SettingKey, (value: unknown) => boolean> = {
   school: isOneOf(schools),
   theme: isOneOf(["system", "light", "dark"]),
   location: (value) => value === null || isSavedLocation(value),
+  prayerTimes: isSavedPrayerTimeSettings,
 };
 
 function isSettingKey(key: string): key is SettingKey {

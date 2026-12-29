@@ -1,4 +1,5 @@
 import type { SavedLocation } from "@/location/saved-location";
+import type { SavedPrayerTimeSettings } from "@/prayer-times/saved-settings";
 import { getKnownLines, setLineKnown } from "@/storage/known-lines";
 import { migrate } from "@/storage/migrations";
 import { defaultSettings, getSettings, setSetting } from "@/storage/settings";
@@ -20,6 +21,12 @@ describe("settings", () => {
       school: "hanafi",
       theme: "system",
       location: null,
+      prayerTimes: {
+        method: "suggested",
+        asr: "hanafi",
+        highLatitudeRule: "automatic",
+        adjustments: {},
+      },
     });
   });
 
@@ -65,6 +72,41 @@ describe("settings", () => {
       setSetting(db, "theme", "sepia"),
     ).rejects.toThrow(/isn't a value of the theme setting/);
     expect((await getSettings(db)).theme).toBe("system");
+  });
+});
+
+describe("the prayer time settings", () => {
+  const chosen: SavedPrayerTimeSettings = {
+    method: "Karachi",
+    asr: "standard",
+    highLatitudeRule: "twilightAngle",
+    adjustments: { fajr: -3, isha: 30 },
+  };
+
+  test("can be saved and changed", async () => {
+    const db = await newDb();
+    await setSetting(db, "prayerTimes", chosen);
+    expect((await getSettings(db)).prayerTimes).toEqual(chosen);
+  });
+
+  test.each([
+    ["a method this version doesn't have", { ...chosen, method: "Mars" }],
+    ["no Asr option", { ...chosen, asr: undefined }],
+    ["an unknown rule", { ...chosen, highLatitudeRule: "none" }],
+    ["no adjustments", { ...chosen, adjustments: null }],
+    ["an unknown time", { ...chosen, adjustments: { lunch: 1 } }],
+    ["part of a minute", { ...chosen, adjustments: { fajr: 1.5 } }],
+    ["too many minutes", { ...chosen, adjustments: { fajr: 61 } }],
+    ["nothing", null],
+  ])("are the defaults if what is saved has %s", async (_, value) => {
+    const db = await newDb();
+    await db.run("INSERT INTO settings (key, value) VALUES (?, ?)", [
+      "prayerTimes",
+      JSON.stringify(value),
+    ]);
+    expect((await getSettings(db)).prayerTimes).toEqual(
+      defaultSettings.prayerTimes,
+    );
   });
 });
 

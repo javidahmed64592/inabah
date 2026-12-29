@@ -198,7 +198,26 @@ The figure (`PrayerFigure`) is drawn from the joints in `src/components/prayer-f
 
 To check it on a phone, open Settings → "Developer: check prayer figure" in a development build and choose each position in turn. It should move smoothly and be easy to recognise. Then turn on **Remove animations** in Android's accessibility settings: the figure should switch position straight away.
 
-To check the Prayer Times screen on a phone, in a development build made after adding expo-localization and the date picker (`npm run android`): choose a location; compare the day's times with a local timetable; tap the date and pick another in the calendar; switch the phone between 12- and 24-hour time; and leave the app open, or in the background, past a prayer's time to see it move on.
+To check the Prayer Times screen on a phone, in a development build made after adding expo-localization and the date picker (`npm run android`): choose a location; compare the day's times with a local timetable; tap the date and pick another in the calendar; switch the phone between 12- and 24-hour time; and leave the app open, or in the background, past a prayer's time to see it move on. Then tap **Change how times are worked out**, choose another method and move a time by a few minutes: the times at the top should change at once, Prayer Times should show the same, and both should still be there after closing and reopening the app.
+
+### How the Times Compare With Timetables
+
+These are the app's times with the method suggested for the UK (Moonsighting Committee) and the Hanafi Asr, minus the timetable's, in minutes. Neither timetable names its method.
+
+| Time    | Oxford, all of January 2026 | London, 7 days of June 2026 |
+| ------- | --------------------------- | --------------------------- |
+| Fajr    | 0 to 1                      | 2 to 6                      |
+| Sunrise | 0                           | 2 to 3                      |
+| Dhuhr   | 4 to 5                      | -1 to 0                     |
+| Asr     | 0 to 1                      | -1 to 0                     |
+| Maghrib | 2 to 3                      | 0                           |
+| Isha    | 0                           | -6 to 2                     |
+
+- The method adds 5 minutes to Dhuhr and 3 to Maghrib. London's timetable matches that; Oxford's doesn't add them.
+- Fajr and Isha differ because authorities disagree on how dark the sky must be. With the Muslim World League method, Oxford's Fajr would be 18 to 23 minutes early and its Isha 21 to 22 minutes late.
+- A fixed adjustment can match a timetable for a while, but not all year if the timetable uses another method.
+
+The timetables are the Oxford Centre for Islamic Studies' and City St George's, University of London's, linked in `__tests__/prayer-times-test.ts`.
 
 ### Changing the Database
 

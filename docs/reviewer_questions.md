@@ -42,6 +42,11 @@ What published Hanafi answers say about the parts of the prayer in the guide. Ne
 1. [The Complete Hanafi Prayer](https://islamqa.org/hanafi/qibla-hanafi/34451/the-complete-hanafi-prayer/), Shaykh Sohail Hanif, citing Ala al-Din Abidin's _Gifts of Guidance_.
 2. [Saying Basmala Before & After the Fatiha](https://seekersguidance.org/answers/hanafi-fiqh/saying-basmala-before-after-the-fatiha-the-position-of-the-hanafi-school/), Shaykh Faraz Rabbani, citing _al-Durr al-Mukhtar_ and _Radd al-Muhtar_.
 
+## Prayer Times
+
+- The Moonsighting Committee method, suggested for the UK, US and Canada, has more than one time for Isha: a "general" one, and a later one for the end of the white twilight (shafaq abyad), which the calculation library's notes call the Hanafi view. The app uses the general one, which matches Oxford's timetable. Is that right for someone who follows the Hanafi school?
+- Is the Moonsighting Committee method a good suggestion for the UK? Published UK timetables differ, mostly on Fajr and Isha.
+
 ## Wudu
 
 The steps follow [Sahih al-Bukhari 159](https://sunnah.com/bukhari:159).

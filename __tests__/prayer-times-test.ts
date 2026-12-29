@@ -6,6 +6,7 @@ import {
   type DayTimes,
   type Location,
 } from "@/prayer-times/calculate";
+import { suggestedMethod } from "@/prayer-times/saved-settings";
 import {
   asrOptions,
   calculationMethods,
@@ -136,6 +137,20 @@ describe("published timetables", () => {
     expectWithinAMinute(calculate(london, date, { asr: "hanafi" }), london, {
       asr: hanafi,
     });
+  });
+
+  // The same timetable with the method suggested for the UK. Its Fajr is a few
+  // minutes earlier than the method's and its Isha differs too, so they aren't
+  // compared; docs/maintenance_guide.md lists the differences.
+  test.each([
+    ["2026-06-01", "13:04", "18:32", "21:11"],
+    ["2026-06-10", "13:05", "18:36", "21:20"],
+    ["2026-06-21", "13:08", "18:40", "21:25"],
+    ["2026-06-30", "13:09", "18:41", "21:24"],
+  ])("London, %s", (date, dhuhr, asr, maghrib) => {
+    const times = calculate(london, date, { method: suggestedMethod("GB") });
+
+    expectWithinAMinute(times, london, { dhuhr, asr, maghrib });
   });
 
   // Oxford Centre for Islamic Studies, January 2026. It doesn't name its
