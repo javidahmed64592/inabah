@@ -1,9 +1,10 @@
 import { Link } from "expo-router";
 import { useState } from "react";
-import { StyleSheet, Text } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 
 import { ChoiceList, type Choice } from "@/components/choice-list";
 import { Credits } from "@/components/credits";
+import { LocationLink } from "@/components/location-link";
 import { Screen } from "@/components/screen";
 import type { SettingKey, Settings } from "@/storage/settings";
 import { useSettings } from "@/storage/settings-provider";
@@ -48,6 +49,15 @@ export default function SettingsScreen() {
         selected={settings.theme}
         onSelect={(theme) => change("theme", theme)}
       />
+      <View style={styles.section}>
+        <Text
+          accessibilityRole="header"
+          style={[styles.title, { color: colors.text }]}
+        >
+          Location
+        </Text>
+        <LocationLink />
+      </View>
       {saveFailed && (
         <Text
           accessibilityRole="alert"
@@ -84,6 +94,13 @@ export default function SettingsScreen() {
 }
 
 const styles = StyleSheet.create({
+  section: {
+    gap: 8,
+  },
+  title: {
+    fontSize: 18,
+    fontWeight: "600",
+  },
   error: {
     fontSize: 16,
     lineHeight: 24,

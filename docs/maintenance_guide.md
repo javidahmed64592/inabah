@@ -228,6 +228,19 @@ A new file must be listed in `src/content/index.ts`. `npm run validate:content` 
 
 `__tests__/prayer-content-test.ts` checks the prayer's steps against the plan. It also compares the Qur'an passages character by character with Tanzil's own file, kept unchanged in `test-utils/tanzil/quran-uthmani.txt`. Never edit that file; to update it, download it again from [tanzil.net/download](https://tanzil.net/download/) (Uthmani, "Text (with aya numbers)", the page's default options). Points for the reviewer to settle are in `docs/reviewer_questions.md`.
 
+## City List
+
+The Location screen searches `src/location/cities.json`: every city of about 5,000 people or more, with its region, country, coordinates and time zone, from [GeoNames](https://www.geonames.org). Cities of 100,000 people or more also have their other names in Latin letters, so "Mecca" finds Makkah. The file is about 3.3 MB, or 1.3 MB compressed.
+
+`scripts/build-city-list.js` makes it from two packages that republish GeoNames' files, each pinned to a version and checked against its hash. To update the list, change the version and hash of each in the script, run `npm run build:cities` (it downloads about 40 MB and needs `tar`), run the tests, and commit the new file with the new dates in `THIRD_PARTY.md`.
+
+To check location on a phone, in a development build made after adding expo-location (`npm run android`):
+
+1. In Prayer Times, tap **Choose a location**, then **Use my location**. Android should offer only the approximate location. Allow it: the nearest city should be shown.
+2. Turn on flight mode, close and reopen the app, and check that the location is still there and that a city can be searched for and picked.
+3. Refuse the permission (reset it in Android's settings for Inabah) and check that the search still works. After refusing twice, **Open settings** should open Inabah's page in the phone's settings.
+4. Turn off location for the whole phone and tap **Use my location**: the app should say so.
+
 ## CI
 
 `.github/workflows/ci.yml` runs on every pull request and on pushes to `main`. It installs the dependencies with `npm ci`, then runs the type check, lint, format check, content check and tests as separate steps, so a failed run shows which one failed.
@@ -246,6 +259,7 @@ inabah/
 ├── src/app/            # Screens: each file is a screen (Expo Router), _layout.tsx wraps them
 ├── src/components/     # Shared components
 ├── src/content/        # Religious content in JSON files, its schema and its validator
+├── src/location/       # The saved location, the offline city list and the phone's location
 ├── src/prayer-times/   # Working out prayer times, and the settings for it
 ├── src/storage/        # The on-device database: opening it, migrations, reading and writing data
 ├── src/theme/          # Colours and fonts

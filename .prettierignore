@@ -1,4 +1,6 @@
 package-lock.json
 coverage/
+# Made by scripts/build-city-list.js.
+src/location/cities.json
 # Another tool's files on the owner's computer, ignored by git.
 .github/modernize/

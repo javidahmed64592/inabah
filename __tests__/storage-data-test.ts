@@ -1,3 +1,4 @@
+import type { SavedLocation } from "@/location/saved-location";
 import { getKnownLines, setLineKnown } from "@/storage/known-lines";
 import { migrate } from "@/storage/migrations";
 import { defaultSettings, getSettings, setSetting } from "@/storage/settings";
@@ -15,7 +16,11 @@ describe("settings", () => {
     const db = await newDb();
 
     expect(await getSettings(db)).toEqual(defaultSettings);
-    expect(defaultSettings).toEqual({ school: "hanafi", theme: "system" });
+    expect(defaultSettings).toEqual({
+      school: "hanafi",
+      theme: "system",
+      location: null,
+    });
   });
 
   test("keep what is saved", async () => {
@@ -24,7 +29,10 @@ describe("settings", () => {
     await setSetting(db, "theme", "dark");
     await setSetting(db, "theme", "light");
 
-    expect(await getSettings(db)).toEqual({ school: "hanafi", theme: "light" });
+    expect(await getSettings(db)).toEqual({
+      ...defaultSettings,
+      theme: "light",
+    });
   });
 
   test("ignore values and keys this version doesn't know", async () => {
@@ -57,6 +65,60 @@ describe("settings", () => {
       setSetting(db, "theme", "sepia"),
     ).rejects.toThrow(/isn't a value of the theme setting/);
     expect((await getSettings(db)).theme).toBe("system");
+  });
+});
+
+describe("the location setting", () => {
+  const leeds: SavedLocation = {
+    source: "city",
+    latitude: 53.8,
+    longitude: -1.55,
+    timeZone: "Europe/London",
+    city: "Leeds",
+    region: "England",
+    countryCode: "GB",
+    country: "United Kingdom",
+  };
+
+  test("can be saved, changed and cleared", async () => {
+    const db = await newDb();
+    await setSetting(db, "location", leeds);
+    expect((await getSettings(db)).location).toEqual(leeds);
+
+    const nowhere = { ...leeds, city: null, region: null, country: null };
+    await setSetting(db, "location", nowhere);
+    expect((await getSettings(db)).location).toEqual(nowhere);
+
+    await setSetting(db, "location", null);
+    expect((await getSettings(db)).location).toBeNull();
+  });
+
+  test.each([
+    ["coordinates out of range", { ...leeds, latitude: 91 }],
+    ["no coordinates", { ...leeds, longitude: undefined }],
+    [
+      "a time zone the phone doesn't know",
+      { ...leeds, timeZone: "Mars/Olympus" },
+    ],
+    ["an unknown source", { ...leeds, source: "guess" }],
+    ["just a name", "Leeds"],
+  ])("ignores a saved one with %s", async (_, value) => {
+    const db = await newDb();
+    await db.run("INSERT INTO settings (key, value) VALUES (?, ?)", [
+      "location",
+      JSON.stringify(value),
+    ]);
+    expect((await getSettings(db)).location).toBeNull();
+  });
+
+  test("an error saving one doesn't say where it is", async () => {
+    const db = await newDb();
+    const error = await setSetting(db, "location", {
+      ...leeds,
+      timeZone: "Mars/Olympus",
+    }).catch((e: Error) => e);
+    expect(String(error)).toMatch(/isn't a value of the location setting/);
+    expect(String(error)).not.toMatch(/Leeds|53\.8|Mars/);
   });
 });
 

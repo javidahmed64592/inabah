@@ -1,3 +1,4 @@
+import { LocationLink } from "@/components/location-link";
 import { Body, Screen } from "@/components/screen";
 
 export default function PrayerTimesScreen() {
@@ -6,6 +7,7 @@ export default function PrayerTimesScreen() {
       <Body>
         The times of the five daily prayers for where you are will be here.
       </Body>
+      <LocationLink />
     </Screen>
   );
 }
