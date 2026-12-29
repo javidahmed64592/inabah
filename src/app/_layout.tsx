@@ -80,6 +80,7 @@ function Navigation() {
           options={{ title: "Working out times" }}
         />
         <Stack.Screen name="location" options={{ title: "Location" }} />
+        <Stack.Screen name="wudu" options={{ title: "Wudu" }} />
         <Stack.Screen name="arabic-check" options={{ title: "Arabic text" }} />
         <Stack.Screen name="storage-check" options={{ title: "Saved data" }} />
         <Stack.Screen
