@@ -122,20 +122,24 @@ export const lineUseSchema = z.strictObject({
 });
 export type LineUse = z.infer<typeof lineUseSchema>;
 
-/** The positions of the prayer. */
+/** The positions of the prayer. Plain `standing` has the arms at the sides. */
 export const positions = [
+  "standing-hands-raised",
+  "standing-hands-folded",
   "standing",
   "bowing",
   "prostrating",
   "sitting",
+  "sitting-head-right",
+  "sitting-head-left",
 ] as const;
 export type Position = (typeof positions)[number];
 
 /** One step of a prayer. */
 export const prayerStepSchema = z.strictObject({
   id: idSchema,
-  /** The rakah this step is in, from 1. */
-  rakah: z.int().min(1),
+  /** The rakah this step is in, from 1, or `closing` after the last one. */
+  rakah: z.union([z.int().min(1), z.literal("closing")]),
   position: z.enum(positions),
   title: z.string().trim().min(1),
   instruction: reviewedTextSchema,
@@ -165,6 +169,8 @@ export const guideStepSchema = z.strictObject({
   id: idSchema,
   title: z.string().trim().min(1),
   instruction: reviewedTextSchema,
+  /** How many times it is done, if the guide gives a number. */
+  times: z.int().min(1).optional(),
   lines: z.array(lineUseSchema),
 });
 export type GuideStep = z.infer<typeof guideStepSchema>;
