@@ -69,6 +69,12 @@ export default function SettingsScreen() {
           >
             <Text>Developer: check saved data</Text>
           </Link>
+          <Link
+            href="/figure-check"
+            style={[styles.link, { color: colors.primary }]}
+          >
+            <Text>Developer: check prayer figure</Text>
+          </Link>
         </>
       )}
     </Screen>

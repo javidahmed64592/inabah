@@ -122,12 +122,17 @@ export const lineUseSchema = z.strictObject({
 });
 export type LineUse = z.infer<typeof lineUseSchema>;
 
-/** The positions of the prayer. */
+/** The positions of the prayer. Each has a drawing (`PrayerFigure`). */
 export const positions = [
+  "standing-hands-raised",
+  "standing-hands-folded",
+  /** Arms at the sides. */
   "standing",
   "bowing",
   "prostrating",
   "sitting",
+  "sitting-head-right",
+  "sitting-head-left",
 ] as const;
 export type Position = (typeof positions)[number];
 
