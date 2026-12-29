@@ -216,7 +216,7 @@ Show a reviewed text's status with `DraftLabel` (`src/components/draft-label.tsx
 
 A new file must be listed in `src/content/index.ts`. `npm run validate:content` (and CI's "Validate content" step) checks every file with `validateContent()` in `src/content/validate.ts`, and fails on a missing source, an invalid status, an unknown field, an id used twice, a line id that doesn't exist, a file whose school doesn't match its name, or a file that isn't listed. Each problem names the file and where in it. `src/content/samples/` holds content used only to check rendering, and isn't checked.
 
-`__tests__/prayer-content-test.ts` checks the prayer's steps against the plan. It also compares the Qur'an passages with Tanzil's file, once that is saved, unchanged, as `test-utils/tanzil/quran-uthmani.txt`; until then the comparison is listed as a "todo" test. Points for the reviewer to settle are in `docs/reviewer_questions.md`.
+`__tests__/prayer-content-test.ts` checks the prayer's steps against the plan. It also compares the Qur'an passages character by character with Tanzil's own file, kept unchanged in `test-utils/tanzil/quran-uthmani.txt`. Never edit that file; to update it, download it again from [tanzil.net/download](https://tanzil.net/download/) (Uthmani, "Text (with aya numbers)", the page's default options). Points for the reviewer to settle are in `docs/reviewer_questions.md`.
 
 ## CI
 

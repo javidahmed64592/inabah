@@ -2,7 +2,7 @@
 // are, and the order, positions and repeat counts of the steps. The words
 // themselves are only in the content files, never repeated here.
 
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 
 import { contentFiles } from "@/content";
 import type { GuidesFile, Line, PrayersFile } from "@/content/schema";
@@ -47,32 +47,27 @@ describe("the Qur'an passages", () => {
     }
   });
 
-  // Tanzil's own file: https://tanzil.net/download, Uthmani, "Text (with
-  // aya numbers)", saved unchanged. It isn't in the repository yet.
-  const tanzilFile = "test-utils/tanzil/quran-uthmani.txt";
-  const title = "match Tanzil's file character by character";
-  if (existsSync(tanzilFile)) {
-    test(title, () => {
-      const verseText = new Map(
-        readFileSync(tanzilFile, "utf8")
-          .split(/\r?\n/)
-          .map((row) => row.split("|"))
-          .filter((parts) => parts.length === 3)
-          .map(([surah, ayah, text]) => [`quran-${surah}-${ayah}`, text]),
-      );
-      const bismillah = verseText.get("quran-1-1")!;
-      for (const id of quran) {
-        let expected = verseText.get(id)!;
-        // The file puts the Bismillah at the start of a surah's first verse.
-        if (id !== "quran-1-1" && expected.startsWith(`${bismillah} `)) {
-          expected = expected.slice(bismillah.length + 1);
-        }
-        expect(byId(id).arabic.text).toBe(expected);
+  // Tanzil's own file, saved unchanged from https://tanzil.net/download
+  // (Uthmani, "Text (with aya numbers)", with the page's default options).
+  test("match Tanzil's file character by character", () => {
+    const verseText = new Map(
+      readFileSync("test-utils/tanzil/quran-uthmani.txt", "utf8")
+        .split("\n")
+        .map((row) => row.split("|"))
+        .filter((parts) => parts.length === 3)
+        .map(([surah, ayah, text]) => [`quran-${surah}-${ayah}`, text]),
+    );
+    expect(verseText.size).toBe(6236);
+    const bismillah = verseText.get("quran-1-1")!;
+    for (const id of quran) {
+      let expected = verseText.get(id)!;
+      // The file puts the Bismillah at the start of a surah's first verse.
+      if (id !== "quran-1-1" && expected.startsWith(`${bismillah} `)) {
+        expected = expected.slice(bismillah.length + 1);
       }
-    });
-  } else {
-    test.todo(title);
-  }
+      expect(byId(id).arabic.text).toBe(expected);
+    }
+  });
 });
 
 test("the other words of the prayer name their hadith, link and grading", () => {

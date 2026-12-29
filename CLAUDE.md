@@ -48,7 +48,7 @@ Keep this section true: update it in the same change that adds or changes a part
 - `src/content/`: religious content in JSON files, with its schema and validator. `samples/` holds content used only to check rendering, and isn't validated.
 - `src/storage/`: the on-device database: opening it, migrations, and the functions that read and write each kind of data.
 - `__tests__/`: tests, named `*-test.tsx`. Not in `src/app/`, for the reason above.
-- `test-utils/`: helpers for tests, such as `openNodeDb()`, which runs the storage code against real SQLite in Node.
+- `test-utils/`: helpers for tests, such as `openNodeDb()`, which runs the storage code against real SQLite in Node. `tanzil/quran-uthmani.txt` is Tanzil's own file, which the Qur'an passages are compared with; never edit it.
 - `assets/images/`: the app icon and splash image (placeholders from Expo's template for now).
 - `plugins/`: Expo config plugins, which change the generated native projects. `with-android-release-signing.js` signs release builds with the upload key named in `~/.gradle/gradle.properties`; `with-release-content-check.js` stops a public release that contains draft content.
 - `scripts/`: Node scripts, such as `check-release-content.js`.
