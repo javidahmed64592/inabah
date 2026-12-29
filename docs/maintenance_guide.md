@@ -188,6 +188,8 @@ Tests live in `__tests__/` and are named `*-test.tsx`. They aren't put in `src/a
 
 Storage tests use real SQLite: `openNodeDb()` in `test-utils/node-db.ts` gives the storage code a database from Node's built-in `node:sqlite`, in memory or in a file, in place of expo-sqlite, which only runs on a phone. A screen test that renders the app's layout mocks `@/storage/open` with one of these (see `__tests__/tabs-test.tsx`).
 
+Prayer time tests change the time zone they run in with `setPhoneTimeZone()`, to check that the phone's own time zone makes no difference. It comes from the test environment in `test-utils/time-zone-environment.js`, which a test file asks for with a `@jest-environment` comment at the top (see `__tests__/prayer-times-test.ts`). The same file compares the times with published timetables, allowing a minute for rounding.
+
 Tests of anything animated run Reanimated without its native code: Jest's `resolver` in `package.json` and `test-utils/setup-reanimated.js` set this up, and animations then follow Jest's fake timers (see `__tests__/prayer-figure-test.tsx`).
 
 ### Changing the Prayer Figure
@@ -244,6 +246,7 @@ inabah/
 ├── src/app/            # Screens: each file is a screen (Expo Router), _layout.tsx wraps them
 ├── src/components/     # Shared components
 ├── src/content/        # Religious content in JSON files, its schema and its validator
+├── src/prayer-times/   # Working out prayer times, and the settings for it
 ├── src/storage/        # The on-device database: opening it, migrations, reading and writing data
 ├── src/theme/          # Colours and fonts
 └── test-utils/         # Helpers for tests

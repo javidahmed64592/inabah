@@ -20,6 +20,12 @@ Religious text (Qur'an, hadith and the words of the prayer) is only ever taken f
 | ----------------------------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | Amiri Quran, for Arabic and Qur'anic text | The [`@expo-google-fonts/amiri-quran`](https://github.com/expo/google-fonts) package | [Amiri](https://github.com/aliftype/amiri), © 2010-2022 The Amiri Quran Project Authors | [SIL Open Font License 1.1](https://openfontlicense.org); the licence comes with the package as `LICENSE_FONT` |
 
+## Libraries
+
+| What                                    | Where                                                      | Source                                                             | Terms                                                |
+| --------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------- |
+| Adhan, which works out the prayer times | The [`adhan`](https://www.npmjs.com/package/adhan) package | [adhan-js](https://github.com/batoulapps/adhan-js), by Batoul Apps | MIT; the licence comes with the package as `LICENSE` |
+
 ## Images
 
 | What                                  | Where     | Source                                                                                                       | Terms                              |
