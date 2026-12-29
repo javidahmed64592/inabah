@@ -776,5 +776,130 @@
       "grade": "Sahih",
       "by": "al-Albani"
     }
+  },
+  {
+    "id": "thana",
+    "arabic": {
+      "text": "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَى جَدُّكَ وَلاَ إِلَهَ غَيْرُكَ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Subḥānaka llāhumma wa bi-ḥamdika wa tabāraka smuka wa taʿālā jadduka wa lā ilāha ghayruk",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "Glory and praise be to You, O Allah. Blessed is Your name, exalted is Your majesty, and there is no god but You",
+      "status": "draft"
+    },
+    "source": {
+      "type": "hadith",
+      "name": "Sunan Abi Dawud, on Sunnah.com",
+      "url": "https://sunnah.com/abudawud:775",
+      "reference": "Sunan Abi Dawud 775"
+    },
+    "grading": {
+      "grade": "Sahih",
+      "by": "al-Albani"
+    }
+  },
+  {
+    "id": "refuge",
+    "arabic": {
+      "text": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Aʿūdhu billāhi mina sh-shayṭāni r-rajīm",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "I seek refuge with Allah from Satan, the outcast",
+      "status": "draft"
+    },
+    "source": {
+      "type": "hadith",
+      "name": "Sahih al-Bukhari, on Sunnah.com",
+      "url": "https://sunnah.com/bukhari:6115",
+      "reference": "Sahih al-Bukhari 6115"
+    },
+    "grading": {
+      "grade": "Sahih",
+      "by": "al-Bukhari, by including it in his Sahih"
+    }
+  },
+  {
+    "id": "ameen",
+    "arabic": {
+      "text": "آمِينَ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Āmīn",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "Amen: O Allah, answer",
+      "status": "draft"
+    },
+    "source": {
+      "type": "hadith",
+      "name": "Sahih al-Bukhari, on Sunnah.com",
+      "url": "https://sunnah.com/bukhari:780",
+      "reference": "Sahih al-Bukhari 780"
+    },
+    "grading": {
+      "grade": "Sahih",
+      "by": "al-Bukhari, by including it in his Sahih"
+    }
+  },
+  {
+    "id": "dua-1",
+    "arabic": {
+      "text": "اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا وَلاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Allāhumma innī ẓalamtu nafsī ẓulman kathīran wa lā yaghfiru dh-dhunūba illā ant",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "O Allah, I have greatly wronged myself, and none forgives sins but You",
+      "status": "draft"
+    },
+    "source": {
+      "type": "hadith",
+      "name": "Sahih al-Bukhari, on Sunnah.com",
+      "url": "https://sunnah.com/bukhari:834",
+      "reference": "Sahih al-Bukhari 834"
+    },
+    "grading": {
+      "grade": "Sahih",
+      "by": "al-Bukhari, by including it in his Sahih"
+    }
+  },
+  {
+    "id": "dua-2",
+    "arabic": {
+      "text": "فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ، وَارْحَمْنِي إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Faghfir lī maghfiratan min ʿindik, warḥamnī, innaka anta l-ghafūru r-raḥīm",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "So grant me forgiveness from You and have mercy on me. You are the Forgiving, the Merciful",
+      "status": "draft"
+    },
+    "source": {
+      "type": "hadith",
+      "name": "Sahih al-Bukhari, on Sunnah.com",
+      "url": "https://sunnah.com/bukhari:834",
+      "reference": "Sahih al-Bukhari 834"
+    },
+    "grading": {
+      "grade": "Sahih",
+      "by": "al-Bukhari, by including it in his Sahih"
+    }
   }
 ]

@@ -31,17 +31,77 @@
           ]
         },
         {
+          "id": "rakah-1-opening",
+          "rakah": 1,
+          "position": "standing-hands-folded",
+          "title": "Opening supplication",
+          "instruction": {
+            "text": "Fold your right hand over your left: men below the navel, women on the chest. Say these words quietly.",
+            "status": "draft",
+            "source": {
+              "type": "scholarly",
+              "name": "The Complete Hanafi Prayer, by Shaykh Sohail Hanif (Qibla.com, on IslamQA.org)",
+              "url": "https://islamqa.org/hanafi/qibla-hanafi/34451/the-complete-hanafi-prayer/",
+              "reference": "The Complete Hanafi Prayer"
+            }
+          },
+          "lines": [
+            {
+              "line": "thana",
+              "cue": {
+                "text": "quietly",
+                "status": "draft",
+                "source": {
+                  "type": "scholarly",
+                  "name": "The Complete Hanafi Prayer, by Shaykh Sohail Hanif (Qibla.com, on IslamQA.org)",
+                  "url": "https://islamqa.org/hanafi/qibla-hanafi/34451/the-complete-hanafi-prayer/",
+                  "reference": "The Complete Hanafi Prayer"
+                }
+              }
+            },
+            {
+              "line": "refuge",
+              "cue": {
+                "text": "quietly",
+                "status": "draft",
+                "source": {
+                  "type": "scholarly",
+                  "name": "The Complete Hanafi Prayer, by Shaykh Sohail Hanif (Qibla.com, on IslamQA.org)",
+                  "url": "https://islamqa.org/hanafi/qibla-hanafi/34451/the-complete-hanafi-prayer/",
+                  "reference": "The Complete Hanafi Prayer"
+                }
+              }
+            }
+          ]
+        },
+        {
           "id": "rakah-1-fatihah",
           "rakah": 1,
           "position": "standing-hands-folded",
           "title": "Recite Al-Fatihah",
           "instruction": {
-            "text": "Stand with your hands folded in front of you.",
-            "status": "draft"
+            "text": "Keep your hands folded. Say the Bismillah and Ameen quietly.",
+            "status": "draft",
+            "source": {
+              "type": "scholarly",
+              "name": "The Complete Hanafi Prayer, by Shaykh Sohail Hanif (Qibla.com, on IslamQA.org)",
+              "url": "https://islamqa.org/hanafi/qibla-hanafi/34451/the-complete-hanafi-prayer/",
+              "reference": "The Complete Hanafi Prayer"
+            }
           },
           "lines": [
             {
-              "line": "quran-1-1"
+              "line": "quran-1-1",
+              "cue": {
+                "text": "quietly",
+                "status": "draft",
+                "source": {
+                  "type": "scholarly",
+                  "name": "Saying Basmala Before & After the Fatiha: The Position of the Hanafi School, by Shaykh Faraz Rabbani (SeekersGuidance)",
+                  "url": "https://seekersguidance.org/answers/hanafi-fiqh/saying-basmala-before-after-the-fatiha-the-position-of-the-hanafi-school/",
+                  "reference": "Citing al-Durr al-Mukhtar and Radd al-Muhtar"
+                }
+              }
             },
             {
               "line": "quran-1-2"
@@ -60,6 +120,19 @@
             },
             {
               "line": "quran-1-7"
+            },
+            {
+              "line": "ameen",
+              "cue": {
+                "text": "quietly",
+                "status": "draft",
+                "source": {
+                  "type": "scholarly",
+                  "name": "The Complete Hanafi Prayer, by Shaykh Sohail Hanif (Qibla.com, on IslamQA.org)",
+                  "url": "https://islamqa.org/hanafi/qibla-hanafi/34451/the-complete-hanafi-prayer/",
+                  "reference": "The Complete Hanafi Prayer"
+                }
+              }
             }
           ]
         },
@@ -239,7 +312,17 @@
               }
             },
             {
-              "line": "quran-1-1"
+              "line": "quran-1-1",
+              "cue": {
+                "text": "quietly",
+                "status": "draft",
+                "source": {
+                  "type": "scholarly",
+                  "name": "Saying Basmala Before & After the Fatiha: The Position of the Hanafi School, by Shaykh Faraz Rabbani (SeekersGuidance)",
+                  "url": "https://seekersguidance.org/answers/hanafi-fiqh/saying-basmala-before-after-the-fatiha-the-position-of-the-hanafi-school/",
+                  "reference": "Citing al-Durr al-Mukhtar and Radd al-Muhtar"
+                }
+              }
             },
             {
               "line": "quran-1-2"
@@ -258,6 +341,19 @@
             },
             {
               "line": "quran-1-7"
+            },
+            {
+              "line": "ameen",
+              "cue": {
+                "text": "quietly",
+                "status": "draft",
+                "source": {
+                  "type": "scholarly",
+                  "name": "The Complete Hanafi Prayer, by Shaykh Sohail Hanif (Qibla.com, on IslamQA.org)",
+                  "url": "https://islamqa.org/hanafi/qibla-hanafi/34451/the-complete-hanafi-prayer/",
+                  "reference": "The Complete Hanafi Prayer"
+                }
+              }
             }
           ]
         },
@@ -480,6 +576,30 @@
             },
             {
               "line": "blessings-3"
+            }
+          ]
+        },
+        {
+          "id": "dua",
+          "rakah": "closing",
+          "position": "sitting",
+          "title": "Make a short dua",
+          "instruction": {
+            "text": "Remain sitting. This is one short dua you can say before the salam.",
+            "status": "draft",
+            "source": {
+              "type": "scholarly",
+              "name": "The Complete Hanafi Prayer, by Shaykh Sohail Hanif (Qibla.com, on IslamQA.org)",
+              "url": "https://islamqa.org/hanafi/qibla-hanafi/34451/the-complete-hanafi-prayer/",
+              "reference": "The Complete Hanafi Prayer"
+            }
+          },
+          "lines": [
+            {
+              "line": "dua-1"
+            },
+            {
+              "line": "dua-2"
             }
           ]
         },
