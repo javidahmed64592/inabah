@@ -1,0 +1,52 @@
+# Questions for the Reviewer
+
+Points in the prayer and wudu content that the sources don't settle, for the reviewer to answer. Nothing here is in the app as an answer.
+
+## Prayer
+
+The order follows [Sahih al-Bukhari 793](https://sunnah.com/bukhari:793).
+
+- Are the repeat counts right: three times in bowing and in prostration, and "My Lord, forgive me" twice between prostrations?
+- Is each instruction right, such as where the hands go when standing, bowing and sitting?
+- Is each takbir said at the moment its cue gives?
+- Are the Hanafi details below right for a beginner?
+- Is "My Lord, forgive me" right between the prostrations? [One Hanafi answer](https://seekersguidance.org/answers/hanafi-fiqh/is-there-a-supplication-while-sitting-between-prostrations/) says no specific words are sunna there, but asking forgiveness is good.
+- Should the guide teach raising the index finger in the tashahhud? The source below counts it as sunna; the guide leaves it out for now.
+- Where should women raise their hands to, and how should they bow, prostrate and sit? The source below gives some differences; only the folded hands are in the guide so far.
+- Is the dua from [Sahih al-Bukhari 834](https://sunnah.com/bukhari:834) a good one to teach before the salam?
+
+### Required and Recommended
+
+What published Hanafi answers say about the parts of the prayer in the guide. Necessary (wajib) is required; sunna is recommended. Please confirm each one, and what is obligatory (fard).
+
+| Part                                                       | Ruling given                            | Source |
+| ---------------------------------------------------------- | --------------------------------------- | ------ |
+| Saying "Allahu akbar" to begin                             | Necessary                               | 1      |
+| Raising the hands at the start                             | Sunna                                   | 1      |
+| Folding the hands: men below the navel, women on the chest | Sunna                                   | 1      |
+| Opening supplication (thana), quietly, first rakah only    | Sunna                                   | 1      |
+| Seeking refuge, quietly, first rakah only                  | Sunna                                   | 1      |
+| Bismillah before Al-Fatihah, quietly, in every rakah       | Sunna                                   | 1, 2   |
+| Reciting at least one verse                                | Obligatory                              | 1      |
+| Al-Fatihah                                                 | Necessary                               | 1      |
+| Ameen, quietly                                             | Sunna                                   | 1      |
+| Bismillah before the short surah                           | Good, not a confirmed sunna             | 2      |
+| Three short verses, or one long one, after Al-Fatihah      | Necessary                               | 1      |
+| The words of bowing and prostrating, three times           | Sunna                                   | 1      |
+| Being still for a moment in each position                  | Necessary                               | 1      |
+| Tashahhud                                                  | Necessary                               | 1      |
+| Blessings on the Prophet ﷺ                                 | Sunna                                   | 1      |
+| A dua before the salam                                     | Sunna                                   | 1      |
+| Salam to each side                                         | Necessary; "and Allah's mercy" is sunna | 1      |
+
+1. [The Complete Hanafi Prayer](https://islamqa.org/hanafi/qibla-hanafi/34451/the-complete-hanafi-prayer/), Shaykh Sohail Hanif, citing Ala al-Din Abidin's _Gifts of Guidance_.
+2. [Saying Basmala Before & After the Fatiha](https://seekersguidance.org/answers/hanafi-fiqh/saying-basmala-before-after-the-fatiha-the-position-of-the-hanafi-school/), Shaykh Faraz Rabbani, citing _al-Durr al-Mukhtar_ and _Radd al-Muhtar_.
+
+## Wudu
+
+The steps follow [Sahih al-Bukhari 159](https://sunnah.com/bukhari:159).
+
+- That narration gives no number for rinsing the mouth and nose. Should the guide give one?
+- It gives no number for wiping the head either, although it does for the hands, face, forearms and feet. The guide says once: is that right?
+- Should these be added, and from which source: the intention, the Bismillah, wiping the ears, and any words said afterwards?
+- Which steps are required, and which are recommended?

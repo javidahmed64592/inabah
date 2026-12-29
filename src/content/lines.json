@@ -1,1 +1,905 @@
-[]
+[
+  {
+    "id": "quran-1-1",
+    "arabic": {
+      "text": "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Bismi llāhi r-raḥmāni r-raḥīm",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "In the name of Allah, the Beneficent, the Merciful.",
+      "status": "draft",
+      "source": {
+        "type": "quran",
+        "name": "The Meaning of the Glorious Koran, translated by Marmaduke Pickthall (1930)",
+        "url": "https://tanzil.net/trans/en.pickthall",
+        "reference": "1:1"
+      }
+    },
+    "source": {
+      "type": "quran",
+      "name": "Tanzil Quran Text (Uthmani, Version 1.1)",
+      "url": "https://tanzil.net",
+      "reference": "1:1"
+    }
+  },
+  {
+    "id": "quran-1-2",
+    "arabic": {
+      "text": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Al-ḥamdu lillāhi rabbi l-ʿālamīn",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "Praise be to Allah, Lord of the Worlds,",
+      "status": "draft",
+      "source": {
+        "type": "quran",
+        "name": "The Meaning of the Glorious Koran, translated by Marmaduke Pickthall (1930)",
+        "url": "https://tanzil.net/trans/en.pickthall",
+        "reference": "1:2"
+      }
+    },
+    "source": {
+      "type": "quran",
+      "name": "Tanzil Quran Text (Uthmani, Version 1.1)",
+      "url": "https://tanzil.net",
+      "reference": "1:2"
+    }
+  },
+  {
+    "id": "quran-1-3",
+    "arabic": {
+      "text": "ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Ar-raḥmāni r-raḥīm",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "The Beneficent, the Merciful.",
+      "status": "draft",
+      "source": {
+        "type": "quran",
+        "name": "The Meaning of the Glorious Koran, translated by Marmaduke Pickthall (1930)",
+        "url": "https://tanzil.net/trans/en.pickthall",
+        "reference": "1:3"
+      }
+    },
+    "source": {
+      "type": "quran",
+      "name": "Tanzil Quran Text (Uthmani, Version 1.1)",
+      "url": "https://tanzil.net",
+      "reference": "1:3"
+    }
+  },
+  {
+    "id": "quran-1-4",
+    "arabic": {
+      "text": "مَـٰلِكِ يَوْمِ ٱلدِّينِ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Māliki yawmi d-dīn",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "Master of the Day of Judgment,",
+      "status": "draft",
+      "source": {
+        "type": "quran",
+        "name": "The Meaning of the Glorious Koran, translated by Marmaduke Pickthall (1930)",
+        "url": "https://tanzil.net/trans/en.pickthall",
+        "reference": "1:4"
+      }
+    },
+    "source": {
+      "type": "quran",
+      "name": "Tanzil Quran Text (Uthmani, Version 1.1)",
+      "url": "https://tanzil.net",
+      "reference": "1:4"
+    }
+  },
+  {
+    "id": "quran-1-5",
+    "arabic": {
+      "text": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Iyyāka naʿbudu wa iyyāka nastaʿīn",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "Thee (alone) we worship; Thee (alone) we ask for help.",
+      "status": "draft",
+      "source": {
+        "type": "quran",
+        "name": "The Meaning of the Glorious Koran, translated by Marmaduke Pickthall (1930)",
+        "url": "https://tanzil.net/trans/en.pickthall",
+        "reference": "1:5"
+      }
+    },
+    "source": {
+      "type": "quran",
+      "name": "Tanzil Quran Text (Uthmani, Version 1.1)",
+      "url": "https://tanzil.net",
+      "reference": "1:5"
+    }
+  },
+  {
+    "id": "quran-1-6",
+    "arabic": {
+      "text": "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Ihdina ṣ-ṣirāṭa l-mustaqīm",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "Show us the straight path,",
+      "status": "draft",
+      "source": {
+        "type": "quran",
+        "name": "The Meaning of the Glorious Koran, translated by Marmaduke Pickthall (1930)",
+        "url": "https://tanzil.net/trans/en.pickthall",
+        "reference": "1:6"
+      }
+    },
+    "source": {
+      "type": "quran",
+      "name": "Tanzil Quran Text (Uthmani, Version 1.1)",
+      "url": "https://tanzil.net",
+      "reference": "1:6"
+    }
+  },
+  {
+    "id": "quran-1-7",
+    "arabic": {
+      "text": "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Ṣirāṭa lladhīna anʿamta ʿalayhim, ghayri l-maghḍūbi ʿalayhim wa la ḍ-ḍāllīn",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "The path of those whom Thou hast favoured; Not the (path) of those who earn Thine anger nor of those who go astray.",
+      "status": "draft",
+      "source": {
+        "type": "quran",
+        "name": "The Meaning of the Glorious Koran, translated by Marmaduke Pickthall (1930)",
+        "url": "https://tanzil.net/trans/en.pickthall",
+        "reference": "1:7"
+      }
+    },
+    "source": {
+      "type": "quran",
+      "name": "Tanzil Quran Text (Uthmani, Version 1.1)",
+      "url": "https://tanzil.net",
+      "reference": "1:7"
+    }
+  },
+  {
+    "id": "quran-108-1",
+    "arabic": {
+      "text": "إِنَّآ أَعْطَيْنَـٰكَ ٱلْكَوْثَرَ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Innā aʿṭaynāka l-kawthar",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "Lo! We have given thee Abundance;",
+      "status": "draft",
+      "source": {
+        "type": "quran",
+        "name": "The Meaning of the Glorious Koran, translated by Marmaduke Pickthall (1930)",
+        "url": "https://tanzil.net/trans/en.pickthall",
+        "reference": "108:1"
+      }
+    },
+    "source": {
+      "type": "quran",
+      "name": "Tanzil Quran Text (Uthmani, Version 1.1)",
+      "url": "https://tanzil.net",
+      "reference": "108:1"
+    }
+  },
+  {
+    "id": "quran-108-2",
+    "arabic": {
+      "text": "فَصَلِّ لِرَبِّكَ وَٱنْحَرْ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Faṣalli li-rabbika wanḥar",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "So pray unto thy Lord, and sacrifice.",
+      "status": "draft",
+      "source": {
+        "type": "quran",
+        "name": "The Meaning of the Glorious Koran, translated by Marmaduke Pickthall (1930)",
+        "url": "https://tanzil.net/trans/en.pickthall",
+        "reference": "108:2"
+      }
+    },
+    "source": {
+      "type": "quran",
+      "name": "Tanzil Quran Text (Uthmani, Version 1.1)",
+      "url": "https://tanzil.net",
+      "reference": "108:2"
+    }
+  },
+  {
+    "id": "quran-108-3",
+    "arabic": {
+      "text": "إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Inna shāniʾaka huwa l-abtar",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "Lo! it is thy insulter (and not thou) who is without posterity.",
+      "status": "draft",
+      "source": {
+        "type": "quran",
+        "name": "The Meaning of the Glorious Koran, translated by Marmaduke Pickthall (1930)",
+        "url": "https://tanzil.net/trans/en.pickthall",
+        "reference": "108:3"
+      }
+    },
+    "source": {
+      "type": "quran",
+      "name": "Tanzil Quran Text (Uthmani, Version 1.1)",
+      "url": "https://tanzil.net",
+      "reference": "108:3"
+    }
+  },
+  {
+    "id": "quran-112-1",
+    "arabic": {
+      "text": "قُلْ هُوَ ٱللَّهُ أَحَدٌ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Qul huwa llāhu aḥad",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "Say: He is Allah, the One!",
+      "status": "draft",
+      "source": {
+        "type": "quran",
+        "name": "The Meaning of the Glorious Koran, translated by Marmaduke Pickthall (1930)",
+        "url": "https://tanzil.net/trans/en.pickthall",
+        "reference": "112:1"
+      }
+    },
+    "source": {
+      "type": "quran",
+      "name": "Tanzil Quran Text (Uthmani, Version 1.1)",
+      "url": "https://tanzil.net",
+      "reference": "112:1"
+    }
+  },
+  {
+    "id": "quran-112-2",
+    "arabic": {
+      "text": "ٱللَّهُ ٱلصَّمَدُ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Allāhu ṣ-ṣamad",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "Allah, the eternally Besought of all!",
+      "status": "draft",
+      "source": {
+        "type": "quran",
+        "name": "The Meaning of the Glorious Koran, translated by Marmaduke Pickthall (1930)",
+        "url": "https://tanzil.net/trans/en.pickthall",
+        "reference": "112:2"
+      }
+    },
+    "source": {
+      "type": "quran",
+      "name": "Tanzil Quran Text (Uthmani, Version 1.1)",
+      "url": "https://tanzil.net",
+      "reference": "112:2"
+    }
+  },
+  {
+    "id": "quran-112-3",
+    "arabic": {
+      "text": "لَمْ يَلِدْ وَلَمْ يُولَدْ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Lam yalid wa lam yūlad",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "He begetteth not nor was begotten.",
+      "status": "draft",
+      "source": {
+        "type": "quran",
+        "name": "The Meaning of the Glorious Koran, translated by Marmaduke Pickthall (1930)",
+        "url": "https://tanzil.net/trans/en.pickthall",
+        "reference": "112:3"
+      }
+    },
+    "source": {
+      "type": "quran",
+      "name": "Tanzil Quran Text (Uthmani, Version 1.1)",
+      "url": "https://tanzil.net",
+      "reference": "112:3"
+    }
+  },
+  {
+    "id": "quran-112-4",
+    "arabic": {
+      "text": "وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Wa lam yakun lahū kufuwan aḥad",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "And there is none comparable unto Him.",
+      "status": "draft",
+      "source": {
+        "type": "quran",
+        "name": "The Meaning of the Glorious Koran, translated by Marmaduke Pickthall (1930)",
+        "url": "https://tanzil.net/trans/en.pickthall",
+        "reference": "112:4"
+      }
+    },
+    "source": {
+      "type": "quran",
+      "name": "Tanzil Quran Text (Uthmani, Version 1.1)",
+      "url": "https://tanzil.net",
+      "reference": "112:4"
+    }
+  },
+  {
+    "id": "takbir",
+    "arabic": {
+      "text": "اللَّهُ أَكْبَرُ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Allāhu akbar",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "Allah is the greatest",
+      "status": "draft"
+    },
+    "source": {
+      "type": "hadith",
+      "name": "Sunan Abi Dawud, on Sunnah.com",
+      "url": "https://sunnah.com/abudawud:832",
+      "reference": "Sunan Abi Dawud 832"
+    },
+    "grading": {
+      "grade": "Hasan",
+      "by": "al-Albani"
+    }
+  },
+  {
+    "id": "ruku",
+    "arabic": {
+      "text": "سُبْحَانَ رَبِّيَ الْعَظِيمِ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Subḥāna rabbiya l-ʿaẓīm",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "Glory be to my Lord, the Mighty",
+      "status": "draft"
+    },
+    "source": {
+      "type": "hadith",
+      "name": "Sunan Abi Dawud, on Sunnah.com",
+      "url": "https://sunnah.com/abudawud:871",
+      "reference": "Sunan Abi Dawud 871"
+    },
+    "grading": {
+      "grade": "Sahih",
+      "by": "al-Albani"
+    }
+  },
+  {
+    "id": "rising",
+    "arabic": {
+      "text": "سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Samiʿa llāhu liman ḥamidah",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "Allah hears those who praise Him",
+      "status": "draft"
+    },
+    "source": {
+      "type": "hadith",
+      "name": "Sahih al-Bukhari, on Sunnah.com",
+      "url": "https://sunnah.com/bukhari:796",
+      "reference": "Sahih al-Bukhari 796"
+    },
+    "grading": {
+      "grade": "Sahih",
+      "by": "al-Bukhari, by including it in his Sahih"
+    }
+  },
+  {
+    "id": "praise",
+    "arabic": {
+      "text": "رَبَّنَا لَكَ الْحَمْدُ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Rabbanā laka l-ḥamd",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "Our Lord, all praise is Yours",
+      "status": "draft"
+    },
+    "source": {
+      "type": "hadith",
+      "name": "Sahih al-Bukhari, on Sunnah.com",
+      "url": "https://sunnah.com/bukhari:789",
+      "reference": "Sahih al-Bukhari 789"
+    },
+    "grading": {
+      "grade": "Sahih",
+      "by": "al-Bukhari, by including it in his Sahih"
+    }
+  },
+  {
+    "id": "sujud",
+    "arabic": {
+      "text": "سُبْحَانَ رَبِّيَ الأَعْلَى",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Subḥāna rabbiya l-aʿlā",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "Glory be to my Lord, the Most High",
+      "status": "draft"
+    },
+    "source": {
+      "type": "hadith",
+      "name": "Sunan Abi Dawud, on Sunnah.com",
+      "url": "https://sunnah.com/abudawud:871",
+      "reference": "Sunan Abi Dawud 871"
+    },
+    "grading": {
+      "grade": "Sahih",
+      "by": "al-Albani"
+    }
+  },
+  {
+    "id": "forgiveness",
+    "arabic": {
+      "text": "رَبِّ اغْفِرْ لِي",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Rabbi ghfir lī",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "My Lord, forgive me",
+      "status": "draft"
+    },
+    "source": {
+      "type": "hadith",
+      "name": "Sunan Ibn Majah, on Sunnah.com",
+      "url": "https://sunnah.com/ibnmajah:897",
+      "reference": "Sunan Ibn Majah 897"
+    },
+    "grading": {
+      "grade": "Sahih",
+      "by": "Darussalam"
+    }
+  },
+  {
+    "id": "tashahhud-1",
+    "arabic": {
+      "text": "التَّحِيَّاتُ لِلَّهِ، وَالصَّلَوَاتُ وَالطَّيِّبَاتُ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "At-taḥiyyātu lillāh, waṣ-ṣalawātu waṭ-ṭayyibāt",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "All greetings, prayers and good things are for Allah",
+      "status": "draft"
+    },
+    "source": {
+      "type": "hadith",
+      "name": "Sahih al-Bukhari, on Sunnah.com",
+      "url": "https://sunnah.com/bukhari:831",
+      "reference": "Sahih al-Bukhari 831"
+    },
+    "grading": {
+      "grade": "Sahih",
+      "by": "al-Bukhari, by including it in his Sahih"
+    }
+  },
+  {
+    "id": "tashahhud-2",
+    "arabic": {
+      "text": "السَّلاَمُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "As-salāmu ʿalayka ayyuha n-nabiyyu wa raḥmatu llāhi wa barakātuh",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "Peace be on you, O Prophet, and Allah’s mercy and blessings",
+      "status": "draft"
+    },
+    "source": {
+      "type": "hadith",
+      "name": "Sahih al-Bukhari, on Sunnah.com",
+      "url": "https://sunnah.com/bukhari:831",
+      "reference": "Sahih al-Bukhari 831"
+    },
+    "grading": {
+      "grade": "Sahih",
+      "by": "al-Bukhari, by including it in his Sahih"
+    }
+  },
+  {
+    "id": "tashahhud-3",
+    "arabic": {
+      "text": "السَّلاَمُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "As-salāmu ʿalaynā wa ʿalā ʿibādi llāhi ṣ-ṣāliḥīn",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "Peace be on us and on Allah’s righteous servants",
+      "status": "draft"
+    },
+    "source": {
+      "type": "hadith",
+      "name": "Sahih al-Bukhari, on Sunnah.com",
+      "url": "https://sunnah.com/bukhari:831",
+      "reference": "Sahih al-Bukhari 831"
+    },
+    "grading": {
+      "grade": "Sahih",
+      "by": "al-Bukhari, by including it in his Sahih"
+    }
+  },
+  {
+    "id": "tashahhud-4",
+    "arabic": {
+      "text": "أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Ash-hadu an lā ilāha illa llāh, wa ash-hadu anna Muḥammadan ʿabduhu wa rasūluh",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "I bear witness that there is no god but Allah, and that Muhammad is His servant and messenger",
+      "status": "draft"
+    },
+    "source": {
+      "type": "hadith",
+      "name": "Sahih al-Bukhari, on Sunnah.com",
+      "url": "https://sunnah.com/bukhari:831",
+      "reference": "Sahih al-Bukhari 831"
+    },
+    "grading": {
+      "grade": "Sahih",
+      "by": "al-Bukhari, by including it in his Sahih"
+    }
+  },
+  {
+    "id": "blessings-1",
+    "arabic": {
+      "text": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ، وَعَلَى آلِ مُحَمَّدٍ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Allāhumma ṣalli ʿalā Muḥammad, wa ʿalā āli Muḥammad",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "O Allah, send Your blessing on Muhammad and the family of Muhammad",
+      "status": "draft"
+    },
+    "source": {
+      "type": "hadith",
+      "name": "Sahih al-Bukhari, on Sunnah.com",
+      "url": "https://sunnah.com/bukhari:3370",
+      "reference": "Sahih al-Bukhari 3370"
+    },
+    "grading": {
+      "grade": "Sahih",
+      "by": "al-Bukhari, by including it in his Sahih"
+    }
+  },
+  {
+    "id": "blessings-2",
+    "arabic": {
+      "text": "كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Kamā ṣallayta ʿalā Ibrāhīm, wa ʿalā āli Ibrāhīm",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "As You sent it on Abraham and the family of Abraham",
+      "status": "draft"
+    },
+    "source": {
+      "type": "hadith",
+      "name": "Sahih al-Bukhari, on Sunnah.com",
+      "url": "https://sunnah.com/bukhari:3370",
+      "reference": "Sahih al-Bukhari 3370"
+    },
+    "grading": {
+      "grade": "Sahih",
+      "by": "al-Bukhari, by including it in his Sahih"
+    }
+  },
+  {
+    "id": "blessings-3",
+    "arabic": {
+      "text": "إِنَّكَ حَمِيدٌ مَجِيدٌ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Innaka ḥamīdun majīd",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "You are praiseworthy and glorious",
+      "status": "draft"
+    },
+    "source": {
+      "type": "hadith",
+      "name": "Sahih al-Bukhari, on Sunnah.com",
+      "url": "https://sunnah.com/bukhari:3370",
+      "reference": "Sahih al-Bukhari 3370"
+    },
+    "grading": {
+      "grade": "Sahih",
+      "by": "al-Bukhari, by including it in his Sahih"
+    }
+  },
+  {
+    "id": "blessings-4",
+    "arabic": {
+      "text": "اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ، وَعَلَى آلِ مُحَمَّدٍ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Allāhumma bārik ʿalā Muḥammad, wa ʿalā āli Muḥammad",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "O Allah, bless Muhammad and the family of Muhammad",
+      "status": "draft"
+    },
+    "source": {
+      "type": "hadith",
+      "name": "Sahih al-Bukhari, on Sunnah.com",
+      "url": "https://sunnah.com/bukhari:3370",
+      "reference": "Sahih al-Bukhari 3370"
+    },
+    "grading": {
+      "grade": "Sahih",
+      "by": "al-Bukhari, by including it in his Sahih"
+    }
+  },
+  {
+    "id": "blessings-5",
+    "arabic": {
+      "text": "كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ، وَعَلَى آلِ إِبْرَاهِيمَ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Kamā bārakta ʿalā Ibrāhīm, wa ʿalā āli Ibrāhīm",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "As You blessed Abraham and the family of Abraham",
+      "status": "draft"
+    },
+    "source": {
+      "type": "hadith",
+      "name": "Sahih al-Bukhari, on Sunnah.com",
+      "url": "https://sunnah.com/bukhari:3370",
+      "reference": "Sahih al-Bukhari 3370"
+    },
+    "grading": {
+      "grade": "Sahih",
+      "by": "al-Bukhari, by including it in his Sahih"
+    }
+  },
+  {
+    "id": "salam",
+    "arabic": {
+      "text": "السَّلاَمُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "As-salāmu ʿalaykum wa raḥmatu llāh",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "Peace be on you, and Allah’s mercy",
+      "status": "draft"
+    },
+    "source": {
+      "type": "hadith",
+      "name": "Sunan Abi Dawud, on Sunnah.com",
+      "url": "https://sunnah.com/abudawud:996",
+      "reference": "Sunan Abi Dawud 996"
+    },
+    "grading": {
+      "grade": "Sahih",
+      "by": "al-Albani"
+    }
+  },
+  {
+    "id": "thana",
+    "arabic": {
+      "text": "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَى جَدُّكَ وَلاَ إِلَهَ غَيْرُكَ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Subḥānaka llāhumma wa bi-ḥamdika wa tabāraka smuka wa taʿālā jadduka wa lā ilāha ghayruk",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "Glory and praise be to You, O Allah. Blessed is Your name, exalted is Your majesty, and there is no god but You",
+      "status": "draft"
+    },
+    "source": {
+      "type": "hadith",
+      "name": "Sunan Abi Dawud, on Sunnah.com",
+      "url": "https://sunnah.com/abudawud:775",
+      "reference": "Sunan Abi Dawud 775"
+    },
+    "grading": {
+      "grade": "Sahih",
+      "by": "al-Albani"
+    }
+  },
+  {
+    "id": "refuge",
+    "arabic": {
+      "text": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Aʿūdhu billāhi mina sh-shayṭāni r-rajīm",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "I seek refuge with Allah from Satan, the outcast",
+      "status": "draft"
+    },
+    "source": {
+      "type": "hadith",
+      "name": "Sahih al-Bukhari, on Sunnah.com",
+      "url": "https://sunnah.com/bukhari:6115",
+      "reference": "Sahih al-Bukhari 6115"
+    },
+    "grading": {
+      "grade": "Sahih",
+      "by": "al-Bukhari, by including it in his Sahih"
+    }
+  },
+  {
+    "id": "ameen",
+    "arabic": {
+      "text": "آمِينَ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Āmīn",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "Amen: O Allah, answer",
+      "status": "draft"
+    },
+    "source": {
+      "type": "hadith",
+      "name": "Sahih al-Bukhari, on Sunnah.com",
+      "url": "https://sunnah.com/bukhari:780",
+      "reference": "Sahih al-Bukhari 780"
+    },
+    "grading": {
+      "grade": "Sahih",
+      "by": "al-Bukhari, by including it in his Sahih"
+    }
+  },
+  {
+    "id": "dua-1",
+    "arabic": {
+      "text": "اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا وَلاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Allāhumma innī ẓalamtu nafsī ẓulman kathīran wa lā yaghfiru dh-dhunūba illā ant",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "O Allah, I have greatly wronged myself, and none forgives sins but You",
+      "status": "draft"
+    },
+    "source": {
+      "type": "hadith",
+      "name": "Sahih al-Bukhari, on Sunnah.com",
+      "url": "https://sunnah.com/bukhari:834",
+      "reference": "Sahih al-Bukhari 834"
+    },
+    "grading": {
+      "grade": "Sahih",
+      "by": "al-Bukhari, by including it in his Sahih"
+    }
+  },
+  {
+    "id": "dua-2",
+    "arabic": {
+      "text": "فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ، وَارْحَمْنِي إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Faghfir lī maghfiratan min ʿindik, warḥamnī, innaka anta l-ghafūru r-raḥīm",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "So grant me forgiveness from You and have mercy on me. You are the Forgiving, the Merciful",
+      "status": "draft"
+    },
+    "source": {
+      "type": "hadith",
+      "name": "Sahih al-Bukhari, on Sunnah.com",
+      "url": "https://sunnah.com/bukhari:834",
+      "reference": "Sahih al-Bukhari 834"
+    },
+    "grading": {
+      "grade": "Sahih",
+      "by": "al-Bukhari, by including it in his Sahih"
+    }
+  }
+]
