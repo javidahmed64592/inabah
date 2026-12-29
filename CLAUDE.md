@@ -31,7 +31,8 @@ Keep this section true: update it in the same change that adds or changes a part
 - **Saved data check** (`src/app/storage-check.tsx`): development builds only, linked from Settings. Shows the database version and ticks a sample line, to check it is still there after the app restarts.
 - **Content** (`src/content/`): lines (`lines.json`), prayers (`prayers/<school>.json`) and guides (`guides/<school>.json`) in JSON, listed in `src/content/index.ts`. Their shape is a zod schema in `src/content/schema.ts`, which the types come from; zod is a dev dependency, so the app imports only types from it (`import type`). `validateContent()` in `src/content/validate.ts` checks every file in CI (`npm run validate:content`). The files are empty so far. The list of schools is in `src/content/schools.ts`, which settings use too.
 - **Drafts** (`src/components/draft-label.tsx`, `scripts/check-release-content.js`): wherever a content text is shown, `DraftLabel` shows "Draft, not yet reviewed" if its status is `draft`. Development builds and test builds (`npm run build:apk`) may contain drafts; any other release build is a public release, and fails before building if any text in `src/content/` is a draft, listing them (`plugins/with-release-content-check.js`). `src/content/samples/` is loaded only behind `__DEV__`, so it isn't in release builds, and isn't checked.
-- Not built yet: Learn to Pray's content (the practice screen, follow-along, help levels, the words of the prayer, wudu and sources), prayer times, Qibla, and the personal collection.
+- **Prayer times** (`src/prayer-times/`): `calculatePrayerTimes()` in `calculate.ts` wraps the `adhan` library, offline. It takes a location (coordinates and time zone), a calendar date and settings, and returns the moments of the five prayers and sunrise. Show them in the location's time zone, not the phone's. A time is null when it doesn't happen that day, inside the polar circles. The options and their defaults (Hanafi Asr, Muslim World League, the high-latitude rule `adhan` recommends) are in `settings.ts`; they aren't saved or shown yet. Get prayer times only from here, never from `adhan` directly: it reads dates in the phone's time zone and can be a day out near the date line.
+- Not built yet: Learn to Pray's content (the practice screen, follow-along, help levels, the words of the prayer, wudu and sources), choosing a location and the prayer time screens, Qibla, and the personal collection.
 
 ## Where to Look
 
@@ -45,9 +46,10 @@ Keep this section true: update it in the same change that adds or changes a part
 - `src/app/`: screens. Every file here becomes a route (Expo Router); `_layout.tsx` wraps the screens in it. `(tabs)/` holds the tabs. Keep components, hooks and other code that isn't a screen outside this folder.
 - `src/components/`, `src/theme/`: shared components, and the colours and fonts.
 - `src/content/`: religious content in JSON files, with its schema and validator. `samples/` holds content used only to check rendering, and isn't validated.
+- `src/prayer-times/`: working out prayer times, and the settings for it.
 - `src/storage/`: the on-device database: opening it, migrations, and the functions that read and write each kind of data.
 - `__tests__/`: tests, named `*-test.tsx`. Not in `src/app/`, for the reason above.
-- `test-utils/`: helpers for tests, such as `openNodeDb()`, which runs the storage code against real SQLite in Node.
+- `test-utils/`: helpers for tests, such as `openNodeDb()`, which runs the storage code against real SQLite in Node, and `time-zone-environment.js`, which lets a test change the phone's time zone.
 - `assets/images/`: the app icon and splash image (placeholders from Expo's template for now).
 - `plugins/`: Expo config plugins, which change the generated native projects. `with-android-release-signing.js` signs release builds with the upload key named in `~/.gradle/gradle.properties`; `with-release-content-check.js` stops a public release that contains draft content.
 - `scripts/`: Node scripts, such as `check-release-content.js`.

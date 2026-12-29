@@ -188,6 +188,8 @@ Tests live in `__tests__/` and are named `*-test.tsx`. They aren't put in `src/a
 
 Storage tests use real SQLite: `openNodeDb()` in `test-utils/node-db.ts` gives the storage code a database from Node's built-in `node:sqlite`, in memory or in a file, in place of expo-sqlite, which only runs on a phone. A screen test that renders the app's layout mocks `@/storage/open` with one of these (see `__tests__/tabs-test.tsx`).
 
+Prayer time tests change the time zone they run in with `setPhoneTimeZone()`, to check that the phone's own time zone makes no difference. It comes from the test environment in `test-utils/time-zone-environment.js`, which a test file asks for with a `@jest-environment` comment at the top (see `__tests__/prayer-times-test.ts`). The same file compares the times with published timetables, allowing a minute for rounding.
+
 ### Changing the Database
 
 The database's version is kept in `PRAGMA user_version`. To change its tables, add a migration to the end of the list in `src/storage/migrations.ts`, numbered one after the last, and never change one that has been released: phones that already ran it won't run it again. Each migration runs in a transaction with the version change, so if it fails, the database stays at the old version with its data. Add a test that makes a database at the previous version, puts data in it, upgrades it and checks the data is still there. A phone with a database from a newer version of the app than the one installed shows an error instead of opening it.
@@ -234,6 +236,7 @@ inabah/
 ├── src/app/            # Screens: each file is a screen (Expo Router), _layout.tsx wraps them
 ├── src/components/     # Shared components
 ├── src/content/        # Religious content in JSON files, its schema and its validator
+├── src/prayer-times/   # Working out prayer times, and the settings for it
 ├── src/storage/        # The on-device database: opening it, migrations, reading and writing data
 ├── src/theme/          # Colours and fonts
 └── test-utils/         # Helpers for tests
