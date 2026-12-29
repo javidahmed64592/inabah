@@ -1,4 +1,519 @@
 {
   "school": "hanafi",
-  "prayers": []
+  "prayers": [
+    {
+      "id": "two-rakah",
+      "title": "Two-rakah prayer",
+      "source": {
+        "type": "hadith",
+        "name": "Sahih al-Bukhari, on Sunnah.com",
+        "url": "https://sunnah.com/bukhari:793",
+        "reference": "Sahih al-Bukhari 793"
+      },
+      "steps": [
+        {
+          "id": "rakah-1-begin",
+          "rakah": 1,
+          "position": "standing-hands-raised",
+          "title": "Begin the prayer",
+          "instruction": {
+            "text": "Face the qibla with the intention to pray. Raise your hands.",
+            "status": "draft"
+          },
+          "lines": [
+            {
+              "line": "takbir",
+              "cue": {
+                "text": "as you raise your hands",
+                "status": "draft"
+              }
+            }
+          ]
+        },
+        {
+          "id": "rakah-1-fatihah",
+          "rakah": 1,
+          "position": "standing-hands-folded",
+          "title": "Recite Al-Fatihah",
+          "instruction": {
+            "text": "Stand with your hands folded in front of you.",
+            "status": "draft"
+          },
+          "lines": [
+            {
+              "line": "quran-1-1"
+            },
+            {
+              "line": "quran-1-2"
+            },
+            {
+              "line": "quran-1-3"
+            },
+            {
+              "line": "quran-1-4"
+            },
+            {
+              "line": "quran-1-5"
+            },
+            {
+              "line": "quran-1-6"
+            },
+            {
+              "line": "quran-1-7"
+            }
+          ]
+        },
+        {
+          "id": "rakah-1-surah",
+          "rakah": 1,
+          "position": "standing-hands-folded",
+          "title": "Recite a short surah",
+          "instruction": {
+            "text": "Al-Kawthar, the shortest surah.",
+            "status": "draft"
+          },
+          "lines": [
+            {
+              "line": "quran-1-1"
+            },
+            {
+              "line": "quran-108-1"
+            },
+            {
+              "line": "quran-108-2"
+            },
+            {
+              "line": "quran-108-3"
+            }
+          ]
+        },
+        {
+          "id": "rakah-1-bow",
+          "rakah": 1,
+          "position": "bowing",
+          "title": "Bow",
+          "instruction": {
+            "text": "Hands on your knees, back level. Settle before you speak.",
+            "status": "draft"
+          },
+          "lines": [
+            {
+              "line": "takbir",
+              "cue": {
+                "text": "as you bow",
+                "status": "draft"
+              }
+            },
+            {
+              "line": "ruku",
+              "repeat": 3,
+              "cue": {
+                "text": "while bowing",
+                "status": "draft"
+              }
+            }
+          ]
+        },
+        {
+          "id": "rakah-1-rise",
+          "rakah": 1,
+          "position": "standing",
+          "title": "Stand up from bowing",
+          "instruction": {
+            "text": "Rise until you are standing straight and still.",
+            "status": "draft"
+          },
+          "lines": [
+            {
+              "line": "rising",
+              "cue": {
+                "text": "as you rise",
+                "status": "draft"
+              }
+            },
+            {
+              "line": "praise",
+              "cue": {
+                "text": "once standing",
+                "status": "draft"
+              }
+            }
+          ]
+        },
+        {
+          "id": "rakah-1-first-prostration",
+          "rakah": 1,
+          "position": "prostrating",
+          "title": "First prostration",
+          "instruction": {
+            "text": "Forehead, nose, palms, knees and toes on the ground.",
+            "status": "draft"
+          },
+          "lines": [
+            {
+              "line": "takbir",
+              "cue": {
+                "text": "as you go down",
+                "status": "draft"
+              }
+            },
+            {
+              "line": "sujud",
+              "repeat": 3,
+              "cue": {
+                "text": "while prostrating",
+                "status": "draft"
+              }
+            }
+          ]
+        },
+        {
+          "id": "rakah-1-sit",
+          "rakah": 1,
+          "position": "sitting",
+          "title": "Sit between prostrations",
+          "instruction": {
+            "text": "Sit up calmly, hands on your thighs.",
+            "status": "draft"
+          },
+          "lines": [
+            {
+              "line": "takbir",
+              "cue": {
+                "text": "as you sit up",
+                "status": "draft"
+              }
+            },
+            {
+              "line": "forgiveness",
+              "repeat": 2,
+              "cue": {
+                "text": "while sitting",
+                "status": "draft"
+              }
+            }
+          ]
+        },
+        {
+          "id": "rakah-1-second-prostration",
+          "rakah": 1,
+          "position": "prostrating",
+          "title": "Second prostration",
+          "instruction": {
+            "text": "Forehead, nose, palms, knees and toes on the ground.",
+            "status": "draft"
+          },
+          "lines": [
+            {
+              "line": "takbir",
+              "cue": {
+                "text": "as you go down",
+                "status": "draft"
+              }
+            },
+            {
+              "line": "sujud",
+              "repeat": 3,
+              "cue": {
+                "text": "while prostrating",
+                "status": "draft"
+              }
+            }
+          ]
+        },
+        {
+          "id": "rakah-2-fatihah",
+          "rakah": 2,
+          "position": "standing-hands-folded",
+          "title": "Stand and recite Al-Fatihah",
+          "instruction": {
+            "text": "Rise for the second rakah.",
+            "status": "draft"
+          },
+          "lines": [
+            {
+              "line": "takbir",
+              "cue": {
+                "text": "as you stand up",
+                "status": "draft"
+              }
+            },
+            {
+              "line": "quran-1-1"
+            },
+            {
+              "line": "quran-1-2"
+            },
+            {
+              "line": "quran-1-3"
+            },
+            {
+              "line": "quran-1-4"
+            },
+            {
+              "line": "quran-1-5"
+            },
+            {
+              "line": "quran-1-6"
+            },
+            {
+              "line": "quran-1-7"
+            }
+          ]
+        },
+        {
+          "id": "rakah-2-surah",
+          "rakah": 2,
+          "position": "standing-hands-folded",
+          "title": "Recite a short surah",
+          "instruction": {
+            "text": "Al-Ikhlas this time.",
+            "status": "draft"
+          },
+          "lines": [
+            {
+              "line": "quran-1-1"
+            },
+            {
+              "line": "quran-112-1"
+            },
+            {
+              "line": "quran-112-2"
+            },
+            {
+              "line": "quran-112-3"
+            },
+            {
+              "line": "quran-112-4"
+            }
+          ]
+        },
+        {
+          "id": "rakah-2-bow",
+          "rakah": 2,
+          "position": "bowing",
+          "title": "Bow",
+          "instruction": {
+            "text": "Hands on your knees, back level. Settle before you speak.",
+            "status": "draft"
+          },
+          "lines": [
+            {
+              "line": "takbir",
+              "cue": {
+                "text": "as you bow",
+                "status": "draft"
+              }
+            },
+            {
+              "line": "ruku",
+              "repeat": 3,
+              "cue": {
+                "text": "while bowing",
+                "status": "draft"
+              }
+            }
+          ]
+        },
+        {
+          "id": "rakah-2-rise",
+          "rakah": 2,
+          "position": "standing",
+          "title": "Stand up from bowing",
+          "instruction": {
+            "text": "Rise until you are standing straight and still.",
+            "status": "draft"
+          },
+          "lines": [
+            {
+              "line": "rising",
+              "cue": {
+                "text": "as you rise",
+                "status": "draft"
+              }
+            },
+            {
+              "line": "praise",
+              "cue": {
+                "text": "once standing",
+                "status": "draft"
+              }
+            }
+          ]
+        },
+        {
+          "id": "rakah-2-first-prostration",
+          "rakah": 2,
+          "position": "prostrating",
+          "title": "First prostration",
+          "instruction": {
+            "text": "Forehead, nose, palms, knees and toes on the ground.",
+            "status": "draft"
+          },
+          "lines": [
+            {
+              "line": "takbir",
+              "cue": {
+                "text": "as you go down",
+                "status": "draft"
+              }
+            },
+            {
+              "line": "sujud",
+              "repeat": 3,
+              "cue": {
+                "text": "while prostrating",
+                "status": "draft"
+              }
+            }
+          ]
+        },
+        {
+          "id": "rakah-2-sit",
+          "rakah": 2,
+          "position": "sitting",
+          "title": "Sit between prostrations",
+          "instruction": {
+            "text": "Sit up calmly, hands on your thighs.",
+            "status": "draft"
+          },
+          "lines": [
+            {
+              "line": "takbir",
+              "cue": {
+                "text": "as you sit up",
+                "status": "draft"
+              }
+            },
+            {
+              "line": "forgiveness",
+              "repeat": 2,
+              "cue": {
+                "text": "while sitting",
+                "status": "draft"
+              }
+            }
+          ]
+        },
+        {
+          "id": "rakah-2-second-prostration",
+          "rakah": 2,
+          "position": "prostrating",
+          "title": "Second prostration",
+          "instruction": {
+            "text": "Forehead, nose, palms, knees and toes on the ground.",
+            "status": "draft"
+          },
+          "lines": [
+            {
+              "line": "takbir",
+              "cue": {
+                "text": "as you go down",
+                "status": "draft"
+              }
+            },
+            {
+              "line": "sujud",
+              "repeat": 3,
+              "cue": {
+                "text": "while prostrating",
+                "status": "draft"
+              }
+            }
+          ]
+        },
+        {
+          "id": "tashahhud",
+          "rakah": "closing",
+          "position": "sitting",
+          "title": "Sit for the tashahhud",
+          "instruction": {
+            "text": "Stay sitting, hands on your thighs.",
+            "status": "draft"
+          },
+          "lines": [
+            {
+              "line": "takbir",
+              "cue": {
+                "text": "as you sit up",
+                "status": "draft"
+              }
+            },
+            {
+              "line": "tashahhud-1"
+            },
+            {
+              "line": "tashahhud-2"
+            },
+            {
+              "line": "tashahhud-3"
+            },
+            {
+              "line": "tashahhud-4"
+            }
+          ]
+        },
+        {
+          "id": "blessings",
+          "rakah": "closing",
+          "position": "sitting",
+          "title": "Send blessings on the Prophet ﷺ",
+          "instruction": {
+            "text": "Remain sitting.",
+            "status": "draft"
+          },
+          "lines": [
+            {
+              "line": "blessings-1"
+            },
+            {
+              "line": "blessings-2"
+            },
+            {
+              "line": "blessings-3"
+            },
+            {
+              "line": "blessings-4"
+            },
+            {
+              "line": "blessings-5"
+            },
+            {
+              "line": "blessings-3"
+            }
+          ]
+        },
+        {
+          "id": "salam-right",
+          "rakah": "closing",
+          "position": "sitting-head-right",
+          "title": "Salam to the right",
+          "instruction": {
+            "text": "Turn your head to the right.",
+            "status": "draft"
+          },
+          "lines": [
+            {
+              "line": "salam"
+            }
+          ]
+        },
+        {
+          "id": "salam-left",
+          "rakah": "closing",
+          "position": "sitting-head-left",
+          "title": "Salam to the left",
+          "instruction": {
+            "text": "Turn your head to the left. The prayer is complete.",
+            "status": "draft"
+          },
+          "lines": [
+            {
+              "line": "salam"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

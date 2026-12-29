@@ -396,6 +396,24 @@ describe("validateContent", () => {
     ]);
   });
 
+  test("a prayer step can be in the closing, and a guide step can have a count", () => {
+    const files = content();
+    (
+      files.prayers["prayers/hanafi.json"] as PrayersFile
+    ).prayers[0].steps[1].rakah = "closing";
+    const step = (files.guides["guides/hanafi.json"] as GuidesFile).guides[0]
+      .steps[0];
+    step.times = 3;
+
+    expect(validateContent(files)).toEqual([]);
+
+    step.times = 0;
+
+    expect(validateContent(files)).toEqual([
+      expect.stringMatching(/steps\[0\]\.times: /),
+    ]);
+  });
+
   test("a step's rakah, position and repeat count", () => {
     const files = content();
     const step = (files.prayers["prayers/hanafi.json"] as Loose).prayers[0]

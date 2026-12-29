@@ -1,4 +1,76 @@
 {
   "school": "hanafi",
-  "guides": []
+  "guides": [
+    {
+      "id": "wudu",
+      "title": "Wudu",
+      "source": {
+        "type": "hadith",
+        "name": "Sahih al-Bukhari, on Sunnah.com",
+        "url": "https://sunnah.com/bukhari:159",
+        "reference": "Sahih al-Bukhari 159"
+      },
+      "steps": [
+        {
+          "id": "hands",
+          "title": "Wash your hands",
+          "instruction": {
+            "text": "Wash both hands three times.",
+            "status": "draft"
+          },
+          "times": 3,
+          "lines": []
+        },
+        {
+          "id": "mouth-and-nose",
+          "title": "Rinse your mouth and nose",
+          "instruction": {
+            "text": "Rinse your mouth, then draw water into your nose and blow it out.",
+            "status": "draft"
+          },
+          "lines": []
+        },
+        {
+          "id": "face",
+          "title": "Wash your face",
+          "instruction": {
+            "text": "Wash your face three times.",
+            "status": "draft"
+          },
+          "times": 3,
+          "lines": []
+        },
+        {
+          "id": "forearms",
+          "title": "Wash your forearms",
+          "instruction": {
+            "text": "Wash your forearms up to and including the elbows three times.",
+            "status": "draft"
+          },
+          "times": 3,
+          "lines": []
+        },
+        {
+          "id": "head",
+          "title": "Wipe your head",
+          "instruction": {
+            "text": "Pass your wet hands over your head once.",
+            "status": "draft"
+          },
+          "times": 1,
+          "lines": []
+        },
+        {
+          "id": "feet",
+          "title": "Wash your feet",
+          "instruction": {
+            "text": "Wash your feet up to and including the ankles three times.",
+            "status": "draft"
+          },
+          "times": 3,
+          "lines": []
+        }
+      ]
+    }
+  ]
 }

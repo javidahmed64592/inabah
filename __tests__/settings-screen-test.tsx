@@ -62,6 +62,18 @@ describe("Settings", () => {
     expect(choice("Dark")).not.toBeChecked();
   });
 
+  test("credits Tanzil, with a link, and the translation", async () => {
+    await openSettings(await openDatabaseFile());
+
+    expect(
+      screen.getByText(/Tanzil Quran Text .* Tanzil Project/, { hidden: true }),
+    ).toBeOnTheScreen();
+    expect(
+      screen.getByRole("link", { name: "tanzil.net", hidden: true }),
+    ).toBeOnTheScreen();
+    expect(screen.getByText(/Pickthall/, { hidden: true })).toBeOnTheScreen();
+  });
+
   test("a new theme is applied straight away and kept after a restart", async () => {
     const db = await openDatabaseFile();
     await openSettings(db);
