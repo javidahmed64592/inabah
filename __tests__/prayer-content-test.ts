@@ -92,6 +92,11 @@ test("the other words of the prayer name their hadith, link and grading", () => 
     ["blessings-4", "Sahih al-Bukhari 3370", "Sahih"],
     ["blessings-5", "Sahih al-Bukhari 3370", "Sahih"],
     ["salam", "Sunan Abi Dawud 996", "Sahih"],
+    ["thana", "Sunan Abi Dawud 775", "Sahih"],
+    ["refuge", "Sahih al-Bukhari 6115", "Sahih"],
+    ["ameen", "Sahih al-Bukhari 780", "Sahih"],
+    ["dua-1", "Sahih al-Bukhari 834", "Sahih"],
+    ["dua-2", "Sahih al-Bukhari 834", "Sahih"],
   ]);
   for (const line of words) {
     const [, book, number] = line.source.reference.match(/^(.*) (\d+)$/)!;
@@ -126,6 +131,11 @@ describe("the two-rakah prayer", () => {
     ["takbir", 1, "as you sit up"],
     ["forgiveness", 2, "while sitting"],
   ];
+  const quietFatihah: Use[] = [
+    ["quran-1-1", 1, "quietly"],
+    ...once(fatihah.slice(1)),
+    ["ameen", 1, "quietly"],
+  ];
   const tashahhud = [1, 2, 3, 4].map((n) => `tashahhud-${n}`);
   const blessings = [1, 2, 3, 4, 5, 3].map((n) => `blessings-${n}`);
 
@@ -136,7 +146,16 @@ describe("the two-rakah prayer", () => {
       "standing-hands-raised",
       [["takbir", 1, "as you raise your hands"]],
     ],
-    [1, "Recite Al-Fatihah", "standing-hands-folded", once(fatihah)],
+    [
+      1,
+      "Opening supplication",
+      "standing-hands-folded",
+      [
+        ["thana", 1, "quietly"],
+        ["refuge", 1, "quietly"],
+      ],
+    ],
+    [1, "Recite Al-Fatihah", "standing-hands-folded", quietFatihah],
     [
       1,
       "Recite a short surah",
@@ -152,7 +171,7 @@ describe("the two-rakah prayer", () => {
       2,
       "Stand and recite Al-Fatihah",
       "standing-hands-folded",
-      [["takbir", 1, "as you stand up"], ...once(fatihah)],
+      [["takbir", 1, "as you stand up"], ...quietFatihah],
     ],
     [
       2,
@@ -172,13 +191,14 @@ describe("the two-rakah prayer", () => {
       [["takbir", 1, "as you sit up"], ...once(tashahhud)],
     ],
     ["closing", "Send blessings on the Prophet ﷺ", "sitting", once(blessings)],
+    ["closing", "Make a short dua", "sitting", once(["dua-1", "dua-2"])],
     ["closing", "Salam to the right", "sitting-head-right", once(["salam"])],
     ["closing", "Salam to the left", "sitting-head-left", once(["salam"])],
   ];
 
   const steps = prayers.find((prayer) => prayer.id === "two-rakah")!.steps;
 
-  test("has the 19 steps in order, with their positions, lines and repeats", () => {
+  test("has the 21 steps in order, with their positions, lines and repeats", () => {
     expect(
       steps.map((step) => [
         step.rakah,
@@ -198,6 +218,23 @@ describe("the two-rakah prayer", () => {
         uses.map(([line, repeat = 1, cue]) => [line, repeat, cue]),
       ]),
     );
+  });
+
+  test("names a Hanafi source for each Hanafi detail", () => {
+    const step = (id: string) => steps.find((s) => s.id === id)!;
+    const texts = [
+      ...["rakah-1-opening", "rakah-1-fatihah", "dua"].map(
+        (id) => step(id).instruction,
+      ),
+      ...steps
+        .flatMap((s) => s.lines.map(({ cue }) => cue))
+        .filter((cue) => cue?.text === "quietly"),
+    ];
+
+    expect(texts).toHaveLength(9);
+    for (const text of texts) {
+      expect(text?.source?.type).toBe("scholarly");
+    }
   });
 
   test("has every instruction and cue marked draft", () => {
