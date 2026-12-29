@@ -19,6 +19,7 @@ declare module "node:sqlite" {
 }
 
 declare module "node:fs" {
+  export function readFileSync(path: string, encoding: "utf8"): string;
   export function mkdtempSync(prefix: string): string;
   export function mkdirSync(path: string, options: { recursive: true }): void;
   export function writeFileSync(path: string, data: string): void;

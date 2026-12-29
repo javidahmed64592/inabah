@@ -3,6 +3,7 @@ import { useState } from "react";
 import { StyleSheet, Text } from "react-native";
 
 import { ChoiceList, type Choice } from "@/components/choice-list";
+import { Credits } from "@/components/credits";
 import { Screen } from "@/components/screen";
 import type { SettingKey, Settings } from "@/storage/settings";
 import { useSettings } from "@/storage/settings-provider";
@@ -55,6 +56,7 @@ export default function SettingsScreen() {
           Inabah couldn&apos;t save that setting. Please try again.
         </Text>
       )}
+      <Credits />
       {__DEV__ && (
         <>
           <Link
@@ -68,6 +70,12 @@ export default function SettingsScreen() {
             style={[styles.link, { color: colors.primary }]}
           >
             <Text>Developer: check saved data</Text>
+          </Link>
+          <Link
+            href="/figure-check"
+            style={[styles.link, { color: colors.primary }]}
+          >
+            <Text>Developer: check prayer figure</Text>
           </Link>
         </>
       )}

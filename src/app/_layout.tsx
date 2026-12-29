@@ -77,6 +77,10 @@ function Navigation() {
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="arabic-check" options={{ title: "Arabic text" }} />
         <Stack.Screen name="storage-check" options={{ title: "Saved data" }} />
+        <Stack.Screen
+          name="figure-check"
+          options={{ title: "Prayer figure" }}
+        />
       </Stack>
     </ThemeProvider>
   );

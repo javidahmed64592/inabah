@@ -190,6 +190,14 @@ Storage tests use real SQLite: `openNodeDb()` in `test-utils/node-db.ts` gives t
 
 Prayer time tests change the time zone they run in with `setPhoneTimeZone()`, to check that the phone's own time zone makes no difference. It comes from the test environment in `test-utils/time-zone-environment.js`, which a test file asks for with a `@jest-environment` comment at the top (see `__tests__/prayer-times-test.ts`). The same file compares the times with published timetables, allowing a minute for rounding.
 
+Tests of anything animated run Reanimated without its native code: Jest's `resolver` in `package.json` and `test-utils/setup-reanimated.js` set this up, and animations then follow Jest's fake timers (see `__tests__/prayer-figure-test.tsx`).
+
+### Changing the Prayer Figure
+
+The figure (`PrayerFigure`) is drawn from the joints in `src/components/prayer-figure-poses.ts`: a point for each of the toe, ankle, knee, hip, shoulder, head, elbow and hand, in a 400 by 290 drawing. To adjust a position, change its points. To add one, add it to `positions` in `src/content/schema.ts`; the type check then asks for its joints and its screen-reader label.
+
+To check it on a phone, open Settings → "Developer: check prayer figure" in a development build and choose each position in turn. It should move smoothly and be easy to recognise. Then turn on **Remove animations** in Android's accessibility settings: the figure should switch position straight away.
+
 ### Changing the Database
 
 The database's version is kept in `PRAGMA user_version`. To change its tables, add a migration to the end of the list in `src/storage/migrations.ts`, numbered one after the last, and never change one that has been released: phones that already ran it won't run it again. Each migration runs in a transaction with the version change, so if it fails, the database stays at the old version with its data. Add a test that makes a database at the previous version, puts data in it, upgrades it and checks the data is still there. A phone with a database from a newer version of the app than the one installed shows an error instead of opening it.
@@ -201,8 +209,8 @@ To check on a phone that data survives a restart, change the theme in Settings a
 Religious content is in JSON files in `src/content/`, never in components. Their shape is defined in `src/content/schema.ts`, which the TypeScript types also come from:
 
 - **Lines** (`lines.json`): the words said in the prayer or a guide. Each has an `id`, its `arabic`, `transliteration` and English `meaning`, and the `source` of the Arabic. A line from a hadith also has its `grading` and who graded it.
-- **Prayers** (`prayers/<school>.json`): each prayer is an ordered list of steps, each with its rakah, position (`standing`, `bowing`, `prostrating` or `sitting`), title, instruction and the lines said in it. A line in a step can have a `repeat` count and a `cue`, such as "as you bow".
-- **Guides** (`guides/<school>.json`): ordered steps for something done around the prayer, such as wudu.
+- **Prayers** (`prayers/<school>.json`): each prayer is an ordered list of steps, each with its rakah (a number, or `closing` for the steps after the last one), position (`standing-hands-raised`, `standing-hands-folded`, `standing` with the arms at the sides, `bowing`, `prostrating`, `sitting`, `sitting-head-right` or `sitting-head-left`), title, instruction and the lines said in it. A line in a step can have a `repeat` count and a `cue`, such as "as you bow".
+- **Guides** (`guides/<school>.json`): ordered steps for something done around the prayer, such as wudu. A step can say how many `times` it is done.
 
 Prayers and guides are keyed by school: each file is for one school, named after it, so another school is a new file, not new code.
 
@@ -217,6 +225,8 @@ Only the owner changes a status to `reviewed`, after a named reviewer approves t
 Show a reviewed text's status with `DraftLabel` (`src/components/draft-label.tsx`), which shows "Draft, not yet reviewed" for a draft and nothing otherwise. A public release can't contain drafts (see [Draft Content and Public Releases](#draft-content-and-public-releases)).
 
 A new file must be listed in `src/content/index.ts`. `npm run validate:content` (and CI's "Validate content" step) checks every file with `validateContent()` in `src/content/validate.ts`, and fails on a missing source, an invalid status, an unknown field, an id used twice, a line id that doesn't exist, a file whose school doesn't match its name, or a file that isn't listed. Each problem names the file and where in it. `src/content/samples/` holds content used only to check rendering, and isn't checked.
+
+`__tests__/prayer-content-test.ts` checks the prayer's steps against the plan. It also compares the Qur'an passages character by character with Tanzil's own file, kept unchanged in `test-utils/tanzil/quran-uthmani.txt`. Never edit that file; to update it, download it again from [tanzil.net/download](https://tanzil.net/download/) (Uthmani, "Text (with aya numbers)", the page's default options). Points for the reviewer to settle are in `docs/reviewer_questions.md`.
 
 ## CI
 
