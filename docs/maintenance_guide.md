@@ -188,6 +188,14 @@ Tests live in `__tests__/` and are named `*-test.tsx`. They aren't put in `src/a
 
 Storage tests use real SQLite: `openNodeDb()` in `test-utils/node-db.ts` gives the storage code a database from Node's built-in `node:sqlite`, in memory or in a file, in place of expo-sqlite, which only runs on a phone. A screen test that renders the app's layout mocks `@/storage/open` with one of these (see `__tests__/tabs-test.tsx`).
 
+Tests of anything animated run Reanimated without its native code: Jest's `resolver` in `package.json` and `test-utils/setup-reanimated.js` set this up, and animations then follow Jest's fake timers (see `__tests__/prayer-figure-test.tsx`).
+
+### Changing the Prayer Figure
+
+The figure (`PrayerFigure`) is drawn from the joints in `src/components/prayer-figure-poses.ts`: a point for each of the toe, ankle, knee, hip, shoulder, head, elbow and hand, in a 400 by 290 drawing. To adjust a position, change its points. To add one, add it to `positions` in `src/content/schema.ts`; the type check then asks for its joints and its screen-reader label.
+
+To check it on a phone, open Settings → "Developer: check prayer figure" in a development build and choose each position in turn. It should move smoothly and be easy to recognise. Then turn on **Remove animations** in Android's accessibility settings: the figure should switch position straight away.
+
 ### Changing the Database
 
 The database's version is kept in `PRAGMA user_version`. To change its tables, add a migration to the end of the list in `src/storage/migrations.ts`, numbered one after the last, and never change one that has been released: phones that already ran it won't run it again. Each migration runs in a transaction with the version change, so if it fails, the database stays at the old version with its data. Add a test that makes a database at the previous version, puts data in it, upgrades it and checks the data is still there. A phone with a database from a newer version of the app than the one installed shows an error instead of opening it.
