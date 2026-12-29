@@ -200,6 +200,8 @@ To check it on a phone, open Settings → "Developer: check prayer figure" in a 
 
 To check the Prayer Times screen on a phone, in a development build made after adding expo-localization and the date picker (`npm run android`): choose a location; compare the day's times with a local timetable; tap the date and pick another in the calendar; switch the phone between 12- and 24-hour time; and leave the app open, or in the background, past a prayer's time to see it move on. Then tap **Change how times are worked out**, choose another method and move a time by a few minutes: the times at the top should change at once, Prayer Times should show the same, and both should still be there after closing and reopening the app.
 
+To check the wudu guide on a phone, open Learn to Pray → **Wudu**: the six steps should show in order with their counts, and the link at the end should open the hadith on Sunnah.com. Then set the largest font size in Android's settings and check that no text is cut off.
+
 ### How the Times Compare With Timetables
 
 These are the app's times with the method suggested for the UK (Moonsighting Committee) and the Hanafi Asr, minus the timetable's, in minutes. Neither timetable names its method.
