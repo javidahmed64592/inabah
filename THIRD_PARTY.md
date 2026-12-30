@@ -29,9 +29,9 @@ Religious text (Qur'an, hadith and the words of the prayer) is only ever taken f
 
 ## Libraries
 
-| What                                    | Where                                                      | Source                                                             | Terms                                                |
-| --------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------- |
-| Adhan, which works out the prayer times | The [`adhan`](https://www.npmjs.com/package/adhan) package | [adhan-js](https://github.com/batoulapps/adhan-js), by Batoul Apps | MIT; the licence comes with the package as `LICENSE` |
+| What                                                  | Where                                                      | Source                                                             | Terms                                                |
+| ----------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------- |
+| Adhan, which works out the prayer times and the Qibla | The [`adhan`](https://www.npmjs.com/package/adhan) package | [adhan-js](https://github.com/batoulapps/adhan-js), by Batoul Apps | MIT; the licence comes with the package as `LICENSE` |
 
 ## Images
 

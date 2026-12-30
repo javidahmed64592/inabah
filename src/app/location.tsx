@@ -133,8 +133,8 @@ export default function LocationScreen() {
       <View style={{ minHeight: 3 * LINE_HEIGHT * fontScale }}>
         {problem == null ? (
           <Text style={muted}>
-            Prayer times depend on where you are. Your location stays on your
-            phone.
+            Prayer times and the Qibla depend on where you are. Your location
+            stays on your phone.
           </Text>
         ) : (
           <Text

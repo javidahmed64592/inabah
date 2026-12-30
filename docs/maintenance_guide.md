@@ -276,6 +276,16 @@ To check location on a phone, in a development build made after adding expo-loca
 3. Refuse the permission (reset it in Android's settings for Inabah) and check that the search still works. After refusing twice, **Open settings** should open Inabah's page in the phone's settings.
 4. Turn off location for the whole phone and tap **Use my location**: the app should say so.
 
+## Qibla
+
+Tests can't show that the compass points the right way, so check it on a phone, in a development build made after adding expo-location (`npm run android`). The compass needs Android 12 or later.
+
+1. Choose a location, open **Qibla** and tap **Use the compass** if it's there. Lay the phone flat, away from metal, and turn around slowly: the dial should follow smoothly, without spinning round as you pass north.
+2. Turn until it says **Facing the Qibla**. Compare the direction with a trusted reference, such as a mosque's prayer hall, or a line drawn to the Kaaba on a map. Do this at two places or more, setting the location at each.
+3. Switch to another tab and back, and leave the app and reopen it: the dial should pick up where the phone now points.
+4. Turn off location for the whole phone, then reopen the app: within a few seconds it should give the turn from north and ask you to check that location is on.
+5. Refuse the location permission: the turn from north should still be there. With the largest font size, no text should be cut off.
+
 ## CI
 
 `.github/workflows/ci.yml` runs on every pull request and on pushes to `main`. It installs the dependencies with `npm ci`, then runs the type check, lint, format check, content check and tests as separate steps, so a failed run shows which one failed.
@@ -296,6 +306,7 @@ inabah/
 ├── src/content/        # Religious content in JSON files, its schema and its validator
 ├── src/location/       # The saved location, the offline city list and the phone's location
 ├── src/prayer-times/   # Working out prayer times, and the settings for it
+├── src/qibla/          # The direction of the Kaaba, and the phone's compass
 ├── src/storage/        # The on-device database: opening it, migrations, reading and writing data
 ├── src/theme/          # Colours and fonts
 └── test-utils/         # Helpers for tests

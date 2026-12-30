@@ -24,6 +24,9 @@ export type ThemeColors = {
   accentSurface: string;
   /** Red: the prayer mat. */
   mat: string;
+  /** The Kaaba on the Qibla dial, and the gold band around it. */
+  kaaba: string;
+  kaabaBand: string;
   /** The prayer figure and the arch it stands in. */
   scene: SceneColors;
 };
@@ -58,6 +61,8 @@ export const colors: Record<ColorScheme, ThemeColors> = {
     accent: "#1E4DB7",
     accentSurface: "#E3EAFB",
     mat: "#A8322D",
+    kaaba: "#1B1B1B",
+    kaabaBand: "#D4A93A",
     scene: {
       wall: "#0F8B8D",
       tile: "#1B4B9B",
@@ -83,6 +88,8 @@ export const colors: Record<ColorScheme, ThemeColors> = {
     accent: "#8FAEFF",
     accentSurface: "#1C2B4F",
     mat: "#F08A80",
+    kaaba: "#1B1B1B",
+    kaabaBand: "#D4A93A",
     scene: {
       wall: "#0B4F52",
       tile: "#173A75",
