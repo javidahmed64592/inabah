@@ -210,22 +210,24 @@ To check the wudu guide on a phone, open Learn to Pray → **Wudu**: the six ste
 
 ### How the Times Compare With Timetables
 
-These are the app's times with the method suggested for the UK (Moonsighting Committee) and the Hanafi Asr, minus the timetable's, in minutes. Neither timetable names its method.
+These are the app's times with the method suggested for the UK (Moonsighting Committee) and the Hanafi Asr, minus the timetable's, in minutes. The first two timetables don't name their method. The third is the London Unified Prayer Timetable.
 
-| Time    | Oxford, all of January 2026 | London, 7 days of June 2026 |
-| ------- | --------------------------- | --------------------------- |
-| Fajr    | 0 to 1                      | 2 to 6                      |
-| Sunrise | 0                           | 2 to 3                      |
-| Dhuhr   | 4 to 5                      | -1 to 0                     |
-| Asr     | 0 to 1                      | -1 to 0                     |
-| Maghrib | 2 to 3                      | 0                           |
-| Isha    | 0                           | -6 to 2                     |
+| Time    | Oxford, all of January 2026 | London, 7 days of June 2026 | London, 8 February to 9 March 2027 |
+| ------- | --------------------------- | --------------------------- | ---------------------------------- |
+| Fajr    | 0 to 1                      | 2 to 6                      | 3 to 6                             |
+| Sunrise | 0                           | 2 to 3                      | 3 to 4                             |
+| Dhuhr   | 4 to 5                      | -1 to 0                     | 0                                  |
+| Asr     | 0 to 1                      | -1 to 0                     | -2 to -1                           |
+| Maghrib | 2 to 3                      | 0                           | 0 to 1                             |
+| Isha    | 0                           | -6 to 2                     | -8 to -5                           |
 
-- The method adds 5 minutes to Dhuhr and 3 to Maghrib. London's timetable matches that; Oxford's doesn't add them.
+- The method adds 5 minutes to Dhuhr and 3 to Maghrib. London's timetables match that; Oxford's doesn't add them.
+- The London Unified Prayer Timetable's [technical notes](https://londonsalahtimes.com/technical) explain the rest: it takes 3 minutes off sunrise and adds 2 to Asr, and its Fajr and Isha come from observations in the UK, not an angle. None of the app's methods does that, so none matches it all year.
+- Its Fajr is earlier than the app's in both London columns. That matters to people who are fasting, who stop eating at Fajr.
 - Fajr and Isha differ because authorities disagree on how dark the sky must be. With the Muslim World League method, Oxford's Fajr would be 18 to 23 minutes early and its Isha 21 to 22 minutes late.
 - A fixed adjustment can match a timetable for a while, but not all year if the timetable uses another method.
 
-The timetables are the Oxford Centre for Islamic Studies' and City St George's, University of London's, linked in `__tests__/prayer-times-test.ts`.
+The first two timetables are the Oxford Centre for Islamic Studies' and City St George's, University of London's, linked in `__tests__/prayer-times-test.ts`. The third was read from [AllPrayerTime.uk's Ramadan 2027 page](https://allprayertime.uk/prayer-times/london/ramadan/), which says it shows the timetable as published.
 
 ### Changing the Database
 
