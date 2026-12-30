@@ -67,17 +67,12 @@ async function pickLeeds() {
 }
 
 describe("choosing a location", () => {
-  // Every tab's screen is there at once: Prayer Times' link comes first.
-  test.each([
-    ["/prayer-times", 0],
-    ["/settings", 1],
-  ])("%s links to it", async (url, index) => {
+  test.each(["/prayer-times", "/settings"])("%s links to it", async (url) => {
     await renderRouter("./src/app", { initialUrl: url });
-    const links = await screen.findAllByText("Choose a location", {
+    const link = await screen.findByText("Choose a location", {
       hidden: true,
     });
-    expect(links).toHaveLength(2);
-    await fireEvent.press(links[index]);
+    await fireEvent.press(link);
     expect(screen).toHavePathname("/location");
   });
 

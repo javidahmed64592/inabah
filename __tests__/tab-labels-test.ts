@@ -4,31 +4,26 @@ import { tabLabels } from "@/components/tab-labels";
 const WIDTH = 411;
 
 describe("tabLabels", () => {
-  test.each([1, 1.15, 1.3])(
-    "uses the full labels at font scale %s",
-    (scale) => {
-      expect(tabLabels(WIDTH, scale)).toEqual({
-        learnToPray: "Learn to Pray",
-        prayerTimes: "Prayer Times",
-        qibla: "Qibla",
-        settings: "Settings",
-      });
-    },
-  );
+  test.each([1, 1.3, 1.7])("uses the full labels at font scale %s", (scale) => {
+    expect(tabLabels(WIDTH, scale)).toEqual({
+      learnToPray: "Learn to Pray",
+      prayerTimes: "Prayer Times",
+      qibla: "Qibla",
+    });
+  });
 
-  test.each([1.4, 1.7, 2])(
+  test.each([1.8, 2])(
     "shortens Learn to Pray and Prayer Times at font scale %s",
     (scale) => {
       expect(tabLabels(WIDTH, scale)).toEqual({
         learnToPray: "Learn",
         prayerTimes: "Times",
         qibla: "Qibla",
-        settings: "Settings",
       });
     },
   );
 
   test("shortens them sooner on a narrower screen", () => {
-    expect(tabLabels(320, 1.15).learnToPray).toBe("Learn");
+    expect(tabLabels(320, 1.5).learnToPray).toBe("Learn");
   });
 });
