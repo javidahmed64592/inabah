@@ -4,9 +4,13 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { CalculationLink } from "@/components/calculation-link";
 import { DatePicker } from "@/components/date-picker";
+import { FastPicker } from "@/components/fast-picker";
+import { FastWeek } from "@/components/fast-week";
+import { FastingLink } from "@/components/fasting-link";
 import { PrayerTimesDay } from "@/components/prayer-times-day";
 import { PrayerTimesMonth } from "@/components/prayer-times-month";
 import { PrayerTimesTable } from "@/components/prayer-times-table";
+import { useFasts } from "@/components/use-fasts";
 import { useNow } from "@/components/use-now";
 import {
   calculatePrayerTimes,
@@ -67,6 +71,7 @@ export function PrayerTimesViews({ location, settings, hijriShift }: Props) {
   // The phone counts from 1 for Sunday. Monday if it doesn't say.
   const firstDay = (calendar.firstWeekday ?? 2) - 1;
   const now = useNow();
+  const { fasts, recordFast } = useFasts();
   const [view, setView] = useState<ViewName>("day");
   // Null follows today, so the screen moves on at midnight.
   const [picked, setPicked] = useState<CalendarDate | null>(null);
@@ -217,27 +222,54 @@ export function PrayerTimesViews({ location, settings, hijriShift }: Props) {
         )}
       </View>
       {view === "day" ? (
-        <PrayerTimesDay
-          location={location}
-          settings={settings}
-          date={date}
-          current={current}
-          next={next}
-          uses24HourClock={uses24HourClock}
-        />
+        <>
+          <PrayerTimesDay
+            location={location}
+            settings={settings}
+            date={date}
+            current={current}
+            next={next}
+            uses24HourClock={uses24HourClock}
+          />
+          <View
+            style={[
+              styles.fast,
+              { backgroundColor: colors.surface, borderColor: colors.border },
+            ]}
+          >
+            <FastPicker
+              date={date}
+              today={today}
+              hijriShift={hijriShift}
+              fasts={fasts}
+              onRecord={recordFast}
+            />
+          </View>
+        </>
       ) : view === "week" ? (
-        <PrayerTimesTable
-          location={location}
-          settings={settings}
-          hijriShift={hijriShift}
-          dates={dates}
-          today={today}
-          uses24HourClock={uses24HourClock}
-          onSelect={(chosen) => {
-            show(chosen);
-            setView("day");
-          }}
-        />
+        <>
+          <PrayerTimesTable
+            location={location}
+            settings={settings}
+            hijriShift={hijriShift}
+            dates={dates}
+            today={today}
+            uses24HourClock={uses24HourClock}
+            onSelect={(chosen) => {
+              show(chosen);
+              setView("day");
+            }}
+          />
+          <FastWeek
+            dates={dates}
+            date={date}
+            today={today}
+            hijriShift={hijriShift}
+            fasts={fasts}
+            onSelect={show}
+            onRecord={recordFast}
+          />
+        </>
       ) : (
         <PrayerTimesMonth
           location={location}
@@ -246,10 +278,13 @@ export function PrayerTimesViews({ location, settings, hijriShift }: Props) {
           date={date}
           today={today}
           firstDay={firstDay}
+          fasts={fasts}
+          onRecordFast={recordFast}
           onSelect={show}
           onShowWeek={() => setView("week")}
         />
       )}
+      <FastingLink fasts={fasts} />
       <Text style={note}>
         Method: {methodLabels[settings.method].label}. Asr:{" "}
         {asrLabels[settings.asr].label}. Your mosque&apos;s times may differ.
@@ -361,6 +396,12 @@ const styles = StyleSheet.create({
   text: {
     fontSize: 16,
     lineHeight: 24,
+  },
+  fast: {
+    borderRadius: 12,
+    borderWidth: StyleSheet.hairlineWidth,
+    paddingBottom: 16,
+    paddingHorizontal: 16,
   },
   note: {
     fontSize: 14,

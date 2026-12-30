@@ -202,6 +202,8 @@ To check the Prayer Times screen on a phone, in a development build made after a
 
 For the week and month: choose **Week** and check that all seven columns fit; choose **Month** and go to February 2027, where Ramadan should be shaded from the 8th; tap a few dates, whose times should appear under the calendar without anything moving; tap **See the week** to see that date's week; then choose **1 day later** under Hijri dates, and check that Ramadan moves to the 9th. With Android's largest font size, the week's table should scroll sideways rather than cut times off.
 
+For fasting: in **Month**, mark today as **Fasted**, then clear it with **Not set**. A mark should come and go in the corner of the date without anything moving. Do the same in **Day** and **Week**, where the marks should match. Open **Fasts to make up**, enter a number from before the app, go back, and check that marking a day outside Ramadan as **Make-up fast** takes one off. Close and reopen the app; the marks and the number should still be there.
+
 ### Hijri Dates
 
 `src/prayer-times/hijri-months.ts` holds the length of every month from 1420 to 1500 AH, from [hijridate](https://github.com/dralshehri/hijridate), a Python package checked against the published Umm al-Qura calendar. The npm package `@umalqura/core` gives the same dates for all those years. The calendar in Unicode's data, which `Intl` uses in Node, agrees up to 1450 AH (2029) and is a day out in about a third of the months after it, so the tests compare with it only up to then.

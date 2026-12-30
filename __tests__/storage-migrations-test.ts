@@ -51,7 +51,7 @@ describe("migrate", () => {
     await expect(migrate(db)).resolves.toBe(latest);
 
     expect(await databaseVersion(db)).toBe(latest);
-    expect(await tableNames(db)).toEqual(["known_lines", "settings"]);
+    expect(await tableNames(db)).toEqual(["fasts", "known_lines", "settings"]);
   });
 
   test("changes nothing when the database is up to date", async () => {
@@ -77,6 +77,18 @@ describe("migrate", () => {
       expect(await databaseVersion(db)).toBe(latest);
     },
   );
+
+  test("adds fasts to a version 1 database without losing its data", async () => {
+    const db = openNodeDb();
+    await versionOneWithData(db);
+    const before = await savedData(db);
+
+    await expect(migrate(db, migrations.slice(0, 2))).resolves.toBe(2);
+
+    expect(await savedData(db)).toEqual(before);
+    expect(await columnNames(db, "fasts")).toEqual(["date", "kind"]);
+    expect(await db.all("SELECT * FROM fasts")).toEqual([]);
+  });
 
   test("upgrades an old database without losing its data", async () => {
     const dir = makeTempDir();

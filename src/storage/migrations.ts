@@ -27,6 +27,16 @@ export const migrations: Migration[] = [
       );
     `,
   },
+  {
+    version: 2,
+    description: "Recorded fasts, one for each date at most",
+    sql: `
+      CREATE TABLE fasts (
+        date TEXT PRIMARY KEY NOT NULL,
+        kind TEXT NOT NULL
+      );
+    `,
+  },
 ];
 
 /** The version the database is at: SQLite's `user_version`, 0 when new. */

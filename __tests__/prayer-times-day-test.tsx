@@ -7,8 +7,14 @@ import { PrayerTimesViews } from "@/components/prayer-times-views";
 import type { Location } from "@/prayer-times/calculate";
 import type { HijriShift } from "@/prayer-times/hijri";
 import { defaultPrayerTimeSettings } from "@/prayer-times/settings";
+import { migrate } from "@/storage/migrations";
+import { SettingsProvider } from "@/storage/settings-provider";
+import { StorageProvider } from "@/storage/storage-provider";
+
+import { openNodeDb } from "../test-utils/node-db";
 
 jest.mock("expo-router", () => ({ Link: () => null }));
+jest.mock("@/storage/open", () => ({}));
 jest.mock("expo-localization", () => ({ useCalendars: jest.fn() }));
 jest.mock("@react-native-community/datetimepicker", () => ({
   __esModule: true,
@@ -43,6 +49,12 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
+async function openDb() {
+  const db = openNodeDb();
+  await migrate(db);
+  return db;
+}
+
 async function showAt(
   moment: string,
   location = london,
@@ -51,11 +63,15 @@ async function showAt(
 ) {
   jest.useFakeTimers({ now: new Date(moment) });
   await render(
-    <PrayerTimesViews
-      location={location}
-      settings={settings}
-      hijriShift={hijriShift}
-    />,
+    <StorageProvider open={openDb}>
+      <SettingsProvider>
+        <PrayerTimesViews
+          location={location}
+          settings={settings}
+          hijriShift={hijriShift}
+        />
+      </SettingsProvider>
+    </StorageProvider>,
   );
 }
 
@@ -251,7 +267,7 @@ describe("the week and month", () => {
     await showAt("2027-02-08T12:00:00Z");
     await choose("Week");
     expect(isShaded(/ 8 February 2027, 1 Ramadan/)).toBe(true);
-    await fireEvent.press(day(/ 10 February 2027/));
+    await fireEvent.press(day(/ 10 February 2027.*Fajr/));
 
     expect(screen.getByRole("radio", { name: "Day" })).toBeChecked();
     expect(screen.getByText("Wednesday, 10 February 2027")).toBeOnTheScreen();

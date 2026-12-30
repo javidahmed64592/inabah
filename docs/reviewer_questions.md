@@ -47,6 +47,13 @@ What published Hanafi answers say about the parts of the prayer in the guide. Ne
 - The Moonsighting Committee method, suggested for the UK, US and Canada, has more than one time for Isha: a "general" one, and a later one for the end of the white twilight (shafaq abyad), which the calculation library's notes call the Hanafi view. The app uses the general one, which matches Oxford's timetable. Is that right for someone who follows the Hanafi school?
 - Is the Moonsighting Committee method a good suggestion for the UK? Published UK timetables differ, mostly on Fajr and Isha.
 
+## Fasting
+
+The app records fasts and counts those to make up, without giving any rulings.
+
+- A fast can be recorded on any day, including the two Eids. Should the app say on which days fasting isn't allowed, and from which source?
+- Should it say who needs to make up a fast, or is "ask a local scholar" enough?
+
 ## Wudu
 
 The steps follow [Sahih al-Bukhari 159](https://sunnah.com/bukhari:159).
