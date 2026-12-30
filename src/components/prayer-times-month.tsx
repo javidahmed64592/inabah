@@ -1,6 +1,10 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
+import { FastMark, FastMarkKey, fastLabels } from "@/components/fast-mark";
+import { FastPicker } from "@/components/fast-picker";
+import { FastingLink } from "@/components/fasting-link";
 import { TimesPreview } from "@/components/times-preview";
+import { useFasts } from "@/components/use-fasts";
 import type { CalendarDate, Location } from "@/prayer-times/calculate";
 import {
   addDays,
@@ -18,6 +22,7 @@ import {
   type HijriShift,
 } from "@/prayer-times/hijri";
 import type { PrayerTimeSettings } from "@/prayer-times/settings";
+import { dateKey } from "@/storage/fasts";
 import { useColors } from "@/theme/use-colors";
 
 type Props = {
@@ -35,8 +40,8 @@ type Props = {
 };
 
 /**
- * A calendar of a month with Hijri dates and Ramadan shaded, and the times of
- * the chosen date under it.
+ * A calendar of a month with Hijri dates, Ramadan shaded and fasts marked, and
+ * under it the chosen date's times and a place to record its fast.
  */
 export function PrayerTimesMonth({
   location,
@@ -49,6 +54,7 @@ export function PrayerTimesMonth({
   onShowWeek,
 }: Props) {
   const colors = useColors();
+  const { fasts, recordFast } = useFasts();
   const start = weekOf({ ...date, day: 1 }, firstDay)[0];
   // Always six weeks, the most a month needs, so what is below stays put. The
   // months before and after fill the rest.
@@ -85,6 +91,7 @@ export function PrayerTimesMonth({
               const hijri = toHijri(day, hijriShift);
               const isToday = isSameDate(day, today);
               const isChosen = isSameDate(day, date);
+              const fast = fasts?.get(dateKey(day));
               const color = isChosen
                 ? colors.background
                 : isToday
@@ -96,6 +103,7 @@ export function PrayerTimesMonth({
                 isToday && "Today",
                 formatDate(day),
                 hijri != null && formatHijri(hijri),
+                fast != null && fastLabels[fast],
               ];
               return (
                 <Pressable
@@ -141,11 +149,21 @@ export function PrayerTimesMonth({
                         ? formatHijriShort(hijri)
                         : hijri.day}
                   </Text>
+                  {/* In the corner, so marking a day moves nothing. */}
+                  {fast != null && (
+                    <View style={styles.mark}>
+                      <FastMark
+                        kind={fast}
+                        color={isChosen ? colors.background : colors.primary}
+                      />
+                    </View>
+                  )}
                 </Pressable>
               );
             })}
           </View>
         ))}
+        <FastMarkKey />
       </View>
       <View style={[styles.card, styles.chosen, card]}>
         {/* One line each, so choosing another date moves nothing. */}
@@ -168,6 +186,13 @@ export function PrayerTimesMonth({
           {chosenHijri == null ? "No Hijri date" : formatHijri(chosenHijri)}
         </Text>
         <TimesPreview location={location} settings={settings} date={date} />
+        <FastPicker
+          recorded={fasts?.get(dateKey(date)) ?? null}
+          inRamadan={isRamadan(chosenHijri)}
+          isLoading={fasts == null}
+          isFuture={dateKey(date) > dateKey(today)}
+          onRecord={(kind) => recordFast(date, kind)}
+        />
         <Pressable
           accessibilityRole="button"
           onPress={onShowWeek}
@@ -182,6 +207,7 @@ export function PrayerTimesMonth({
           </Text>
         </Pressable>
       </View>
+      <FastingLink fasts={fasts} />
     </>
   );
 }
@@ -222,6 +248,11 @@ const styles = StyleSheet.create({
   hijri: {
     fontSize: 11,
     lineHeight: 16,
+  },
+  mark: {
+    position: "absolute",
+    right: 2,
+    top: 3,
   },
   chosen: {
     paddingHorizontal: 16,

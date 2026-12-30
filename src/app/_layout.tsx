@@ -80,6 +80,7 @@ function Navigation() {
           name="calculation"
           options={{ title: "Times and Hijri dates" }}
         />
+        <Stack.Screen name="fasting" options={{ title: "Fasts to make up" }} />
         <Stack.Screen name="location" options={{ title: "Location" }} />
         <Stack.Screen name="wudu" options={{ title: "Wudu" }} />
         <Stack.Screen name="arabic-check" options={{ title: "Arabic text" }} />

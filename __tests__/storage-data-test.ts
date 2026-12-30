@@ -1,5 +1,6 @@
 import type { SavedLocation } from "@/location/saved-location";
 import type { SavedPrayerTimeSettings } from "@/prayer-times/saved-settings";
+import { countFasts, getFasts, setFast } from "@/storage/fasts";
 import { getKnownLines, setLineKnown } from "@/storage/known-lines";
 import { migrate } from "@/storage/migrations";
 import { defaultSettings, getSettings, setSetting } from "@/storage/settings";
@@ -28,6 +29,7 @@ describe("settings", () => {
         adjustments: {},
       },
       hijriShift: 0,
+      earlierFasts: 0,
     });
   });
 
@@ -119,6 +121,67 @@ test("the Hijri adjustment is saved, within two days", async () => {
     // @ts-expect-error: more than the setting can take
     setSetting(db, "hijriShift", 3),
   ).rejects.toThrow(/isn't a value of the hijriShift setting/);
+});
+
+test("the number of earlier fasts is a whole number, not below 0", async () => {
+  const db = await newDb();
+  await setSetting(db, "earlierFasts", 12);
+  for (const value of [-1, 1.5, NaN, 100000]) {
+    await expect(setSetting(db, "earlierFasts", value)).rejects.toThrow(
+      /isn't a value of the earlierFasts setting/,
+    );
+  }
+  expect((await getSettings(db)).earlierFasts).toBe(12);
+});
+
+describe("fasts", () => {
+  const first = { year: 2027, month: 2, day: 8 };
+  const second = { year: 2027, month: 2, day: 9 };
+  const later = { year: 2027, month: 4, day: 5 };
+
+  test("can be recorded, changed and cleared", async () => {
+    const db = await newDb();
+    await setFast(db, first, "fasted");
+    await setFast(db, second, "fasted");
+    await setFast(db, second, "toMakeUp");
+    expect(await getFasts(db)).toEqual(
+      new Map([
+        ["2027-02-08", "fasted"],
+        ["2027-02-09", "toMakeUp"],
+      ]),
+    );
+
+    await setFast(db, first, null);
+    await setFast(db, later, null);
+    expect(await getFasts(db)).toEqual(new Map([["2027-02-09", "toMakeUp"]]));
+  });
+
+  test("leave out a kind this version doesn't know", async () => {
+    const db = await newDb();
+    await db.run("INSERT INTO fasts (date, kind) VALUES (?, ?)", [
+      "2027-02-08",
+      "other",
+    ]);
+    expect(await getFasts(db)).toEqual(new Map());
+  });
+
+  test("to make up are counted down, never below 0", async () => {
+    const db = await newDb();
+    await setFast(db, first, "toMakeUp");
+    await setFast(db, second, "fasted");
+    expect(countFasts(await getFasts(db), 0).left).toBe(1);
+    expect(countFasts(await getFasts(db), 4).left).toBe(5);
+
+    await setFast(db, later, "madeUp");
+    expect(countFasts(await getFasts(db), 4)).toEqual({
+      toMakeUp: 1,
+      madeUp: 1,
+      left: 4,
+    });
+
+    await setFast(db, first, null);
+    expect(countFasts(await getFasts(db), 0).left).toBe(0);
+  });
 });
 
 describe("the location setting", () => {

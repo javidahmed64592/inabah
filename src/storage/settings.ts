@@ -21,7 +21,11 @@ export type Settings = {
   prayerTimes: SavedPrayerTimeSettings;
   /** How many days later than calculated Hijri months start. */
   hijriShift: HijriShift;
+  /** How many fasts there were to make up before any were recorded here. */
+  earlierFasts: number;
 };
+
+export const MAX_EARLIER_FASTS = 99999;
 
 export type SettingKey = keyof Settings;
 
@@ -32,6 +36,7 @@ export const defaultSettings: Settings = {
   location: null,
   prayerTimes: defaultSavedPrayerTimeSettings,
   hijriShift: 0,
+  earlierFasts: 0,
 };
 
 function isOneOf(values: readonly unknown[]) {
@@ -45,6 +50,10 @@ const checks: Record<SettingKey, (value: unknown) => boolean> = {
   location: (value) => value === null || isSavedLocation(value),
   prayerTimes: isSavedPrayerTimeSettings,
   hijriShift: isOneOf(hijriShifts),
+  earlierFasts: (value) =>
+    Number.isInteger(value) &&
+    Number(value) >= 0 &&
+    Number(value) <= MAX_EARLIER_FASTS,
 };
 
 function isSettingKey(key: string): key is SettingKey {
