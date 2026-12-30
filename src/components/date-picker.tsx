@@ -7,12 +7,20 @@ import type { CalendarDate } from "@/prayer-times/calculate";
 import { formatDate } from "@/prayer-times/dates";
 import { useColors } from "@/theme/use-colors";
 
-type Props = { date: CalendarDate; onChange: (date: CalendarDate) => void };
+type Props = {
+  date: CalendarDate;
+  /** What to show instead of the date, such as its month. Android only. */
+  label?: string;
+  onChange: (date: CalendarDate) => void;
+};
 
 /** The date shown, which opens the phone's own calendar to pick another. */
-export function DatePicker({ date, onChange }: Props) {
+export function DatePicker({
+  date,
+  label = formatDate(date),
+  onChange,
+}: Props) {
   const colors = useColors();
-  const label = formatDate(date);
   // The phone's calendar works in the phone's time zone. Noon exists on every
   // date, unlike midnight, which some clock changes skip.
   const picker = {

@@ -121,6 +121,16 @@ describe("choosing how prayer times are worked out", () => {
     expect(choice(/^Suggested for this location Muslim/)).toBeChecked();
   });
 
+  test("moves Hijri dates, showing when Ramadan would start", async () => {
+    await open();
+    expect(choice(/^As calculated Ramadan from /)).toBeChecked();
+
+    await fireEvent.press(choice(/^1 day later Ramadan from /));
+
+    expect(choice(/^1 day later/)).toBeChecked();
+    expect((await getSettings(db)).hijriShift).toBe(1);
+  });
+
   test("Prayer Times shows the chosen method", async () => {
     await setSetting(db, "location", london);
     await setSetting(db, "prayerTimes", {

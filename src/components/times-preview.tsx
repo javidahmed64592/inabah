@@ -5,6 +5,7 @@ import { useNow } from "@/components/use-now";
 import {
   calculatePrayerTimes,
   dateInTimeZone,
+  type CalendarDate,
   type Location,
 } from "@/prayer-times/calculate";
 import { formatTime } from "@/prayer-times/dates";
@@ -12,14 +13,19 @@ import { timeLabels } from "@/prayer-times/labels";
 import { timeNames, type PrayerTimeSettings } from "@/prayer-times/settings";
 import { useColors } from "@/theme/use-colors";
 
-type Props = { location: Location; settings: PrayerTimeSettings };
+type Props = {
+  location: Location;
+  settings: PrayerTimeSettings;
+  /** Today, unless given. */
+  date?: CalendarDate;
+};
 
-/** Today's times in a small space, to see what a setting changes. */
-export function TimesPreview({ location, settings }: Props) {
+/** The times of a day in a small space. */
+export function TimesPreview({ location, settings, date }: Props) {
   const colors = useColors();
   const uses24HourClock = useCalendars()[0].uses24hourClock ?? true;
   const today = dateInTimeZone(useNow(), location.timeZone);
-  const times = calculatePrayerTimes(location, today, settings);
+  const times = calculatePrayerTimes(location, date ?? today, settings);
   return (
     <View style={styles.times}>
       {timeNames.map((name) => {

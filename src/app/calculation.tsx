@@ -12,6 +12,14 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ChoiceList } from "@/components/choice-list";
 import { MinutesStepper } from "@/components/minutes-stepper";
 import { TimesPreview } from "@/components/times-preview";
+import { useNow } from "@/components/use-now";
+import { dateInTimeZone } from "@/prayer-times/calculate";
+import { formatDate } from "@/prayer-times/dates";
+import {
+  hijriShifts,
+  ramadanStart,
+  type HijriShift,
+} from "@/prayer-times/hijri";
 import {
   asrLabels,
   highLatitudeLabels,
@@ -36,7 +44,22 @@ import {
 import { useSettings } from "@/storage/settings-provider";
 import { useColors } from "@/theme/use-colors";
 
-/** Chooses how prayer times are worked out, with today's times to compare. */
+const shiftLabels: Record<HijriShift, string> = {
+  [-2]: "2 days earlier",
+  [-1]: "1 day earlier",
+  0: "As calculated",
+  1: "1 day later",
+  2: "2 days later",
+};
+
+function sayNotSaved() {
+  Alert.alert(
+    "Setting not saved",
+    "Inabah couldn't save that setting. Please try again.",
+  );
+}
+
+/** Chooses how prayer times and Hijri dates are worked out, with today's times to compare. */
 export default function CalculationScreen() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
@@ -63,12 +86,24 @@ export default function CalculationScreen() {
         latest.current = before;
         setChosen(before);
       }
-      Alert.alert(
-        "Setting not saved",
-        "Inabah couldn't save that setting. Please try again.",
-      );
+      sayNotSaved();
     }
   }
+
+  async function changeHijriShift(value: string) {
+    const shift = hijriShifts.find((known) => String(known) === value);
+    if (shift == null) return;
+    try {
+      await changeSetting("hijriShift", shift);
+    } catch {
+      sayNotSaved();
+    }
+  }
+
+  // The phone's date will do until a location is chosen.
+  const timeZone =
+    location?.timeZone ?? Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const today = dateInTimeZone(useNow(), timeZone);
 
   const muted = { color: colors.textMuted };
   const card = {
@@ -184,6 +219,21 @@ export default function CalculationScreen() {
             Go back to the suggested settings
           </Text>
         </Pressable>
+        <ChoiceList
+          title="Hijri dates"
+          choices={hijriShifts.map((shift) => {
+            const start = ramadanStart(today, shift);
+            return {
+              value: String(shift),
+              label: shiftLabels[shift],
+              detail:
+                start == null ? undefined : `Ramadan from ${formatDate(start)}`,
+            };
+          })}
+          selected={String(settings.hijriShift)}
+          onSelect={changeHijriShift}
+          note="These are calculated with Saudi Arabia's Umm al-Qura calendar. Many places wait to see the new moon, so follow your mosque and move the dates to match."
+        />
       </ScrollView>
     </View>
   );

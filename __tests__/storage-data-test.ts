@@ -27,6 +27,7 @@ describe("settings", () => {
         highLatitudeRule: "automatic",
         adjustments: {},
       },
+      hijriShift: 0,
     });
   });
 
@@ -108,6 +109,16 @@ describe("the prayer time settings", () => {
       defaultSettings.prayerTimes,
     );
   });
+});
+
+test("the Hijri adjustment is saved, within two days", async () => {
+  const db = await newDb();
+  await setSetting(db, "hijriShift", -1);
+  expect((await getSettings(db)).hijriShift).toBe(-1);
+  await expect(
+    // @ts-expect-error: more than the setting can take
+    setSetting(db, "hijriShift", 3),
+  ).rejects.toThrow(/isn't a value of the hijriShift setting/);
 });
 
 describe("the location setting", () => {

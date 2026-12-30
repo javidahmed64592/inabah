@@ -77,7 +77,7 @@ function Navigation() {
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen
           name="calculation"
-          options={{ title: "Working out times" }}
+          options={{ title: "Times and Hijri dates" }}
         />
         <Stack.Screen name="location" options={{ title: "Location" }} />
         <Stack.Screen name="wudu" options={{ title: "Wudu" }} />

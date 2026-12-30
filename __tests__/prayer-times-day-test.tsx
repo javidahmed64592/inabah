@@ -1,10 +1,11 @@
 import { DateTimePickerAndroid } from "@react-native-community/datetimepicker";
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
 import * as Localization from "expo-localization";
-import { AppState, Platform } from "react-native";
+import { AppState, Platform, StyleSheet } from "react-native";
 
-import { PrayerTimesDay } from "@/components/prayer-times-day";
+import { PrayerTimesViews } from "@/components/prayer-times-views";
 import type { Location } from "@/prayer-times/calculate";
+import type { HijriShift } from "@/prayer-times/hijri";
 import { defaultPrayerTimeSettings } from "@/prayer-times/settings";
 
 jest.mock("expo-router", () => ({ Link: () => null }));
@@ -46,9 +47,16 @@ async function showAt(
   moment: string,
   location = london,
   settings = defaultPrayerTimeSettings,
+  hijriShift: HijriShift = 0,
 ) {
   jest.useFakeTimers({ now: new Date(moment) });
-  await render(<PrayerTimesDay location={location} settings={settings} />);
+  await render(
+    <PrayerTimesViews
+      location={location}
+      settings={settings}
+      hijriShift={hijriShift}
+    />,
+  );
 }
 
 /** The text of a row of the day's times, such as "Asr Now 14:12". */
@@ -201,4 +209,116 @@ test("explains times that can't be worked out", async () => {
   await showAt("2026-12-21T12:00:00Z", svalbard);
   expect(row("Sunrise")).toBe("Sunrise No time");
   expect(screen.getByText(/some times can't be worked out/)).toBeOnTheScreen();
+});
+
+describe("the week and month", () => {
+  const choose = (name: string) =>
+    fireEvent.press(screen.getByRole("radio", { name }));
+  const day = (name: RegExp) => screen.getByRole("button", { name });
+  const isShaded = (name: RegExp) =>
+    StyleSheet.flatten(day(name).props.style).backgroundColor != null;
+
+  test("a week shows each day's times and Hijri date", async () => {
+    await showAt("2026-12-29T15:00:00Z");
+    await choose("Week");
+
+    expect(screen.getByText("28 Dec 2026 to 3 Jan 2027")).toBeOnTheScreen();
+    expect(screen.getByText("Rajab 1448")).toBeOnTheScreen();
+    expect(screen.getByText("This week")).toBeOnTheScreen();
+    expect(screen.getAllByRole("button", { name: /Fajr/ })).toHaveLength(7);
+    expect(
+      day(
+        /^Today, Tuesday, 29 December 2026, 20 Rajab 1448, Fajr 06:\d\d, Sunrise 08:\d\d, Dhuhr 12:\d\d, Asr 14:\d\d, Maghrib 1[56]:\d\d, Isha 1[78]:\d\d$/,
+      ),
+    ).toBeOnTheScreen();
+
+    await press("Next week");
+    expect(screen.getByText("4 to 10 Jan 2027")).toBeOnTheScreen();
+    await press("Back to this week");
+    expect(screen.getByText("28 Dec 2026 to 3 Jan 2027")).toBeOnTheScreen();
+  });
+
+  test("a week starts on the phone's first day", async () => {
+    jest
+      .mocked(Localization.useCalendars)
+      .mockReturnValue([{ firstWeekday: 1 } as Localization.Calendar]);
+    await showAt("2026-12-29T15:00:00Z");
+    await choose("Week");
+    expect(screen.getByText("27 Dec 2026 to 2 Jan 2027")).toBeOnTheScreen();
+  });
+
+  test("tapping a day in the week shows it", async () => {
+    await showAt("2027-02-08T12:00:00Z");
+    await choose("Week");
+    expect(isShaded(/ 8 February 2027, 1 Ramadan/)).toBe(true);
+    await fireEvent.press(day(/ 10 February 2027/));
+
+    expect(screen.getByRole("radio", { name: "Day" })).toBeChecked();
+    expect(screen.getByText("Wednesday, 10 February 2027")).toBeOnTheScreen();
+    expect(screen.getByText("3 Ramadan 1448")).toBeOnTheScreen();
+    expect(row("Fajr")).toMatch(/^Fajr 05:\d\d$/);
+  });
+
+  test("a month is a calendar, with Ramadan 1448 shaded from 8 February", async () => {
+    await showAt("2027-01-20T12:00:00Z");
+    await choose("Month");
+    expect(day(/^Today, Wednesday, 20 January 2027/)).toBeSelected();
+    await press("Next month");
+
+    expect(screen.getByText("February 2027")).toBeOnTheScreen();
+    expect(screen.getByText("Shaban to Ramadan 1448")).toBeOnTheScreen();
+    // Six weeks, whatever the month, so nothing below it moves.
+    expect(screen.getAllByRole("button", { name: / 14\d\d$/ })).toHaveLength(
+      42,
+    );
+    expect(isShaded(/ 7 February 2027, 30 Shaban/)).toBe(false);
+    expect(isShaded(/ 8 February 2027, 1 Ramadan/)).toBe(true);
+    expect(isShaded(/ 8 March 2027, 29 Ramadan/)).toBe(true);
+    expect(isShaded(/ 9 March 2027, 1 Shawwal/)).toBe(false);
+  });
+
+  test("Ramadan moves with the adjustment", async () => {
+    await showAt("2027-02-01T12:00:00Z", london, undefined, 1);
+    await choose("Month");
+    expect(isShaded(/ 8 February 2027/)).toBe(false);
+    expect(isShaded(/ 9 February 2027, 1 Ramadan/)).toBe(true);
+  });
+
+  test("a date in the month shows its times, then its week", async () => {
+    await showAt("2027-02-01T12:00:00Z");
+    await choose("Month");
+    await fireEvent.press(day(/ 17 February 2027/));
+
+    expect(day(/ 17 February 2027/)).toBeSelected();
+    expect(screen.getByText("Wednesday, 17 February 2027")).toBeOnTheScreen();
+    expect(screen.getByText("10 Ramadan 1448")).toBeOnTheScreen();
+    expect(row("Fajr")).toMatch(/^Fajr 05:\d\d$/);
+    expect(screen.getByText("This month")).toBeOnTheScreen();
+
+    await press("See the week: 15 to 21 Feb 2027");
+    expect(screen.getByRole("radio", { name: "Week" })).toBeChecked();
+    expect(screen.getByText("15 to 21 Feb 2027")).toBeOnTheScreen();
+    expect(day(/ 17 February 2027.*Fajr/)).toBeOnTheScreen();
+
+    await choose("Month");
+    expect(day(/ 17 February 2027/)).toBeSelected();
+  });
+
+  test("a date of the next month opens that month", async () => {
+    await showAt("2027-02-01T12:00:00Z");
+    await choose("Month");
+    await fireEvent.press(day(/ 3 March 2027/));
+    expect(screen.getByText("March 2027")).toBeOnTheScreen();
+    expect(day(/ 3 March 2027/)).toBeSelected();
+  });
+
+  test("the calendar picks the month to show", async () => {
+    await showAt("2027-01-20T12:00:00Z");
+    await choose("Month");
+    await press("January 2027");
+    const { onValueChange } = jest.mocked(DateTimePickerAndroid.open).mock
+      .lastCall![0];
+    await act(() => onValueChange!({} as never, new Date(2027, 7, 15, 12)));
+    expect(screen.getByText("August 2027")).toBeOnTheScreen();
+  });
 });
