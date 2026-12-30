@@ -81,9 +81,14 @@ export function formatDateRange(from: CalendarDate, to: CalendarDate): string {
   return `${start.filter(Boolean).join(" ")} to ${to.day} ${short(to)} ${to.year}`;
 }
 
+/** A date's day of the week, such as "Mon". */
+export function weekdayName(date: CalendarDate): string {
+  return weekdayNames[weekdayOf(date)];
+}
+
 /** A date in little room, such as "Mon 8". */
 export function formatDateShort(date: CalendarDate): string {
-  return `${weekdayNames[weekdayOf(date)]} ${date.day}`;
+  return `${weekdayName(date)} ${date.day}`;
 }
 
 /** A date in words, such as "Tuesday, 29 December 2026". */

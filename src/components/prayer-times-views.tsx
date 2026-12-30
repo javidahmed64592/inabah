@@ -5,6 +5,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { CalculationLink } from "@/components/calculation-link";
 import { DatePicker } from "@/components/date-picker";
 import { PrayerTimesDay } from "@/components/prayer-times-day";
+import { PrayerTimesMonth } from "@/components/prayer-times-month";
 import { PrayerTimesTable } from "@/components/prayer-times-table";
 import { useNow } from "@/components/use-now";
 import {
@@ -56,8 +57,8 @@ const viewLabels: Record<
 };
 
 /**
- * The next prayer, and the times of a day, week or month: the one with today
- * in it, until another is picked.
+ * The next prayer, then the times of a day or a week, or a calendar of a month:
+ * the one with today in it, until another is picked.
  */
 export function PrayerTimesViews({ location, settings, hijriShift }: Props) {
   const colors = useColors();
@@ -73,19 +74,15 @@ export function PrayerTimesViews({ location, settings, hijriShift }: Props) {
   const { today, current, next } = prayersNow(location, now, settings);
   const date = picked ?? today;
 
-  const datesOf = (around: CalendarDate) =>
+  const dates =
     view === "day"
-      ? [around]
+      ? [date]
       : view === "week"
-        ? weekOf(around, firstDay)
-        : monthOf(around);
-  const hasToday = (dates: CalendarDate[]) =>
-    dates.some((shown) => isSameDate(shown, today));
-
-  const dates = datesOf(date);
-  const isNow = hasToday(dates);
+        ? weekOf(date, firstDay)
+        : monthOf(date);
+  const isNow = dates.some((shown) => isSameDate(shown, today));
   const show = (chosen: CalendarDate) =>
-    setPicked(hasToday(datesOf(chosen)) ? null : chosen);
+    setPicked(isSameDate(chosen, today) ? null : chosen);
   const move = (by: 1 | -1) =>
     show(
       view === "month"
@@ -104,6 +101,8 @@ export function PrayerTimesViews({ location, settings, hijriShift }: Props) {
   const hasRamadan = dates.some((shown) =>
     isRamadan(toHijri(shown, hijriShift)),
   );
+  // The month shows the times of only the chosen date.
+  const datesWithTimes = view === "month" ? [date] : dates;
   const note = [styles.note, { color: colors.textMuted }];
 
   return (
@@ -226,7 +225,7 @@ export function PrayerTimesViews({ location, settings, hijriShift }: Props) {
           next={next}
           uses24HourClock={uses24HourClock}
         />
-      ) : (
+      ) : view === "week" ? (
         <PrayerTimesTable
           location={location}
           settings={settings}
@@ -235,9 +234,20 @@ export function PrayerTimesViews({ location, settings, hijriShift }: Props) {
           today={today}
           uses24HourClock={uses24HourClock}
           onSelect={(chosen) => {
-            setPicked(isSameDate(chosen, today) ? null : chosen);
+            show(chosen);
             setView("day");
           }}
+        />
+      ) : (
+        <PrayerTimesMonth
+          location={location}
+          settings={settings}
+          hijriShift={hijriShift}
+          date={date}
+          today={today}
+          firstDay={firstDay}
+          onSelect={show}
+          onShowWeek={() => setView("week")}
         />
       )}
       <Text style={note}>
@@ -250,13 +260,13 @@ export function PrayerTimesViews({ location, settings, hijriShift }: Props) {
         Ramadan is shaded.
       </Text>
       <CalculationLink />
-      {dates.some((shown) => {
+      {datesWithTimes.some((shown) => {
         const times = calculatePrayerTimes(location, shown, settings);
         return timeNames.some((name) => times[name] == null);
       }) && (
         <Text style={note}>
           The sun doesn&apos;t rise or set as usual here on{" "}
-          {view === "day" ? "this date" : "some of these dates"}, so some times
+          {view === "week" ? "some of these dates" : "this date"}, so some times
           can&apos;t be worked out. Ask a local mosque which times to use.
         </Text>
       )}

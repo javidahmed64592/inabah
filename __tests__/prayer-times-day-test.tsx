@@ -247,17 +247,34 @@ describe("the week and month", () => {
     expect(screen.getByText("27 Dec 2026 to 2 Jan 2027")).toBeOnTheScreen();
   });
 
-  test("Ramadan 1448 is shaded from 8 February 2027", async () => {
+  test("tapping a day in the week shows it", async () => {
+    await showAt("2027-02-08T12:00:00Z");
+    await choose("Week");
+    expect(isShaded(/ 8 February 2027, 1 Ramadan/)).toBe(true);
+    await fireEvent.press(day(/ 10 February 2027/));
+
+    expect(screen.getByRole("radio", { name: "Day" })).toBeChecked();
+    expect(screen.getByText("Wednesday, 10 February 2027")).toBeOnTheScreen();
+    expect(screen.getByText("3 Ramadan 1448")).toBeOnTheScreen();
+    expect(row("Fajr")).toMatch(/^Fajr 05:\d\d$/);
+  });
+
+  test("a month is a calendar, with Ramadan 1448 shaded from 8 February", async () => {
     await showAt("2027-01-20T12:00:00Z");
     await choose("Month");
+    expect(day(/^Today, Wednesday, 20 January 2027/)).toBeSelected();
     await press("Next month");
 
     expect(screen.getByText("February 2027")).toBeOnTheScreen();
     expect(screen.getByText("Shaban to Ramadan 1448")).toBeOnTheScreen();
-    expect(screen.getAllByRole("button", { name: /Fajr/ })).toHaveLength(28);
+    // Six weeks, whatever the month, so nothing below it moves.
+    expect(screen.getAllByRole("button", { name: / 14\d\d$/ })).toHaveLength(
+      42,
+    );
     expect(isShaded(/ 7 February 2027, 30 Shaban/)).toBe(false);
     expect(isShaded(/ 8 February 2027, 1 Ramadan/)).toBe(true);
-    expect(isShaded(/ 28 February 2027, 21 Ramadan/)).toBe(true);
+    expect(isShaded(/ 8 March 2027, 29 Ramadan/)).toBe(true);
+    expect(isShaded(/ 9 March 2027, 1 Shawwal/)).toBe(false);
   });
 
   test("Ramadan moves with the adjustment", async () => {
@@ -267,15 +284,32 @@ describe("the week and month", () => {
     expect(isShaded(/ 9 February 2027, 1 Ramadan/)).toBe(true);
   });
 
-  test("tapping a day shows it", async () => {
+  test("a date in the month shows its times, then its week", async () => {
     await showAt("2027-02-01T12:00:00Z");
     await choose("Month");
-    await fireEvent.press(day(/ 8 February 2027/));
+    await fireEvent.press(day(/ 17 February 2027/));
 
-    expect(screen.getByRole("radio", { name: "Day" })).toBeChecked();
-    expect(screen.getByText("Monday, 8 February 2027")).toBeOnTheScreen();
-    expect(screen.getByText("1 Ramadan 1448")).toBeOnTheScreen();
+    expect(day(/ 17 February 2027/)).toBeSelected();
+    expect(screen.getByText("Wednesday, 17 February 2027")).toBeOnTheScreen();
+    expect(screen.getByText("10 Ramadan 1448")).toBeOnTheScreen();
     expect(row("Fajr")).toMatch(/^Fajr 05:\d\d$/);
+    expect(screen.getByText("This month")).toBeOnTheScreen();
+
+    await press("See the week: 15 to 21 Feb 2027");
+    expect(screen.getByRole("radio", { name: "Week" })).toBeChecked();
+    expect(screen.getByText("15 to 21 Feb 2027")).toBeOnTheScreen();
+    expect(day(/ 17 February 2027.*Fajr/)).toBeOnTheScreen();
+
+    await choose("Month");
+    expect(day(/ 17 February 2027/)).toBeSelected();
+  });
+
+  test("a date of the next month opens that month", async () => {
+    await showAt("2027-02-01T12:00:00Z");
+    await choose("Month");
+    await fireEvent.press(day(/ 3 March 2027/));
+    expect(screen.getByText("March 2027")).toBeOnTheScreen();
+    expect(day(/ 3 March 2027/)).toBeSelected();
   });
 
   test("the calendar picks the month to show", async () => {

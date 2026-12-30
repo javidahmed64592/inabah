@@ -200,7 +200,7 @@ To check it on a phone, open Settings → "Developer: check prayer figure" in a 
 
 To check the Prayer Times screen on a phone, in a development build made after adding expo-localization and the date picker (`npm run android`): choose a location; compare the day's times with a local timetable; tap the date and pick another in the calendar; switch the phone between 12- and 24-hour time; and leave the app open, or in the background, past a prayer's time to see it move on. Then tap **Change times and Hijri dates**, choose another method and move a time by a few minutes: the times at the top should change at once, Prayer Times should show the same, and both should still be there after closing and reopening the app.
 
-For the week and month: choose **Week**, then **Month**, and check that all seven columns fit and nothing above them moves; go to February 2027, where Ramadan should be shaded from the 8th; tap a day to see it; then choose **1 day later** under Hijri dates, and check that Ramadan moves to the 9th. With Android's largest font size, the table should scroll sideways rather than cut times off.
+For the week and month: choose **Week** and check that all seven columns fit; choose **Month** and go to February 2027, where Ramadan should be shaded from the 8th; tap a few dates, whose times should appear under the calendar without anything moving; tap **See the week** to see that date's week; then choose **1 day later** under Hijri dates, and check that Ramadan moves to the 9th. With Android's largest font size, the week's table should scroll sideways rather than cut times off.
 
 ### Hijri Dates
 
