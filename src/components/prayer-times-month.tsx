@@ -2,9 +2,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { FastMark, FastMarkKey, fastLabels } from "@/components/fast-mark";
 import { FastPicker } from "@/components/fast-picker";
-import { FastingLink } from "@/components/fasting-link";
 import { TimesPreview } from "@/components/times-preview";
-import { useFasts } from "@/components/use-fasts";
 import type { CalendarDate, Location } from "@/prayer-times/calculate";
 import {
   addDays,
@@ -22,7 +20,7 @@ import {
   type HijriShift,
 } from "@/prayer-times/hijri";
 import type { PrayerTimeSettings } from "@/prayer-times/settings";
-import { dateKey } from "@/storage/fasts";
+import { dateKey, type FastKind, type Fasts } from "@/storage/fasts";
 import { useColors } from "@/theme/use-colors";
 
 type Props = {
@@ -34,6 +32,9 @@ type Props = {
   today: CalendarDate;
   /** The first day of the week, from 0 for Sunday. */
   firstDay: number;
+  /** The recorded fasts, null until they are read. */
+  fasts: Fasts | null;
+  onRecordFast: (date: CalendarDate, kind: FastKind | null) => void;
   onSelect: (date: CalendarDate) => void;
   /** Called to show the week of the chosen date. */
   onShowWeek: () => void;
@@ -50,11 +51,12 @@ export function PrayerTimesMonth({
   date,
   today,
   firstDay,
+  fasts,
+  onRecordFast,
   onSelect,
   onShowWeek,
 }: Props) {
   const colors = useColors();
-  const { fasts, recordFast } = useFasts();
   const start = weekOf({ ...date, day: 1 }, firstDay)[0];
   // Always six weeks, the most a month needs, so what is below stays put. The
   // months before and after fill the rest.
@@ -187,11 +189,11 @@ export function PrayerTimesMonth({
         </Text>
         <TimesPreview location={location} settings={settings} date={date} />
         <FastPicker
-          recorded={fasts?.get(dateKey(date)) ?? null}
-          inRamadan={isRamadan(chosenHijri)}
-          isLoading={fasts == null}
-          isFuture={dateKey(date) > dateKey(today)}
-          onRecord={(kind) => recordFast(date, kind)}
+          date={date}
+          today={today}
+          hijriShift={hijriShift}
+          fasts={fasts}
+          onRecord={onRecordFast}
         />
         <Pressable
           accessibilityRole="button"
@@ -207,7 +209,6 @@ export function PrayerTimesMonth({
           </Text>
         </Pressable>
       </View>
-      <FastingLink fasts={fasts} />
     </>
   );
 }

@@ -94,9 +94,9 @@ export default function FastingScreen() {
         </View>
       </View>
       <Text style={note}>
-        Mark days in the Month calendar in Prayer Times. A day in Ramadan can be
-        marked To make up. When you make a fast up, mark the day you did it as
-        Make-up fast, and the number left goes down by one.
+        Mark days in Prayer Times, in the Day, Week or Month view. A day in
+        Ramadan can be marked To make up. When you make a fast up, mark the day
+        you did it as Make-up fast, and the number left goes down by one.
       </Text>
       <Text style={note}>
         This stays on your phone, and you never need to give a reason. If you

@@ -267,7 +267,7 @@ describe("the week and month", () => {
     await showAt("2027-02-08T12:00:00Z");
     await choose("Week");
     expect(isShaded(/ 8 February 2027, 1 Ramadan/)).toBe(true);
-    await fireEvent.press(day(/ 10 February 2027/));
+    await fireEvent.press(day(/ 10 February 2027.*Fajr/));
 
     expect(screen.getByRole("radio", { name: "Day" })).toBeChecked();
     expect(screen.getByText("Wednesday, 10 February 2027")).toBeOnTheScreen();

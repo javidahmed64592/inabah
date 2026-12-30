@@ -1,47 +1,53 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { fastLabels } from "@/components/fast-mark";
-import type { FastKind } from "@/storage/fasts";
+import type { CalendarDate } from "@/prayer-times/calculate";
+import { isRamadan, toHijri, type HijriShift } from "@/prayer-times/hijri";
+import { dateKey, type FastKind, type Fasts } from "@/storage/fasts";
 import { useColors } from "@/theme/use-colors";
 
 type Props = {
-  /** What is recorded for the day, or null for nothing. */
-  recorded: FastKind | null;
-  inRamadan: boolean;
-  /** Whether the recorded fasts are still being read. */
-  isLoading: boolean;
-  /** Whether the day is still to come, when there is nothing to record yet. */
-  isFuture: boolean;
-  onRecord: (kind: FastKind | null) => void;
+  date: CalendarDate;
+  today: CalendarDate;
+  hijriShift: HijriShift;
+  /** Null until they are read. */
+  fasts: Fasts | null;
+  /** Says which day it is, where that isn't clear from what is above it. */
+  title?: string;
+  onRecord: (date: CalendarDate, kind: FastKind | null) => void;
 };
 
 /** Records a day's fast, changes it or clears it. */
 export function FastPicker({
-  recorded,
-  inRamadan,
-  isLoading,
-  isFuture,
+  date,
+  today,
+  hijriShift,
+  fasts,
+  title = "Your fast",
   onRecord,
 }: Props) {
   const colors = useColors();
+  const recorded = fasts?.get(dateKey(date)) ?? null;
   // Fasts are owed for days in Ramadan and made up on other days. What is
   // already recorded is always offered, even if the Hijri dates have moved.
   const other =
     recorded === "toMakeUp" || recorded === "madeUp"
       ? recorded
-      : inRamadan
+      : isRamadan(toHijri(date, hijriShift))
         ? "toMakeUp"
         : "madeUp";
-  const canRecord = !isLoading && (!isFuture || recorded != null);
+  // There is nothing to record yet for a day still to come.
+  const isFuture = dateKey(date) > dateKey(today);
+  const canRecord = fasts != null && (!isFuture || recorded != null);
 
   return (
     <View style={styles.section}>
-      <Text style={[styles.title, { color: colors.textMuted }]}>Your fast</Text>
+      <Text style={[styles.title, { color: colors.textMuted }]}>{title}</Text>
       {/* The same height either way, so choosing another date moves nothing. */}
       {canRecord ? (
         <View
           accessibilityRole="radiogroup"
-          accessibilityLabel="Your fast"
+          accessibilityLabel={title}
           style={[styles.box, { borderColor: colors.border }]}
         >
           {([null, "fasted", other] as const).map((kind) => {
@@ -52,7 +58,7 @@ export function FastPicker({
                 accessibilityRole="radio"
                 accessibilityState={{ checked }}
                 onPress={() => {
-                  if (!checked) onRecord(kind);
+                  if (!checked) onRecord(date, kind);
                 }}
                 style={[
                   styles.choice,
@@ -80,7 +86,7 @@ export function FastPicker({
             numberOfLines={1}
             style={[styles.later, { color: colors.textMuted }]}
           >
-            {isLoading ? "" : "You can record this when the day comes"}
+            {fasts == null ? "" : "You can record this when the day comes"}
           </Text>
         </View>
       )}

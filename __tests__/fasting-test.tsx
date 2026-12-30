@@ -145,6 +145,55 @@ describe("recording fasts in the month", () => {
   });
 });
 
+describe("recording fasts in the day and week", () => {
+  const open = () => renderRouter("./src/app", { initialUrl: "/prayer-times" });
+
+  test("today's fast can be recorded in the day, and shows in the week and month", async () => {
+    await open();
+    expect(fastChoices()).toEqual(["Not set", "Fasted", "To make up"]);
+    await fireEvent.press(choice("Fasted"));
+    expect(await saved()).toEqual({ "2027-02-17": "fasted" });
+
+    await fireEvent.press(choice("Week"));
+    expect(
+      day(/^Fast, Today, Wednesday, 17 February 2027, Fasted$/),
+    ).toBeSelected();
+    expect(choice("Fasted")).toBeChecked();
+    await fireEvent.press(choice("Month"));
+    expect(day(/ 17 February 2027, 10 Ramadan 1448, Fasted$/)).toBeSelected();
+  });
+
+  test("another day follows the arrows, and can be a make-up fast outside Ramadan", async () => {
+    await setSetting(db, "earlierFasts", 2);
+    jest.setSystemTime(new Date("2027-03-10T12:00:00Z"));
+    await open();
+    expect(fastChoices()).toEqual(["Not set", "Fasted", "Make-up fast"]);
+    await fireEvent.press(choice("Make-up fast"));
+    expect(link(1)).toBeOnTheScreen();
+
+    await fireEvent.press(day(/^Previous day$/));
+    expect(choice("Not set")).toBeChecked();
+    await fireEvent.press(day(/^Previous day$/));
+    expect(fastChoices()).toEqual(["Not set", "Fasted", "To make up"]);
+  });
+
+  test("any day of the week can be chosen and recorded, without leaving the week", async () => {
+    await open();
+    await fireEvent.press(choice("Week"));
+    await fireEvent.press(day(/^Fast, Monday, 15 February 2027$/));
+    expect(choice("Week")).toBeChecked();
+    expect(screen.getByText("Your fast, Mon 15")).toBeOnTheScreen();
+
+    await fireEvent.press(choice("To make up"));
+    expect(await saved()).toEqual({ "2027-02-15": "toMakeUp" });
+    expect(day(/^Fast, .* 15 February 2027, To make up$/)).toBeSelected();
+    expect(link(1)).toBeOnTheScreen();
+
+    await fireEvent.press(day(/^Fast, .* 18 February 2027$/));
+    expect(fastChoices()).toEqual([]);
+  });
+});
+
 describe("the fasts to make up", () => {
   test("open from the month and include those from before the app", async () => {
     await setFast(db, { year: 2027, month: 2, day: 9 }, "toMakeUp");
