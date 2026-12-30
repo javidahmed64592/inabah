@@ -6,7 +6,8 @@ import { useColors } from "@/theme/use-colors";
 
 // Android's tab bar holds at most five tabs. Labels always show, because
 // icons alone are hard to read for someone new to the app, and get shorter
-// when a large system font size would cut them off.
+// when a large system font size would cut them off. Settings isn't a tab: the
+// gear in each tab's header opens it (`src/components/app-header.tsx`).
 export default function TabLayout() {
   const colors = useColors();
   const { width, fontScale } = useWindowDimensions();
@@ -38,10 +39,6 @@ export default function TabLayout() {
       <NativeTabs.Trigger name="qibla">
         <NativeTabs.Trigger.Label>{labels.qibla}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon md="explore" />
-      </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="settings">
-        <NativeTabs.Trigger.Label>{labels.settings}</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon md="settings" />
       </NativeTabs.Trigger>
     </NativeTabs>
   );

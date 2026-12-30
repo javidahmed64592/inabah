@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { ScrollView, StyleSheet, Text } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { AppHeader } from "@/components/app-header";
 import { useColors } from "@/theme/use-colors";
 
 type Props = {
@@ -9,21 +10,19 @@ type Props = {
   children?: ReactNode;
 };
 
-/** A tab's screen: its title, then its content, scrolling when it is long. */
+/** A tab's screen: the app header, which stays put, then its content, scrolling when it is long. */
 export function Screen({ title, children }: Props) {
   const colors = useColors();
   return (
     <SafeAreaView
       edges={["top", "left", "right"]}
-      style={[styles.safeArea, { backgroundColor: colors.background }]}
+      style={[styles.safeArea, { backgroundColor: colors.surface }]}
     >
-      <ScrollView contentContainerStyle={styles.content}>
-        <Text
-          accessibilityRole="header"
-          style={[styles.title, { color: colors.text }]}
-        >
-          {title}
-        </Text>
+      <AppHeader title={title} />
+      <ScrollView
+        style={{ backgroundColor: colors.background }}
+        contentContainerStyle={styles.content}
+      >
         {children}
       </ScrollView>
     </SafeAreaView>
@@ -45,10 +44,6 @@ const styles = StyleSheet.create({
   content: {
     gap: 12,
     padding: 20,
-  },
-  title: {
-    fontSize: 28,
-    fontWeight: "600",
   },
   body: {
     fontSize: 16,

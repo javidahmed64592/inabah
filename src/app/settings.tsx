@@ -1,11 +1,11 @@
 import { Link } from "expo-router";
-import { Alert, StyleSheet, Text, View } from "react-native";
+import { Alert, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { CalculationLink } from "@/components/calculation-link";
 import { ChoiceList, type Choice } from "@/components/choice-list";
 import { Credits } from "@/components/credits";
 import { LocationLink } from "@/components/location-link";
-import { Screen } from "@/components/screen";
 import type { SettingKey, Settings } from "@/storage/settings";
 import { useSettings } from "@/storage/settings-provider";
 import { useColors } from "@/theme/use-colors";
@@ -20,8 +20,10 @@ const themes: Choice<Settings["theme"]>[] = [
   { value: "dark", label: "Dark" },
 ];
 
+/** The app's settings, opened with the gear at the top of every tab. */
 export default function SettingsScreen() {
   const colors = useColors();
+  const insets = useSafeAreaInsets();
   const { settings, changeSetting } = useSettings();
 
   async function change<K extends SettingKey>(key: K, value: Settings[K]) {
@@ -37,7 +39,13 @@ export default function SettingsScreen() {
   }
 
   return (
-    <Screen title="Settings">
+    <ScrollView
+      style={{ backgroundColor: colors.background }}
+      contentContainerStyle={[
+        styles.content,
+        { paddingBottom: insets.bottom + 20 },
+      ]}
+    >
       <ChoiceList
         title="School of law"
         choices={schools}
@@ -92,11 +100,15 @@ export default function SettingsScreen() {
           </Link>
         </>
       )}
-    </Screen>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
+  content: {
+    gap: 12,
+    padding: 20,
+  },
   section: {
     gap: 8,
   },

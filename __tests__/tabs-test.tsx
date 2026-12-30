@@ -1,4 +1,4 @@
-import { renderRouter, screen } from "expo-router/testing-library";
+import { fireEvent, renderRouter, screen } from "expo-router/testing-library";
 
 // The root layout opens the app's database, which needs expo-sqlite's native
 // code; use a real SQLite database in memory instead.
@@ -17,7 +17,6 @@ describe("tabs", () => {
     ["/", "Learn to Pray"],
     ["/prayer-times", "Prayer Times"],
     ["/qibla", "Qibla"],
-    ["/settings", "Settings"],
   ])("%s opens the %s tab", async (url, title) => {
     await renderRouter("./src/app", { initialUrl: url });
 
@@ -26,6 +25,28 @@ describe("tabs", () => {
     expect(screen).toHavePathname(url);
     expect(
       screen.getByRole("header", { name: title, hidden: true }),
+    ).toBeOnTheScreen();
+  });
+
+  test.each([
+    ["/", 0],
+    ["/prayer-times", 1],
+    ["/qibla", 2],
+  ])("the gear at the top of %s opens Settings", async (url, tab) => {
+    await renderRouter("./src/app", { initialUrl: url });
+    expect(screen.queryByRole("radio", { name: "Hanafi" })).toBeNull();
+
+    // Every tab's screen is there at once, each with its own gear.
+    const gears = screen.getAllByRole("link", {
+      name: "Settings",
+      hidden: true,
+    });
+    expect(gears).toHaveLength(3);
+    await fireEvent.press(gears[tab]);
+
+    expect(screen).toHavePathname("/settings");
+    expect(
+      screen.getByRole("radio", { name: "Hanafi", hidden: true }),
     ).toBeOnTheScreen();
   });
 

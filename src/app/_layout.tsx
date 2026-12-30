@@ -75,6 +75,7 @@ function Navigation() {
     <ThemeProvider value={navigationThemes[scheme]}>
       <Stack>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="settings" options={{ title: "Settings" }} />
         <Stack.Screen
           name="calculation"
           options={{ title: "Times and Hijri dates" }}

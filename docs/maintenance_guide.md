@@ -206,6 +206,8 @@ For the week and month: choose **Week** and check that all seven columns fit; ch
 
 `src/prayer-times/hijri-months.ts` holds the length of every month from 1420 to 1500 AH, from [hijridate](https://github.com/dralshehri/hijridate), a Python package checked against the published Umm al-Qura calendar. The npm package `@umalqura/core` gives the same dates for all those years. The calendar in Unicode's data, which `Intl` uses in Node, agrees up to 1450 AH (2029) and is a day out in about a third of the months after it, so the tests compare with it only up to then.
 
+To check the app header on a phone: on each tab, scroll the content and check that the title and gear stay in place, and that the gear is where it is on the other tabs. Tap the gear, then go back: the same tab should show. Then set the largest font size in Android's settings and check that the tab labels aren't cut off.
+
 To check the wudu guide on a phone, open Learn to Pray → **Wudu**: the six steps should show in order with their counts, and the link at the end should open the hadith on Sunnah.com. Then set the largest font size in Android's settings and check that no text is cut off.
 
 ### How the Times Compare With Timetables
