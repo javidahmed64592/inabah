@@ -20,9 +20,18 @@ const readJson = (file) =>
 
 /** What the checklist is made from, for one school of law. */
 function readContent(school = "hanafi") {
+  const { parts, prayers } = readJson(`prayers/${school}.json`);
   return {
     lines: readJson("lines.json"),
-    prayers: readJson(`prayers/${school}.json`).prayers,
+    // Put together from their parts, as the app does (prayer-steps.ts).
+    prayers: prayers.map((prayer) => ({
+      ...prayer,
+      steps: prayer.parts.flatMap(({ part, rakah }) =>
+        parts
+          .find(({ id }) => id === part)
+          .steps.map((step) => ({ ...step, rakah })),
+      ),
+    })),
     guides: readJson(`guides/${school}.json`).guides,
     questions: fs.readFileSync(
       path.join(ROOT, "docs", "reviewer_questions.md"),
@@ -153,15 +162,44 @@ function buildChecklist({ lines, prayers, guides, questions }) {
     ...lineRows(step.lines),
   ];
 
+  // Steps and whole rakahs already listed, in any of the prayers.
+  const seen = new Map();
+  const seenRakahs = new Map();
+  const withoutPlace = (step) => ({ ...step, id: null, rakah: null });
+
   const prayerParts = (prayer) => {
-    const seen = new Map();
     const parts = [];
     for (const step of prayer.steps) {
-      const title =
-        step.rakah === "closing" ? "Closing" : `Rakah ${step.rakah}`;
-      if (parts.at(-1)?.title !== title) parts.push({ title, rows: [] });
+      const name = step.rakah === "closing" ? "closing" : `rakah ${step.rakah}`;
+      const title = `${prayer.title}, ${name}`;
+      if (parts.at(-1)?.title !== title) {
+        parts.push({ title, rows: [] });
+        const steps = prayer.steps.filter(({ rakah }) => rakah === step.rakah);
+        const sameRakah = JSON.stringify(steps.map(withoutPlace));
+        const earlierRakah = seenRakahs.get(sameRakah);
+        if (earlierRakah == null) {
+          seenRakahs.set(sameRakah, title);
+        } else if (steps.length > 1) {
+          parts.at(-1).isRepeat = true;
+          parts.at(-1).rows.push(
+            row(
+              {
+                type: "step",
+                title: "Every step",
+                instruction: `The same as ${earlierRakah}.`,
+                when: "",
+              },
+              steps.flatMap(({ instruction, lines: uses }) => [
+                instruction,
+                ...uses.map(({ cue }) => cue),
+              ]),
+            ),
+          );
+        }
+      }
+      if (parts.at(-1).isRepeat) continue;
       // A step exactly like an earlier one is one row, not all of its lines.
-      const same = JSON.stringify({ ...step, id: null, rakah: null });
+      const same = JSON.stringify(withoutPlace(step));
       const earlier = seen.get(same);
       if (earlier != null) {
         parts.at(-1).rows.push(
@@ -198,10 +236,10 @@ function buildChecklist({ lines, prayers, guides, questions }) {
     });
 
   const sections = [];
-  for (const prayer of prayers) {
+  if (prayers.length > 0) {
     sections.push({
-      title: prayer.title,
-      parts: prayerParts(prayer),
+      title: "The daily prayers",
+      parts: prayers.flatMap(prayerParts),
       blocks: numbered(take("Prayer")),
     });
   }

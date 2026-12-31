@@ -20,6 +20,16 @@ The order follows [Sahih al-Bukhari 793](https://sunnah.com/bukhari:793).
 - Does each drawing show its position correctly? They show a man. Are separate drawings needed for women?
 - Is the dua from [Sahih al-Bukhari 834](https://sunnah.com/bukhari:834) a good one to teach before the salam?
 
+### Three and Four Rakahs
+
+The app has the five obligatory (fard) prayers: Fajr 2 rakahs, Dhuhr 4, Asr 4, Maghrib 3 and Isha 4, from [a Hanafi answer](https://seekersguidance.org/answers/hanafi-fiqh/number-cycle-obligatory-prayers/) by Ustadh Tabraze Azam. That a surah follows Al-Fatihah in the first two rakahs only, and that the first sitting has only the tashahhud, are from [another](https://seekersguidance.org/answers/hanafi-fiqh/how-do-i-pray-a-four-rakat-sunna-prayer/) by Ustadha Sulma Badrudduja, citing _Radd al-Muhtar_. Both were approved by Shaykh Faraz Rabbani.
+
+- Are these numbers of rakahs, and the first sitting after the second rakah, right for each prayer?
+- The app teaches reciting Al-Fatihah in the third and fourth rakahs. Source 1 below says that this is better, but that saying a tasbih three times is allowed too. Should the app say so?
+- What should someone do who says the blessings on the Prophet ﷺ in the first sitting, or adds a surah in the third or fourth rakah, by mistake?
+- Source 1 says that Dhuhr, Asr, the third rakah of Maghrib and the last two of Isha are recited quietly. Should the app say this in each prayer?
+- The app doesn't say that it leaves out Witr and the sunna prayers, which are prayed differently. Should it, before they are added?
+
 ### Required and Recommended
 
 What published Hanafi answers say about the parts of the prayer in the guide. Necessary (wajib) is required; sunna is recommended. Please confirm each one, and what is obligatory (fard).

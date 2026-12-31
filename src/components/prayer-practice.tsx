@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   Pressable,
   ScrollView,
@@ -31,6 +31,8 @@ const FIGURE_ASPECT = 400 / 290;
 
 type Props = {
   prayer: Prayer;
+  /** What chooses the prayer, above the figure. */
+  picker?: ReactNode;
   /** The id of the step to start at. The first one if null or not a step. */
   initialStep: string | null;
   /** Called with the id of each step gone to, to keep the place. */
@@ -55,6 +57,7 @@ const noLines: ReadonlySet<string> = new Set();
  */
 export function PrayerPractice({
   prayer,
+  picker,
   initialStep,
   onStepChange,
   pace,
@@ -145,6 +148,7 @@ export function PrayerPractice({
         <Text style={[styles.note, { color: colors.textMuted }]}>
           For practice outside prayer, not to use while praying.
         </Text>
+        {picker}
         <View
           style={[
             styles.figure,

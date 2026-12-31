@@ -5,7 +5,7 @@ import { PrayerPractice } from "@/components/prayer-practice";
 import { findLine, findPrayer } from "@/content/prayers";
 import { firstWord, type HelpLevel } from "@/practice/help-levels";
 
-const prayer = findPrayer("hanafi", "two-rakah")!;
+const prayer = findPrayer("hanafi", "fajr")!;
 const bow = prayer.steps.find((step) => step.id === "rakah-1-bow")!;
 const [takbir, ruku] = bow.lines.map(({ line }) => findLine(line));
 

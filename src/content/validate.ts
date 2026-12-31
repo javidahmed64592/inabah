@@ -5,6 +5,7 @@
 
 import type { z } from "zod";
 
+import { stepId } from "./prayer-steps";
 import {
   guidesFileSchema,
   linesFileSchema,
@@ -121,21 +122,44 @@ export function validateContent(files: ContentFiles): string[] {
   }
 
   // Prayers, keyed by school: ids are unique within a school's file, and
-  // step ids within their prayer.
+  // step ids within their part, and within each prayer once put together.
   const prayerSchools = new Set<string>();
   for (const [file, data] of Object.entries(files.prayers)) {
     const parsed = parse(prayersFileSchema, file, data);
     if (parsed == null) continue;
     checkSchool(file, parsed.school, prayerSchools);
-    const prayerIds = new Map<string, string>();
-    parsed.prayers.forEach((prayer, p) => {
-      checkUnique(prayerIds, prayer.id, file, ["prayers", p, "id"]);
+    const partIds = new Map<string, string>();
+    parsed.parts.forEach((part, p) => {
+      checkUnique(partIds, part.id, file, ["parts", p, "id"]);
       const stepIds = new Map<string, string>();
-      prayer.steps.forEach((step, s) => {
-        const path = ["prayers", p, "steps", s];
+      part.steps.forEach((step, s) => {
+        const path = ["parts", p, "steps", s];
         checkUnique(stepIds, step.id, file, [...path, "id"]);
         checkLineUses(file, [...path, "lines"], step.lines);
       });
+    });
+    const prayerIds = new Map<string, string>();
+    const usedParts = new Set<string>();
+    parsed.prayers.forEach((prayer, p) => {
+      checkUnique(prayerIds, prayer.id, file, ["prayers", p, "id"]);
+      const stepIds = new Map<string, string>();
+      prayer.parts.forEach((use, u) => {
+        const path = ["prayers", p, "parts", u];
+        const part = parsed.parts.find(({ id }) => id === use.part);
+        if (part == null) {
+          report(file, [...path, "part"], `unknown part "${use.part}"`);
+          return;
+        }
+        usedParts.add(part.id);
+        for (const id of new Set(part.steps.map((step) => step.id))) {
+          checkUnique(stepIds, stepId(use.rakah, id), file, path);
+        }
+      });
+    });
+    parsed.parts.forEach((part, p) => {
+      if (!usedParts.has(part.id)) {
+        report(file, ["parts", p, "id"], `no prayer uses "${part.id}"`);
+      }
     });
   }
 

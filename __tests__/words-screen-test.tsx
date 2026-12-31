@@ -34,8 +34,8 @@ const count = (known: number) =>
 test("every line of every prayer is in one group, once", () => {
   expect(new Set(ids).size).toBe(ids.length);
   for (const file of Object.values(contentFiles.prayers) as PrayersFile[]) {
-    const said = file.prayers.flatMap((prayer) =>
-      prayer.steps.flatMap((step) => step.lines.map(({ line }) => line)),
+    const said = file.parts.flatMap((part) =>
+      part.steps.flatMap((step) => step.lines.map(({ line }) => line)),
     );
     const listed = wordGroups(file.school).flatMap((group) => group.lines);
     expect(new Set(listed)).toEqual(new Set(said));
