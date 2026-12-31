@@ -9,6 +9,7 @@ import { rakahName } from "@/components/rakah-names";
 import { findLine, findPrayer } from "@/content/prayers";
 import type { Line } from "@/content/schema";
 import type { Db } from "@/storage/db";
+import { setLineKnown } from "@/storage/known-lines";
 import { getSettings, setSetting } from "@/storage/settings";
 
 let mockDb: Db;
@@ -130,13 +131,31 @@ describe("the practice screen", () => {
     expectStep(7);
   });
 
-  test("the pace can be changed, and is kept", async () => {
+  test("Options changes the pace and the words shown, and keeps them", async () => {
+    await open();
+    await tap("Options");
+    expect(screen).toHavePathname("/practice-options");
+
+    for (const name of ["Steady", /^First word only/]) {
+      await fireEvent.press(screen.getByRole("radio", { name }));
+      expect(screen.getByRole("radio", { name })).toBeChecked();
+    }
+
+    expect(await getSettings(mockDb)).toMatchObject({
+      practicePace: "steady",
+      practiceHelp: "first",
+    });
+  });
+
+  test("hides the lines ticked as known", async () => {
+    await setLineKnown(mockDb, "ruku", true);
+    await setSetting(mockDb, "practiceHelp", "known");
+    await setSetting(mockDb, "practiceStep", "rakah-1-bow");
+
     await open();
 
-    await tap("Pace: Slow");
-
-    expect(button("Pace: Steady")).toBeOnTheScreen();
-    expect((await getSettings(mockDb)).practicePace).toBe("steady");
+    expect(screen.queryByText(findLine("ruku").meaning.text)).toBeNull();
+    expect(screen.getByText(findLine("takbir").meaning.text)).toBeOnTheScreen();
   });
 
   test("starts from the beginning if the saved step no longer exists", async () => {

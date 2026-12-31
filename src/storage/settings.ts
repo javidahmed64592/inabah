@@ -8,6 +8,7 @@ import {
 } from "@/prayer-times/saved-settings";
 
 import { paces, type Pace } from "@/practice/follow-along";
+import { helpLevels, type HelpLevel } from "@/practice/help-levels";
 
 import type { Db } from "./db";
 
@@ -29,6 +30,8 @@ export type Settings = {
   practiceStep: string | null;
   /** How fast the prayer's follow-along goes. */
   practicePace: Pace;
+  /** How much of the words the practice screen shows. */
+  practiceHelp: HelpLevel;
 };
 
 export const MAX_EARLIER_FASTS = 99999;
@@ -45,6 +48,7 @@ export const defaultSettings: Settings = {
   earlierFasts: 0,
   practiceStep: null,
   practicePace: "slow",
+  practiceHelp: "all",
 };
 
 function isOneOf(values: readonly unknown[]) {
@@ -65,6 +69,7 @@ const checks: Record<SettingKey, (value: unknown) => boolean> = {
   // The practice screen starts from the beginning if there is no such step.
   practiceStep: (value) => value === null || typeof value === "string",
   practicePace: isOneOf(paces),
+  practiceHelp: isOneOf(helpLevels),
 };
 
 function isSettingKey(key: string): key is SettingKey {

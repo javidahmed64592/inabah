@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Pressable,
   ScrollView,
@@ -15,6 +15,7 @@ import { PrayerFigure } from "@/components/prayer-figure";
 import { findLine } from "@/content/prayers";
 import type { Prayer } from "@/content/schema";
 import { MOVING_TIME, type Pace } from "@/practice/follow-along";
+import { wordsShown, type HelpLevel } from "@/practice/help-levels";
 import { useFollowAlong } from "@/practice/use-follow-along";
 import { useColors } from "@/theme/use-colors";
 
@@ -36,7 +37,15 @@ type Props = {
   onStepChange: (id: string) => void;
   /** How fast it plays. */
   pace: Pace;
+  /** How much of the words to show. */
+  help?: HelpLevel;
+  /** The ids of the lines ticked as known. */
+  known?: ReadonlySet<string>;
+  /** Whether the screen is showing; if not, playing waits until it is. */
+  isFocused?: boolean;
 };
+
+const noLines: ReadonlySet<string> = new Set();
 
 /**
  * A prayer to practise, a step at a time: the figure in the step's position,
@@ -49,6 +58,9 @@ export function PrayerPractice({
   initialStep,
   onStepChange,
   pace,
+  help = "all",
+  known = noLines,
+  isFocused = true,
 }: Props) {
   const colors = useColors();
   const insets = useSafeAreaInsets();
@@ -71,10 +83,23 @@ export function PrayerPractice({
       steps.findIndex((step) => step.id === initialStep),
     ),
     pace,
+    isFocused,
     onStepChange: (index) => onStepChange(steps[index].id),
   });
   const step = steps[current];
   const reduceMotion = useReduceMotion();
+  // The step whose hidden words were asked for. Leaving it hides them again,
+  // and so does choosing how much to show.
+  const [revealed, setRevealed] = useState<{
+    step: number;
+    help: HelpLevel;
+  } | null>(null);
+  if (
+    revealed != null &&
+    (revealed.step !== current || revealed.help !== help)
+  ) {
+    setRevealed(null);
+  }
   // Where things are in the scrolling part, to bring the marked line to view.
   const view = useRef({ top: 0, height: 0 });
   const linesTop = useRef(0);
@@ -176,6 +201,12 @@ export function PrayerPractice({
                   <PrayerLine
                     line={findLine(line)}
                     use={use}
+                    shown={
+                      revealed != null
+                        ? "all"
+                        : wordsShown(help, known.has(line))
+                    }
+                    onReveal={() => setRevealed({ step: current, help })}
                     saying={marked ? repeat + 1 : undefined}
                   />
                 </View>

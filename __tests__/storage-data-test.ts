@@ -32,6 +32,7 @@ describe("settings", () => {
       earlierFasts: 0,
       practiceStep: null,
       practicePace: "slow",
+      practiceHelp: "all",
     });
   });
 

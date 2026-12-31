@@ -104,7 +104,11 @@ describe("the timing", () => {
 
 describe("playing", () => {
   const onStepChange = jest.fn();
-  const practice = (pace: Pace, initialStep: string | null) => (
+  const practice = (
+    pace: Pace,
+    initialStep: string | null,
+    isFocused = true,
+  ) => (
     <SafeAreaProvider
       initialMetrics={{
         frame: { x: 0, y: 0, width: 392, height: 820 },
@@ -116,6 +120,7 @@ describe("playing", () => {
         initialStep={initialStep}
         onStepChange={onStepChange}
         pace={pace}
+        isFocused={isFocused}
       />
     </SafeAreaProvider>
   );
@@ -251,6 +256,19 @@ describe("playing", () => {
     expectAt(1, 0);
     await wait(1);
     expectAt(1, 1);
+  });
+
+  test("waits while another screen is over it, such as Options", async () => {
+    const { rerender } = await open();
+    await tap("Play");
+    await rerender(practice("slow", null, false));
+    await wait(600_000);
+    expectAt(0, 0);
+    expect(deactivateKeepAwake).toHaveBeenCalledTimes(1);
+
+    await rerender(practice("slow", null));
+    await wait(timeAt(from(0), "slow"));
+    expectAt(1, 0);
   });
 
   test("goes on from a step chosen by hand while playing", async () => {

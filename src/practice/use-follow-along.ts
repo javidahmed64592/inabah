@@ -26,6 +26,8 @@ type Options = {
   /** The step to start at, from 0. */
   initialStep: number;
   pace: Pace;
+  /** Whether the screen is showing; if not, playing waits until it is. */
+  isFocused?: boolean;
   /** Called with each step gone to, whether by playing or by hand. */
   onStepChange: (step: number) => void;
   /** What says the words; a clock unless given. */
@@ -40,6 +42,7 @@ export function useFollowAlong({
   steps,
   initialStep,
   pace,
+  isFocused = true,
   onStepChange,
   speaker = timedSpeaker,
 }: Options) {
@@ -51,6 +54,7 @@ export function useFollowAlong({
     following: false,
   });
   const { step, line, repeat, playing } = state;
+  const running = playing && isFocused;
 
   function moveOn() {
     const next = nextPlace(steps, state);
@@ -64,7 +68,7 @@ export function useFollowAlong({
   const onSaid = useEffectEvent(moveOn);
 
   useEffect(() => {
-    if (!playing) return;
+    if (!running) return;
     const id = steps[step].lines[line]?.line;
     return speaker(
       {
@@ -74,10 +78,10 @@ export function useFollowAlong({
       },
       () => onSaid(),
     );
-  }, [steps, step, line, repeat, playing, pace, speaker]);
+  }, [steps, step, line, repeat, running, pace, speaker]);
 
   useEffect(() => {
-    if (!playing) return;
+    if (!running) return;
     // If the screen can't be kept awake, it still plays.
     activateKeepAwakeAsync(KEEP_AWAKE_TAG).catch(() => {});
     const subscription = AppState.addEventListener("change", (appState) => {
@@ -89,7 +93,7 @@ export function useFollowAlong({
       subscription.remove();
       deactivateKeepAwake(KEEP_AWAKE_TAG).catch(() => {});
     };
-  }, [playing]);
+  }, [running]);
 
   /** Goes to a step. If it was playing, it plays on from there. */
   function goTo(index: number) {
