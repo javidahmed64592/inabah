@@ -204,6 +204,17 @@ For the week and month: choose **Week** and check that all seven columns fit; ch
 
 For fasting: in **Month**, mark today as **Fasted**, then clear it with **Not set**. A mark should come and go in the corner of the date without anything moving. Do the same in **Day** and **Week**, where the marks should match. Open **Fasts to make up**, enter a number from before the app, go back, and check that marking a day outside Ramadan as **Make-up fast** takes one off. Close and reopen the app; the marks and the number should still be there.
 
+To check prayer notifications on a phone, in a development build made after adding expo-notifications (`npm run android`):
+
+1. Open Prayer Times → **Prayer notifications**. All five should be off. Turn on the next prayer and allow notifications when Android asks.
+2. On Android 14 or later, tap **Allow exact times** and allow alarms and reminders for Inabah. On return, the button should say that they are allowed.
+3. To avoid a long wait, move that prayer's time to a few minutes from now under **Change times and Hijri dates**. Close the app by swiping it away, lock the phone and wait: the notification should arrive within the minute, and tapping it should open Prayer Times. Set the time back afterwards.
+4. Do the same after restarting the phone without opening the app, and after changing the phone's time zone.
+5. Turn the prayer off: no notification should arrive.
+6. Turn off Inabah's notifications in the phone's settings and turn on a prayer: the screen should say that the phone doesn't let Inabah show them, without anything moving.
+
+`adb shell dumpsys alarm | grep -A3 inabah` lists what Android has waiting. "Force stop" in Android's settings drops them all until the app is next opened. Some phones also hold notifications back to save battery; https://dontkillmyapp.com says how to stop that for each make.
+
 ### Hijri Dates
 
 `src/prayer-times/hijri-months.ts` holds the length of every month from 1420 to 1500 AH, from [hijridate](https://github.com/dralshehri/hijridate), a Python package checked against the published Umm al-Qura calendar. The npm package `@umalqura/core` gives the same dates for all those years. The calendar in Unicode's data, which `Intl` uses in Node, agrees up to 1450 AH (2029) and is a day out in about a third of the months after it, so the tests compare with it only up to then.
@@ -310,7 +321,7 @@ inabah/
 ├── .github/workflows/  # CI: type check, lint, format check and tests
 ├── __tests__/          # Tests (*-test.tsx)
 ├── app.json            # App name, version, identifiers, icons and Expo plugins
-├── assets/images/      # App icon and splash image
+├── assets/images/      # App icon, notification icon and splash image
 ├── plugins/            # Expo config plugins, which change the generated native projects
 ├── scripts/            # Node scripts, such as the check for draft content in public releases
 ├── docs/               # This guide
@@ -318,6 +329,7 @@ inabah/
 ├── src/components/     # Shared components
 ├── src/content/        # Religious content in JSON files, its schema and its validator
 ├── src/location/       # The saved location, the offline city list and the phone's location
+├── src/notifications/  # Planning prayer notifications and giving them to the phone
 ├── src/practice/       # The timing of the prayer follow-along
 ├── src/prayer-times/   # Working out prayer times, and the settings for it
 ├── src/qibla/          # The direction of the Kaaba, and the phone's compass

@@ -1,6 +1,8 @@
 import { schools, type School } from "@/content/schools";
 import { isSavedLocation, type SavedLocation } from "@/location/saved-location";
+import { isPrayerList } from "@/notifications/prayer-notifications";
 import { hijriShifts, type HijriShift } from "@/prayer-times/hijri";
+import type { PrayerName } from "@/prayer-times/now";
 import {
   defaultSavedPrayerTimeSettings,
   isSavedPrayerTimeSettings,
@@ -22,6 +24,8 @@ export type Settings = {
   location: SavedLocation | null;
   /** How prayer times are worked out. */
   prayerTimes: SavedPrayerTimeSettings;
+  /** The prayers with a notification when their time begins. */
+  prayerNotifications: PrayerName[];
   /** How many days later than calculated Hijri months start. */
   hijriShift: HijriShift;
   /** How many fasts there were to make up before any were recorded here. */
@@ -44,6 +48,7 @@ export const defaultSettings: Settings = {
   theme: "system",
   location: null,
   prayerTimes: defaultSavedPrayerTimeSettings,
+  prayerNotifications: [],
   hijriShift: 0,
   earlierFasts: 0,
   practiceStep: null,
@@ -61,6 +66,7 @@ const checks: Record<SettingKey, (value: unknown) => boolean> = {
   theme: isOneOf(["system", "light", "dark"]),
   location: (value) => value === null || isSavedLocation(value),
   prayerTimes: isSavedPrayerTimeSettings,
+  prayerNotifications: isPrayerList,
   hijriShift: isOneOf(hijriShifts),
   earlierFasts: (value) =>
     Number.isInteger(value) &&
