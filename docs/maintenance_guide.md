@@ -212,6 +212,8 @@ To check the app header on a phone: on each tab, scroll the content and check th
 
 To check the practice screen on a phone, open Learn to Pray → **Practise the prayer**. Go through all 21 steps with **Next**: the figure should move smoothly to each position, and the bar and buttons should stay where they are. Tap a few segments of the bar, and the names above it, to jump. Close the app fully and open the screen again: it should show the same step. Then set the largest font size in Android's settings and check that no words or marks are cut off, especially in Al-Fatihah and the blessings.
 
+To check the follow-along on a phone, tap **Play** on the first step and put the phone down: it should go through the whole prayer by itself, in about five and a half minutes at the slow pace, without the screen turning off. Each line should be marked in turn and scroll into view, and the count should go from "1 of 3" to "3 of 3" when bowing. Then play again and leave the app for a moment: it should be paused on the same line when you return. Change the pace in the header while it plays, and check that the screen turns off as usual once it is paused.
+
 To check the wudu guide on a phone, open Learn to Pray → **Wudu**: the six steps should show in order with their counts, and the link at the end should open the hadith on Sunnah.com. Then set the largest font size in Android's settings and check that no text is cut off.
 
 ### How the Times Compare With Timetables
@@ -308,6 +310,7 @@ inabah/
 ├── src/components/     # Shared components
 ├── src/content/        # Religious content in JSON files, its schema and its validator
 ├── src/location/       # The saved location, the offline city list and the phone's location
+├── src/practice/       # The timing of the prayer follow-along
 ├── src/prayer-times/   # Working out prayer times, and the settings for it
 ├── src/qibla/          # The direction of the Kaaba, and the phone's compass
 ├── src/storage/        # The on-device database: opening it, migrations, reading and writing data
