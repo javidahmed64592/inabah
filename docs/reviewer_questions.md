@@ -2,6 +2,8 @@
 
 Points in the prayer and wudu content that the sources don't settle, for the reviewer to answer. Nothing here is in the app as an answer.
 
+`npm run build:review` puts these questions in the reviewer's checklist, under the same headings, so write them for someone who hasn't seen the code.
+
 ## Prayer
 
 The order follows [Sahih al-Bukhari 793](https://sunnah.com/bukhari:793).
@@ -10,9 +12,12 @@ The order follows [Sahih al-Bukhari 793](https://sunnah.com/bukhari:793).
 - Is each instruction right, such as where the hands go when standing, bowing and sitting?
 - Is each takbir said at the moment its cue gives?
 - Are the Hanafi details below right for a beginner?
+- What should be said aloud and what quietly, for someone praying alone? The guide marks only the opening words, the Bismillah before Al-Fatihah and Ameen as quiet.
+- Should the Bismillah before the short surah be marked as quiet too?
 - Is "My Lord, forgive me" right between the prostrations? [One Hanafi answer](https://seekersguidance.org/answers/hanafi-fiqh/is-there-a-supplication-while-sitting-between-prostrations/) says no specific words are sunna there, but asking forgiveness is good.
 - Should the guide teach raising the index finger in the tashahhud? The source below counts it as sunna; the guide leaves it out for now.
 - Where should women raise their hands to, and how should they bow, prostrate and sit? The source below gives some differences; only the folded hands are in the guide so far.
+- Does each drawing show its position correctly? They show a man. Are separate drawings needed for women?
 - Is the dua from [Sahih al-Bukhari 834](https://sunnah.com/bukhari:834) a good one to teach before the salam?
 
 ### Required and Recommended
@@ -41,6 +46,18 @@ What published Hanafi answers say about the parts of the prayer in the guide. Ne
 
 1. [The Complete Hanafi Prayer](https://islamqa.org/hanafi/qibla-hanafi/34451/the-complete-hanafi-prayer/), Shaykh Sohail Hanif, citing Ala al-Din Abidin's _Gifts of Guidance_.
 2. [Saying Basmala Before & After the Fatiha](https://seekersguidance.org/answers/hanafi-fiqh/saying-basmala-before-after-the-fatiha-the-position-of-the-hanafi-school/), Shaykh Faraz Rabbani, citing _al-Durr al-Mukhtar_ and _Radd al-Muhtar_.
+
+## English and Transliteration
+
+- The meanings of the Qur'an are from Marmaduke Pickthall's translation (1930), and the English is dated. Is it clear enough for a beginner, or is there a translation you would use instead?
+- The other meanings and all of the transliteration were written for this app. Is the transliteration a good guide to the sounds for someone who can't read Arabic?
+
+## Practice Outside Prayer
+
+The app can play through the prayer a line at a time, so that people can follow along and learn it. The screen says: "For practice outside prayer, not to use while praying."
+
+- Is that wording right, and clear enough?
+- Is there anything else people should be told before they practise with it?
 
 ## While Learning Al-Fatihah
 

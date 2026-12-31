@@ -286,6 +286,12 @@ A new file must be listed in `src/content/index.ts`. `npm run validate:content` 
 
 `__tests__/prayer-content-test.ts` checks the prayer's steps against the plan. It also compares the Qur'an passages character by character with Tanzil's own file, kept unchanged in `test-utils/tanzil/quran-uthmani.txt`. Never edit that file; to update it, download it again from [tanzil.net/download](https://tanzil.net/download/) (Uthmani, "Text (with aya numbers)", the page's default options). Points for the reviewer to settle are in `docs/reviewer_questions.md`.
 
+### Religious Review
+
+`npm run build:review` writes `review-checklist.docx`, a Word document for a reviewer who hasn't seen the code: every text still marked `draft`, in the order it appears in the app, with a column for "yes" and one for a correction, then the questions in `docs/reviewer_questions.md`. The file isn't committed. Texts marked `reviewed` have nothing to fill in, so after making corrections and recording what was approved, run it again to get what is left. The numbers change each time, so keep the copy that was sent to the reviewer.
+
+The drawings in it are pictures in `docs/review/`, one for each position. They don't update by themselves: when a drawing in `prayer-figure-poses.ts` changes, replace its picture with a screenshot from the figure check screen.
+
 ## City List
 
 The Location screen searches `src/location/cities.json`: every city of about 5,000 people or more, with its region, country, coordinates and time zone, from [GeoNames](https://www.geonames.org). Cities of 100,000 people or more also have their other names in Latin letters, so "Mecca" finds Makkah. The file is about 3.3 MB, or 1.3 MB compressed.

@@ -44,3 +44,6 @@ example
 
 # tests
 coverage/
+
+# made by npm run build:review
+/review-checklist.docx
