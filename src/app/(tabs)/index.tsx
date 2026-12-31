@@ -27,6 +27,11 @@ export default function LearnToPrayScreen() {
         title="Wudu"
         description="The washing before prayer."
       />
+      <GuideLink
+        href="/sources"
+        title="Sources and review"
+        description="Where the texts come from, and what has been reviewed."
+      />
     </Screen>
   );
 }
