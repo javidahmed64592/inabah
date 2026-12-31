@@ -32,11 +32,10 @@ Anyone creating or strengthening their faith in Islam, wherever they are startin
 
 ## What's in It
 
-Inabah is at an early stage. So far, it shows the next prayer and the prayer times of any day or week, and a calendar with Hijri dates and Ramadan highlighted, for your location or a city you choose. You can also record your fasts and count down any you want to make up. You can pick how the times are worked out and adjust them to match your mosque. It also has a step-by-step guide to wudu, the washing before prayer.
+Inabah is at an early stage. So far, it shows the next prayer and the prayer times of any day or week, and a calendar with Hijri dates and Ramadan highlighted, for your location or a city you choose. You can also record your fasts and count down any you want to make up. You can pick how the times are worked out and adjust them to match your mosque. A compass shows the direction of the Qibla. It also has a step-by-step guide to wudu, the washing before prayer.
 The parts being built are:
 
 - **Learn to Pray**: the positions and words of the prayer, step by step, starting with the Hanafi school.
-- **Qibla**: the direction of prayer.
 - **Your collection**: Qur'an verses and hadith you save, with your own notes.
 
 ## Installing
