@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import {
   Pressable,
   ScrollView,
@@ -14,11 +14,14 @@ import { DraftLabel } from "@/components/draft-label";
 import { PrayerFigure } from "@/components/prayer-figure";
 import { findLine } from "@/content/prayers";
 import type { Prayer } from "@/content/schema";
+import { MOVING_TIME, type Pace } from "@/practice/follow-along";
+import { useFollowAlong } from "@/practice/use-follow-along";
 import { useColors } from "@/theme/use-colors";
 
 import { PrayerLine } from "./prayer-line";
 import { rakahName } from "./rakah-names";
 import { StepProgress } from "./step-progress";
+import { useReduceMotion } from "./use-reduce-motion";
 
 // The figure takes at most this much of the screen's height, so that some of
 // the words show under it.
@@ -31,41 +34,89 @@ type Props = {
   initialStep: string | null;
   /** Called with the id of each step gone to, to keep the place. */
   onStepChange: (id: string) => void;
+  /** How fast it plays. */
+  pace: Pace;
 };
 
 /**
  * A prayer to practise, a step at a time: the figure in the step's position,
  * what to do and the words to say. The bar and the buttons stay in place at
- * the bottom, whatever the step.
+ * the bottom, whatever the step. Play goes through it by itself, marking each
+ * line in turn.
  */
-export function PrayerPractice({ prayer, initialStep, onStepChange }: Props) {
+export function PrayerPractice({
+  prayer,
+  initialStep,
+  onStepChange,
+  pace,
+}: Props) {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const { height } = useWindowDimensions();
   const scroll = useRef<ScrollViewInstance>(null);
   const { steps } = prayer;
-  const [current, setCurrent] = useState(() =>
-    Math.max(
+  const {
+    step: current,
+    line: currentLine,
+    repeat,
+    playing,
+    following,
+    goTo,
+    play,
+    pause,
+  } = useFollowAlong({
+    steps,
+    initialStep: Math.max(
       0,
       steps.findIndex((step) => step.id === initialStep),
     ),
-  );
+    pace,
+    onStepChange: (index) => onStepChange(steps[index].id),
+  });
   const step = steps[current];
+  const reduceMotion = useReduceMotion();
+  // Where things are in the scrolling part, to bring the marked line to view.
+  const view = useRef({ top: 0, height: 0 });
+  const linesTop = useRef(0);
+  const lineBoxes = useRef<{ top: number; height: number }[]>([]);
 
   // Each step starts at its top, not where the last one was scrolled to.
   useEffect(() => {
     scroll.current?.scrollTo({ y: 0, animated: false });
   }, [current]);
 
-  function goTo(index: number) {
-    if (index === current || steps[index] == null) return;
-    setCurrent(index);
-    onStepChange(steps[index].id);
-  }
+  // While it plays, bring a line that isn't all showing to the top. At the
+  // start of a step, first give the figure time to move.
+  useEffect(() => {
+    if (!playing) return;
+    const timer = setTimeout(
+      () => {
+        const box = lineBoxes.current[currentLine];
+        if (box == null) return;
+        const top = linesTop.current + box.top;
+        const { top: viewTop, height: viewHeight } = view.current;
+        if (top < viewTop || top + box.height > viewTop + viewHeight) {
+          scroll.current?.scrollTo({ y: top, animated: !reduceMotion });
+        }
+      },
+      currentLine === 0 ? MOVING_TIME : 0,
+    );
+    return () => clearTimeout(timer);
+  }, [playing, current, currentLine, reduceMotion]);
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
-      <ScrollView ref={scroll} contentContainerStyle={styles.content}>
+      <ScrollView
+        ref={scroll}
+        contentContainerStyle={styles.content}
+        onLayout={({ nativeEvent }) => {
+          view.current.height = nativeEvent.layout.height;
+        }}
+        onScroll={({ nativeEvent }) => {
+          view.current.top = nativeEvent.contentOffset.y;
+        }}
+        scrollEventThrottle={16}
+      >
         <Text style={[styles.note, { color: colors.textMuted }]}>
           For practice outside prayer, not to use while praying.
         </Text>
@@ -95,25 +146,41 @@ export function PrayerPractice({ prayer, initialStep, onStepChange }: Props) {
         </View>
         {step.lines.length > 0 && (
           <View
+            onLayout={({ nativeEvent }) => {
+              linesTop.current = nativeEvent.layout.y;
+            }}
             style={[
               styles.lines,
               { backgroundColor: colors.surface, borderColor: colors.border },
             ]}
           >
-            {step.lines.map(({ line, ...use }, index) => (
-              // A step can say the same line twice.
-              <View
-                key={`${step.id}-${index}`}
-                style={
-                  index > 0 && {
-                    borderTopColor: colors.border,
-                    borderTopWidth: StyleSheet.hairlineWidth,
-                  }
-                }
-              >
-                <PrayerLine line={findLine(line)} use={use} />
-              </View>
-            ))}
+            {step.lines.map(({ line, ...use }, index) => {
+              const marked = following && index === currentLine;
+              return (
+                // A step can say the same line twice.
+                <View
+                  key={`${step.id}-${index}`}
+                  testID={marked ? "marked-line" : undefined}
+                  onLayout={({ nativeEvent }) => {
+                    const { y, height: lineHeight } = nativeEvent.layout;
+                    lineBoxes.current[index] = { top: y, height: lineHeight };
+                  }}
+                  style={[
+                    index > 0 && {
+                      borderTopColor: colors.border,
+                      borderTopWidth: StyleSheet.hairlineWidth,
+                    },
+                    marked && { backgroundColor: colors.accentSurface },
+                  ]}
+                >
+                  <PrayerLine
+                    line={findLine(line)}
+                    use={use}
+                    saying={marked ? repeat + 1 : undefined}
+                  />
+                </View>
+              );
+            })}
           </View>
         )}
       </ScrollView>
@@ -135,8 +202,12 @@ export function PrayerPractice({ prayer, initialStep, onStepChange }: Props) {
             onPress={() => goTo(current - 1)}
           />
           <StepButton
-            label="Next"
+            label={playing ? "Pause" : "Play"}
             filled
+            onPress={playing ? pause : play}
+          />
+          <StepButton
+            label="Next"
             disabled={current === steps.length - 1}
             onPress={() => goTo(current + 1)}
           />
@@ -149,12 +220,17 @@ export function PrayerPractice({ prayer, initialStep, onStepChange }: Props) {
 type StepButtonProps = {
   label: string;
   filled?: boolean;
-  disabled: boolean;
+  disabled?: boolean;
   onPress: () => void;
 };
 
-/** Back or Next. At the ends of the prayer it is greyed out, not taken away. */
-function StepButton({ label, filled, disabled, onPress }: StepButtonProps) {
+/** Back, Play or Next. At the ends of the prayer it is greyed out, not taken away. */
+function StepButton({
+  label,
+  filled,
+  disabled = false,
+  onPress,
+}: StepButtonProps) {
   const colors = useColors();
   const isFilled = filled && !disabled;
   return (
@@ -172,6 +248,7 @@ function StepButton({ label, filled, disabled, onPress }: StepButtonProps) {
       ]}
     >
       <Text
+        maxFontSizeMultiplier={1.6}
         style={[
           styles.buttonText,
           {
@@ -226,6 +303,7 @@ const styles = StyleSheet.create({
   lines: {
     borderRadius: 12,
     borderWidth: StyleSheet.hairlineWidth,
+    overflow: "hidden",
   },
   controls: {
     borderTopWidth: StyleSheet.hairlineWidth,
@@ -234,7 +312,7 @@ const styles = StyleSheet.create({
   },
   buttons: {
     flexDirection: "row",
-    gap: 12,
+    gap: 8,
   },
   button: {
     alignItems: "center",
@@ -243,7 +321,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     minHeight: 48,
-    paddingHorizontal: 12,
+    paddingHorizontal: 4,
   },
   buttonText: {
     fontSize: 16,

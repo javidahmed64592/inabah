@@ -31,6 +31,7 @@ describe("settings", () => {
       hijriShift: 0,
       earlierFasts: 0,
       practiceStep: null,
+      practicePace: "slow",
     });
   });
 

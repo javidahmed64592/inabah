@@ -7,6 +7,8 @@ import {
   type SavedPrayerTimeSettings,
 } from "@/prayer-times/saved-settings";
 
+import { paces, type Pace } from "@/practice/follow-along";
+
 import type { Db } from "./db";
 
 /** Every setting, with the values it can take. */
@@ -25,6 +27,8 @@ export type Settings = {
   earlierFasts: number;
   /** The id of the step last shown when practising the prayer. */
   practiceStep: string | null;
+  /** How fast the prayer's follow-along goes. */
+  practicePace: Pace;
 };
 
 export const MAX_EARLIER_FASTS = 99999;
@@ -40,6 +44,7 @@ export const defaultSettings: Settings = {
   hijriShift: 0,
   earlierFasts: 0,
   practiceStep: null,
+  practicePace: "slow",
 };
 
 function isOneOf(values: readonly unknown[]) {
@@ -59,6 +64,7 @@ const checks: Record<SettingKey, (value: unknown) => boolean> = {
     Number(value) <= MAX_EARLIER_FASTS,
   // The practice screen starts from the beginning if there is no such step.
   practiceStep: (value) => value === null || typeof value === "string",
+  practicePace: isOneOf(paces),
 };
 
 function isSettingKey(key: string): key is SettingKey {

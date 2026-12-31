@@ -130,6 +130,15 @@ describe("the practice screen", () => {
     expectStep(7);
   });
 
+  test("the pace can be changed, and is kept", async () => {
+    await open();
+
+    await tap("Pace: Slow");
+
+    expect(button("Pace: Steady")).toBeOnTheScreen();
+    expect((await getSettings(mockDb)).practicePace).toBe("steady");
+  });
+
   test("starts from the beginning if the saved step no longer exists", async () => {
     await setSetting(mockDb, "practiceStep", "no-such-step");
 

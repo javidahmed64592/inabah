@@ -8,13 +8,15 @@ import { useColors } from "@/theme/use-colors";
 type Props = {
   line: Line;
   use: Omit<LineUse, "line">;
+  /** Which time it is being said, from 1, while the follow-along plays it. */
+  saying?: number;
 };
 
 /**
  * Words said in a step: when and how many times, then the Arabic, its
  * transliteration and its meaning. All of it wraps, so nothing is cut off.
  */
-export function PrayerLine({ line, use }: Props) {
+export function PrayerLine({ line, use, saying }: Props) {
   const colors = useColors();
   const { cue, repeat = 1 } = use;
   const { arabic, transliteration, meaning } = line;
@@ -35,9 +37,31 @@ export function PrayerLine({ line, use }: Props) {
             </Text>
           )}
           {repeat > 1 && (
-            <Text style={[styles.repeat, { color: colors.primary }]}>
-              Say {repeat} times
-            </Text>
+            <View>
+              {/* Keeps its room while the count is over it, so nothing on
+                  the line moves. */}
+              <Text
+                style={[
+                  styles.repeat,
+                  { color: colors.primary },
+                  saying != null && styles.hidden,
+                ]}
+              >
+                Say {repeat} times
+              </Text>
+              {saying != null && (
+                <Text
+                  numberOfLines={1}
+                  style={[
+                    styles.repeat,
+                    styles.count,
+                    { color: colors.primary },
+                  ]}
+                >
+                  {saying} of {repeat}
+                </Text>
+              )}
+            </View>
           )}
         </View>
       )}
@@ -76,6 +100,14 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: "600",
     lineHeight: 24,
+  },
+  hidden: {
+    opacity: 0,
+  },
+  count: {
+    position: "absolute",
+    right: 0,
+    top: 0,
   },
   transliteration: {
     fontSize: 18,

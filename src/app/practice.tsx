@@ -1,4 +1,7 @@
+import { Stack } from "expo-router";
 import { ScrollView } from "react-native";
+
+import { PaceButton } from "@/components/pace-button";
 
 import { PrayerPractice } from "@/components/prayer-practice";
 import { Body } from "@/components/screen";
@@ -17,13 +20,28 @@ export default function PracticeScreen() {
     );
   }
   return (
-    <PrayerPractice
-      prayer={prayer}
-      initialStep={settings.practiceStep}
-      onStepChange={(id) => {
-        // If the place can't be saved, practice carries on without it.
-        changeSetting("practiceStep", id).catch(() => {});
-      }}
-    />
+    <>
+      <Stack.Screen
+        options={{
+          headerRight: () => (
+            <PaceButton
+              pace={settings.practicePace}
+              onChange={(pace) => {
+                changeSetting("practicePace", pace).catch(() => {});
+              }}
+            />
+          ),
+        }}
+      />
+      <PrayerPractice
+        prayer={prayer}
+        initialStep={settings.practiceStep}
+        pace={settings.practicePace}
+        onStepChange={(id) => {
+          // If the place can't be saved, practice carries on without it.
+          changeSetting("practiceStep", id).catch(() => {});
+        }}
+      />
+    </>
   );
 }
