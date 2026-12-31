@@ -96,6 +96,10 @@ function Navigation() {
           options={{ title: "Still learning Al-Fatihah?" }}
         />
         <Stack.Screen name="wudu" options={{ title: "Wudu" }} />
+        <Stack.Screen
+          name="sources"
+          options={{ title: "Sources and review" }}
+        />
         <Stack.Screen name="arabic-check" options={{ title: "Arabic text" }} />
         <Stack.Screen name="storage-check" options={{ title: "Saved data" }} />
         <Stack.Screen

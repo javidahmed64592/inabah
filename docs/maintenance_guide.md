@@ -218,6 +218,8 @@ To check the help levels on a phone, open **Options** in the practice screen and
 
 To check the words on a phone, open Learn to Pray → **Words of the prayer** and scroll through all nine groups. Tap a few lines to tick them, and one again to untick it: the count at the top should follow, and nothing should move. Close the app fully and open the screen again: the ticks should still be there. With TalkBack on, each box should read as a checkbox with the words it is for. Then set the largest font size and check that no words or marks are cut off.
 
+To check the sources on a phone, open Learn to Pray → **Sources and review**: scroll to the end and open every link, each of which should show the source it names. Then set the largest font size and check that no text is cut off.
+
 To check the help while learning on a phone, open Learn to Pray → **Still learning Al-Fatihah?**: the five phrases, the note that this is only while you learn and the advice to ask an imam should show, and both links at the end should open. Compare the Arabic with the hadith on Sunnah.com. Then set the largest font size and check that no words or marks are cut off.
 
 To check the wudu guide on a phone, open Learn to Pray → **Wudu**: the six steps should show in order with their counts, and the link at the end should open the hadith on Sunnah.com. Then set the largest font size in Android's settings and check that no text is cut off.
