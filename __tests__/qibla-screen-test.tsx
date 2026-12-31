@@ -83,6 +83,8 @@ beforeEach(async () => {
   announce = jest
     .spyOn(AccessibilityInfo, "announceForAccessibility")
     .mockImplementation(() => {});
+  // Already a mock, so restoring it doesn't clear earlier tests' calls.
+  announce.mockClear();
   jest.useFakeTimers();
 });
 
@@ -101,8 +103,8 @@ async function openQibla() {
   await advance(0);
 }
 
-async function face(trueHeading: number, magHeading = 0) {
-  await act(async () => sendHeading({ trueHeading, magHeading, accuracy: 3 }));
+async function face(trueHeading: number, magHeading = 0, accuracy = 3) {
+  await act(async () => sendHeading({ trueHeading, magHeading, accuracy }));
   await advance(TURN_DURATION + 50);
 }
 
@@ -148,6 +150,51 @@ describe("the Qibla screen", () => {
     await face(-8, 2);
     expect(shown("Turn right 127°")).toBeOnTheScreen();
   });
+});
+
+describe("a poor compass reading", () => {
+  test.each([0, 1])("is warned about at accuracy %i", async (accuracy) => {
+    await openQibla();
+    await face(0, 0, accuracy);
+    expect(shown("Turn right 119°")).toBeOnTheScreen();
+    expect(shown(/figure of eight/)).toBeOnTheScreen();
+    expect(
+      screen.getByTestId("figure-of-eight", { hidden: true }),
+    ).toBeOnTheScreen();
+    expect(announce.mock.calls).toEqual([
+      [expect.stringMatching(/figure of eight/)],
+    ]);
+
+    await face(119, 0, accuracy);
+    expect(shown("Roughly facing the Qibla")).toBeOnTheScreen();
+    expect(shown("Facing the Qibla")).toBeNull();
+
+    await face(119, 0, 2);
+    expect(shown("Facing the Qibla")).toBeOnTheScreen();
+    expect(shown(/figure of eight/)).toBeNull();
+    expect(
+      screen.queryByTestId("figure-of-eight", { hidden: true }),
+    ).toBeNull();
+    expect(announce).toHaveBeenLastCalledWith("Facing the Qibla");
+  });
+
+  test.each([2, 3])("isn't mentioned at accuracy %i", async (accuracy) => {
+    await openQibla();
+    await face(0, 0, accuracy);
+    expect(shown(/figure of eight/)).toBeNull();
+    expect(shown(/Hold your phone flat/)).toBeOnTheScreen();
+  });
+});
+
+test("says when a place is too close to the Kaaba to be sure", async () => {
+  await openQibla();
+  expect(shown(/close to the Kaaba/)).toBeNull();
+  await screen.unmount();
+
+  const makkah = { ...london, latitude: 21.43, longitude: 39.83 };
+  await setSetting(mockDatabase, "location", makkah);
+  await openQibla();
+  expect(shown(/close to the Kaaba/)).toBeOnTheScreen();
 });
 
 describe("stopping the compass", () => {

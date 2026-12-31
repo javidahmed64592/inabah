@@ -1,5 +1,12 @@
 import { Coordinates, Qibla } from "adhan";
 
+import { distanceInKm } from "@/location/cities";
+
+const KAABA = { latitude: 21.4225, longitude: 39.8262 };
+
+/** Within this, a location that is a kilometre or more out matters. */
+const NEAR_KAABA_IN_KM = 25;
+
 /** How close to the Qibla counts as facing it, in degrees. */
 export const FACING_WITHIN = 5;
 /** How far the phone then has to turn away before it no longer counts. */
@@ -14,6 +21,17 @@ export function qiblaBearing(place: {
   longitude: number;
 }): number {
   return Qibla(new Coordinates(place.latitude, place.longitude));
+}
+
+/**
+ * Whether a place is so close to the Kaaba that the direction can't be relied
+ * on: saved locations are rounded to about a kilometre, or a city's centre.
+ */
+export function isNearKaaba(place: {
+  latitude: number;
+  longitude: number;
+}): boolean {
+  return distanceInKm(place, KAABA) <= NEAR_KAABA_IN_KM;
 }
 
 /**

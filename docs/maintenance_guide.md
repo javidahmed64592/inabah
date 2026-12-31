@@ -284,7 +284,8 @@ Tests can't show that the compass points the right way, so check it on a phone, 
 2. Turn until it says **Facing the Qibla**. Compare the direction with a trusted reference, such as a mosque's prayer hall, or a line drawn to the Kaaba on a map. Do this at two places or more, setting the location at each.
 3. Switch to another tab and back, and leave the app and reopen it: the dial should pick up where the phone now points.
 4. Turn off location for the whole phone, then reopen the app: within a few seconds it should give the turn from north and ask you to check that location is on.
-5. Refuse the location permission: the turn from north should still be there. With the largest font size, no text should be cut off.
+5. Hold the phone near a magnet or something large made of metal: a warning should appear under the dial with how to recalibrate. Move away and follow it: the warning should go. Some phones don't report a poor reading, so if it never appears, note the phone's model.
+6. Refuse the location permission: the turn from north should still be there. With the largest font size, no text should be cut off.
 
 ## CI
 

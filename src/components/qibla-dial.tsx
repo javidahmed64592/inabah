@@ -31,7 +31,7 @@ type Props = {
   bearing: number;
   /** Where the phone points, or null to keep north at the top. */
   heading: number | null;
-  /** Whether the phone is facing the Qibla. */
+  /** Whether to show that the phone is facing the Qibla. */
   facing: boolean;
 };
 

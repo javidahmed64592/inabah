@@ -159,7 +159,7 @@ export function searchCities(query: string, limit = 20): City[] {
 
 const radians = Math.PI / 180;
 
-function distanceInKm(a: Coordinates, b: Coordinates): number {
+export function distanceInKm(a: Coordinates, b: Coordinates): number {
   const halfLatitude = ((b.latitude - a.latitude) * radians) / 2;
   const halfLongitude = ((b.longitude - a.longitude) * radians) / 2;
   const h =
