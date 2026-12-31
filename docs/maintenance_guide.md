@@ -214,6 +214,8 @@ To check the practice screen on a phone, open Learn to Pray → **Practise the p
 
 To check the follow-along on a phone, tap **Play** on the first step and put the phone down: it should go through the whole prayer by itself, in about five and a half minutes at the slow pace, without the screen turning off. Each line should be marked in turn and scroll into view, and the count should go from "1 of 3" to "3 of 3" when bowing. Then play again and leave the app for a moment: it should be paused on the same line when you return. Change the pace in the header while it plays, and check that the screen turns off as usual once it is paused.
 
+To check the words on a phone, open Learn to Pray → **Words of the prayer** and scroll through all nine groups. Tap a few lines to tick them, and one again to untick it: the count at the top should follow, and nothing should move. Close the app fully and open the screen again: the ticks should still be there. With TalkBack on, each box should read as a checkbox with the words it is for. Then set the largest font size and check that no words or marks are cut off.
+
 To check the wudu guide on a phone, open Learn to Pray → **Wudu**: the six steps should show in order with their counts, and the link at the end should open the hadith on Sunnah.com. Then set the largest font size in Android's settings and check that no text is cut off.
 
 ### How the Times Compare With Timetables

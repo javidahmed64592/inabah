@@ -13,6 +13,11 @@ export default function LearnToPrayScreen() {
         description="Two rakahs, step by step: the positions and the words."
       />
       <GuideLink
+        href="/words"
+        title="Words of the prayer"
+        description="Every line in one list, to tick once you know it."
+      />
+      <GuideLink
         href="/wudu"
         title="Wudu"
         description="The washing before prayer."

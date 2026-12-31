@@ -86,6 +86,7 @@ function Navigation() {
           name="practice"
           options={{ title: "Practise the prayer" }}
         />
+        <Stack.Screen name="words" options={{ title: "Words of the prayer" }} />
         <Stack.Screen name="wudu" options={{ title: "Wudu" }} />
         <Stack.Screen name="arabic-check" options={{ title: "Arabic text" }} />
         <Stack.Screen name="storage-check" options={{ title: "Saved data" }} />
