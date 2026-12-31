@@ -18,6 +18,11 @@ export default function LearnToPrayScreen() {
         description="Every line in one list, to tick once you know it."
       />
       <GuideLink
+        href="/still-learning"
+        title="Still learning Al-Fatihah?"
+        description="What you can say in prayer until you know it."
+      />
+      <GuideLink
         href="/wudu"
         title="Wudu"
         description="The washing before prayer."

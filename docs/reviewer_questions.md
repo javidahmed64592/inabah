@@ -42,6 +42,15 @@ What published Hanafi answers say about the parts of the prayer in the guide. Ne
 1. [The Complete Hanafi Prayer](https://islamqa.org/hanafi/qibla-hanafi/34451/the-complete-hanafi-prayer/), Shaykh Sohail Hanif, citing Ala al-Din Abidin's _Gifts of Guidance_.
 2. [Saying Basmala Before & After the Fatiha](https://seekersguidance.org/answers/hanafi-fiqh/saying-basmala-before-after-the-fatiha-the-position-of-the-hanafi-school/), Shaykh Faraz Rabbani, citing _al-Durr al-Mukhtar_ and _Radd al-Muhtar_.
 
+## While Learning Al-Fatihah
+
+The words are from [Sunan Abi Dawud 832](https://sunnah.com/abudawud:832). That they can be said in place of the recitation until it is learned, and that learning it is required, follows [a Hanafi answer](https://seekersguidance.org/answers/hanafi-fiqh/is-there-any-abridged-form-of-prayer-until-i-learn-full-prayer/) by Shaykh Yusuf Weltch, approved by Shaykh Faraz Rabbani, citing _Maraqi al-Falah_ and _al-Muhit al-Burhani_. [A second one](https://islamqa.org/hanafi/daruliftaa-birmingham/171689/what-would-a-new-muslim-recite-in-salah/), from Darul Ifta Birmingham, says the same.
+
+- Is the wording right for someone who follows the Hanafi school?
+- The Hanafi answers name shorter praise, such as "SubhanAllah" alone. Should the app say that this is enough, or keep to the words of the hadith?
+- What should someone say who knows one verse, or part of Al-Fatihah, but not all of it?
+- Should the app say what to do while still learning the tashahhud and the other words?
+
 ## Prayer Times
 
 - The Moonsighting Committee method, suggested for the UK, US and Canada, has more than one time for Isha: a "general" one, and a later one for the end of the white twilight (shafaq abyad), which the calculation library's notes call the Hanafi view. The app uses the general one, which matches Oxford's timetable. Is that right for someone who follows the Hanafi school?

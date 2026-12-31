@@ -218,6 +218,8 @@ To check the help levels on a phone, open **Options** in the practice screen and
 
 To check the words on a phone, open Learn to Pray → **Words of the prayer** and scroll through all nine groups. Tap a few lines to tick them, and one again to untick it: the count at the top should follow, and nothing should move. Close the app fully and open the screen again: the ticks should still be there. With TalkBack on, each box should read as a checkbox with the words it is for. Then set the largest font size and check that no words or marks are cut off.
 
+To check the help while learning on a phone, open Learn to Pray → **Still learning Al-Fatihah?**: the five phrases, the note that this is only while you learn and the advice to ask an imam should show, and both links at the end should open. Compare the Arabic with the hadith on Sunnah.com. Then set the largest font size and check that no words or marks are cut off.
+
 To check the wudu guide on a phone, open Learn to Pray → **Wudu**: the six steps should show in order with their counts, and the link at the end should open the hadith on Sunnah.com. Then set the largest font size in Android's settings and check that no text is cut off.
 
 ### How the Times Compare With Timetables
@@ -253,7 +255,7 @@ Religious content is in JSON files in `src/content/`, never in components. Their
 
 - **Lines** (`lines.json`): the words said in the prayer or a guide. Each has an `id`, its `arabic`, `transliteration` and English `meaning`, and the `source` of the Arabic. A line from a hadith also has its `grading` and who graded it.
 - **Prayers** (`prayers/<school>.json`): each prayer is an ordered list of steps, each with its rakah (a number, or `closing` for the steps after the last one), position (`standing-hands-raised`, `standing-hands-folded`, `standing` with the arms at the sides, `bowing`, `prostrating`, `sitting`, `sitting-head-right` or `sitting-head-left`), title, instruction and the lines said in it. A line in a step can have a `repeat` count and a `cue`, such as "as you bow".
-- **Guides** (`guides/<school>.json`): ordered steps for something done around the prayer, such as wudu. A step can say how many `times` it is done.
+- **Guides** (`guides/<school>.json`): ordered steps for something done around the prayer, such as wudu, or the parts of the help while learning Al-Fatihah. A step can say how many `times` it is done.
 
 Prayers and guides are keyed by school: each file is for one school, named after it, so another school is a new file, not new code.
 
