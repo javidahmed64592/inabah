@@ -210,6 +210,8 @@ For fasting: in **Month**, mark today as **Fasted**, then clear it with **Not se
 
 To check the app header on a phone: on each tab, scroll the content and check that the title and gear stay in place, and that the gear is where it is on the other tabs. Tap the gear, then go back: the same tab should show. Then set the largest font size in Android's settings and check that the tab labels aren't cut off.
 
+To check the practice screen on a phone, open Learn to Pray → **Practise the prayer**. Go through all 21 steps with **Next**: the figure should move smoothly to each position, and the bar and buttons should stay where they are. Tap a few segments of the bar, and the names above it, to jump. Close the app fully and open the screen again: it should show the same step. Then set the largest font size in Android's settings and check that no words or marks are cut off, especially in Al-Fatihah and the blessings.
+
 To check the wudu guide on a phone, open Learn to Pray → **Wudu**: the six steps should show in order with their counts, and the link at the end should open the hadith on Sunnah.com. Then set the largest font size in Android's settings and check that no text is cut off.
 
 ### How the Times Compare With Timetables

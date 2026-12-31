@@ -1,26 +1,61 @@
-import { Link } from "expo-router";
-import { StyleSheet, Text } from "react-native";
+import { Link, type Href } from "expo-router";
+import { Pressable, StyleSheet, Text } from "react-native";
 
-import { Body, Screen } from "@/components/screen";
+import { Screen } from "@/components/screen";
 import { useColors } from "@/theme/use-colors";
 
 export default function LearnToPrayScreen() {
-  const colors = useColors();
   return (
     <Screen title="Learn to Pray">
-      <Link href="/wudu" style={[styles.link, { color: colors.primary }]}>
-        <Text>Wudu: the washing before prayer</Text>
-      </Link>
-      <Body>
-        The positions and words of the prayer, step by step, will be here.
-      </Body>
+      <GuideLink
+        href="/practice"
+        title="Practise the prayer"
+        description="Two rakahs, step by step: the positions and the words."
+      />
+      <GuideLink
+        href="/wudu"
+        title="Wudu"
+        description="The washing before prayer."
+      />
     </Screen>
+  );
+}
+
+type GuideLinkProps = { href: Href; title: string; description: string };
+
+function GuideLink({ href, title, description }: GuideLinkProps) {
+  const colors = useColors();
+  return (
+    <Link href={href} asChild>
+      <Pressable
+        style={StyleSheet.flatten([
+          styles.link,
+          { backgroundColor: colors.surface, borderColor: colors.border },
+        ])}
+      >
+        <Text style={[styles.title, { color: colors.primary }]}>{title}</Text>
+        <Text style={[styles.description, { color: colors.textMuted }]}>
+          {description}
+        </Text>
+      </Pressable>
+    </Link>
   );
 }
 
 const styles = StyleSheet.create({
   link: {
+    borderRadius: 12,
+    borderWidth: StyleSheet.hairlineWidth,
+    gap: 4,
+    padding: 16,
+  },
+  title: {
+    fontSize: 20,
+    fontWeight: "600",
+    lineHeight: 28,
+  },
+  description: {
     fontSize: 16,
-    paddingVertical: 12,
+    lineHeight: 24,
   },
 });

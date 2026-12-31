@@ -23,6 +23,8 @@ export type Settings = {
   hijriShift: HijriShift;
   /** How many fasts there were to make up before any were recorded here. */
   earlierFasts: number;
+  /** The id of the step last shown when practising the prayer. */
+  practiceStep: string | null;
 };
 
 export const MAX_EARLIER_FASTS = 99999;
@@ -37,6 +39,7 @@ export const defaultSettings: Settings = {
   prayerTimes: defaultSavedPrayerTimeSettings,
   hijriShift: 0,
   earlierFasts: 0,
+  practiceStep: null,
 };
 
 function isOneOf(values: readonly unknown[]) {
@@ -54,6 +57,8 @@ const checks: Record<SettingKey, (value: unknown) => boolean> = {
     Number.isInteger(value) &&
     Number(value) >= 0 &&
     Number(value) <= MAX_EARLIER_FASTS,
+  // The practice screen starts from the beginning if there is no such step.
+  practiceStep: (value) => value === null || typeof value === "string",
 };
 
 function isSettingKey(key: string): key is SettingKey {

@@ -82,6 +82,10 @@ function Navigation() {
         />
         <Stack.Screen name="fasting" options={{ title: "Fasts to make up" }} />
         <Stack.Screen name="location" options={{ title: "Location" }} />
+        <Stack.Screen
+          name="practice"
+          options={{ title: "Practise the prayer" }}
+        />
         <Stack.Screen name="wudu" options={{ title: "Wudu" }} />
         <Stack.Screen name="arabic-check" options={{ title: "Arabic text" }} />
         <Stack.Screen name="storage-check" options={{ title: "Saved data" }} />
