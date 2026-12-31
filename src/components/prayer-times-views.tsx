@@ -7,6 +7,7 @@ import { DatePicker } from "@/components/date-picker";
 import { FastPicker } from "@/components/fast-picker";
 import { FastWeek } from "@/components/fast-week";
 import { FastingLink } from "@/components/fasting-link";
+import { MosqueFinder } from "@/components/mosque-finder";
 import { PrayerTimesDay } from "@/components/prayer-times-day";
 import { PrayerTimesMonth } from "@/components/prayer-times-month";
 import { PrayerTimesTable } from "@/components/prayer-times-table";
@@ -285,6 +286,7 @@ export function PrayerTimesViews({ location, settings, hijriShift }: Props) {
         />
       )}
       <FastingLink fasts={fasts} />
+      <MosqueFinder />
       <Text style={note}>
         Method: {methodLabels[settings.method].label}. Asr:{" "}
         {asrLabels[settings.asr].label}. Your mosque&apos;s times may differ.

@@ -1,4 +1,5 @@
 import { LocationLink } from "@/components/location-link";
+import { MosqueFinder } from "@/components/mosque-finder";
 import { PrayerTimesViews } from "@/components/prayer-times-views";
 import { Body, Screen } from "@/components/screen";
 import { resolvePrayerTimeSettings } from "@/prayer-times/saved-settings";
@@ -14,7 +15,9 @@ export default function PrayerTimesScreen() {
         </Body>
       )}
       <LocationLink />
-      {location != null && (
+      {location == null ? (
+        <MosqueFinder />
+      ) : (
         <PrayerTimesViews
           location={location}
           settings={resolvePrayerTimeSettings(
