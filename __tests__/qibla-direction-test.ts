@@ -3,6 +3,7 @@ import {
   FACING_UNTIL,
   FACING_WITHIN,
   isFacing,
+  isNearKaaba,
   nextDialAngle,
   qiblaBearing,
   shortestTurn,
@@ -29,6 +30,14 @@ describe("qiblaBearing", () => {
     expect(Math.abs(from(0, 1) - 270)).toBeLessThan(1);
     expect(Math.abs(from(0, -1) - 90)).toBeLessThan(1);
   });
+});
+
+test.each([
+  ["Makkah", 21.43, 39.83, true],
+  ["Jeddah", 21.54, 39.17, false],
+  ["London", 51.51, -0.13, false],
+])("%s is near the Kaaba: %s", (_, latitude, longitude, near) => {
+  expect(isNearKaaba({ latitude, longitude })).toBe(near);
 });
 
 describe("turning", () => {

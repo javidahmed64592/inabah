@@ -10,8 +10,11 @@ import { AppState, Platform } from "react-native";
 
 export type Compass =
   | { status: "starting" }
-  /** `heading` is where the top of the phone points, from true north. */
-  | { status: "reading"; heading: number }
+  /**
+   * `heading` is where the top of the phone points, from true north. `poor`
+   * is true when the phone says that it may be well out.
+   */
+  | { status: "reading"; heading: number; poor: boolean }
   /** `canAskAgain` is false once only the phone's settings can allow it. */
   | { status: "not-allowed"; canAskAgain: boolean }
   /** The compass works, but not the place it needs to find true north. */
@@ -23,6 +26,12 @@ export type Compass =
 
 /** How long to wait for a reading before saying that there is none. */
 export const WAIT_IN_MS = 5000;
+
+/**
+ * expo-location's accuracy goes from 0 (none) to 3 (high). At 1 (low), an
+ * iPhone's reading may be up to 50 degrees out.
+ */
+const LOW_ACCURACY = 1;
 
 /** What expo-location gives as `trueHeading` when it doesn't know it. */
 const NO_TRUE_HEADING = -1;
@@ -73,7 +82,7 @@ export function useCompass(active: boolean): {
         status: hasMagneticNorth ? "no-true-north" : "no-reading",
       });
 
-    const onHeading = ({ trueHeading }: LocationHeadingObject) => {
+    const onHeading = ({ trueHeading, accuracy }: LocationHeadingObject) => {
       if (stopped) return;
       if (trueHeading === NO_TRUE_HEADING) {
         // Expected at first, until the phone knows roughly where it is.
@@ -83,7 +92,11 @@ export function useCompass(active: boolean): {
       }
       clearTimeout(timer);
       // Android gives just below 0 for some directions near north.
-      setCompass({ status: "reading", heading: (trueHeading + 360) % 360 });
+      setCompass({
+        status: "reading",
+        heading: (trueHeading + 360) % 360,
+        poor: accuracy <= LOW_ACCURACY,
+      });
     };
 
     const start = async () => {
