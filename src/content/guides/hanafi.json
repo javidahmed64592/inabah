@@ -71,6 +71,82 @@
           "lines": []
         }
       ]
+    },
+    {
+      "id": "learning-fatihah",
+      "title": "Still learning Al-Fatihah?",
+      "source": {
+        "type": "hadith",
+        "name": "Sunan Abi Dawud, on Sunnah.com",
+        "url": "https://sunnah.com/abudawud:832",
+        "reference": "Sunan Abi Dawud 832"
+      },
+      "steps": [
+        {
+          "id": "for-now",
+          "title": "You can still pray",
+          "instruction": {
+            "text": "Not knowing Al-Fatihah yet shouldn't stop you praying. Until you know it, you can praise Allah in its place, for example with the words below.",
+            "status": "draft",
+            "source": {
+              "type": "scholarly",
+              "name": "Is There Any Short Form of Prayer Until One Learns Full Prayer?, by Shaykh Yusuf Weltch, approved by Shaykh Faraz Rabbani (SeekersGuidance)",
+              "url": "https://seekersguidance.org/answers/hanafi-fiqh/is-there-any-abridged-form-of-prayer-until-i-learn-full-prayer/",
+              "reference": "Citing Maraqi al-Falah and al-Muhit al-Burhani"
+            }
+          },
+          "lines": []
+        },
+        {
+          "id": "temporary",
+          "title": "This is only while you learn",
+          "instruction": {
+            "text": "Every Muslim needs to learn Al-Fatihah and a short surah, so keep learning them, a line at a time.",
+            "status": "draft",
+            "source": {
+              "type": "scholarly",
+              "name": "Is There Any Short Form of Prayer Until One Learns Full Prayer?, by Shaykh Yusuf Weltch, approved by Shaykh Faraz Rabbani (SeekersGuidance)",
+              "url": "https://seekersguidance.org/answers/hanafi-fiqh/is-there-any-abridged-form-of-prayer-until-i-learn-full-prayer/",
+              "reference": "Citing Maraqi al-Falah and al-Muhit al-Burhani"
+            }
+          },
+          "lines": []
+        },
+        {
+          "id": "ask",
+          "title": "Ask an imam",
+          "instruction": {
+            "text": "Ask an imam or teacher how to use these words in your prayer.",
+            "status": "draft"
+          },
+          "lines": []
+        },
+        {
+          "id": "words",
+          "title": "Words you can say",
+          "instruction": {
+            "text": "The Prophet ﷺ taught these words to a man who couldn't memorise any of the Qur'an.",
+            "status": "draft"
+          },
+          "lines": [
+            {
+              "line": "learning-1"
+            },
+            {
+              "line": "learning-2"
+            },
+            {
+              "line": "learning-3"
+            },
+            {
+              "line": "learning-4"
+            },
+            {
+              "line": "learning-5"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

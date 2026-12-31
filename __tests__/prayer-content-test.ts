@@ -97,6 +97,11 @@ test("the other words of the prayer name their hadith, link and grading", () => 
     ["ameen", "Sahih al-Bukhari 780", "Sahih"],
     ["dua-1", "Sahih al-Bukhari 834", "Sahih"],
     ["dua-2", "Sahih al-Bukhari 834", "Sahih"],
+    ["learning-1", "Sunan Abi Dawud 832", "Hasan"],
+    ["learning-2", "Sunan Abi Dawud 832", "Hasan"],
+    ["learning-3", "Sunan Abi Dawud 832", "Hasan"],
+    ["learning-4", "Sunan Abi Dawud 832", "Hasan"],
+    ["learning-5", "Sunan Abi Dawud 832", "Hasan"],
   ]);
   for (const line of words) {
     const [, book, number] = line.source.reference.match(/^(.*) (\d+)$/)!;

@@ -901,5 +901,130 @@
       "grade": "Sahih",
       "by": "al-Bukhari, by including it in his Sahih"
     }
+  },
+  {
+    "id": "learning-1",
+    "arabic": {
+      "text": "سُبْحَانَ اللَّهِ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Subḥān Allāh",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "Glory be to Allah",
+      "status": "draft"
+    },
+    "source": {
+      "type": "hadith",
+      "name": "Sunan Abi Dawud, on Sunnah.com",
+      "url": "https://sunnah.com/abudawud:832",
+      "reference": "Sunan Abi Dawud 832"
+    },
+    "grading": {
+      "grade": "Hasan",
+      "by": "al-Albani"
+    }
+  },
+  {
+    "id": "learning-2",
+    "arabic": {
+      "text": "وَالْحَمْدُ لِلَّهِ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Wal-ḥamdu lillāh",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "And all praise is for Allah",
+      "status": "draft"
+    },
+    "source": {
+      "type": "hadith",
+      "name": "Sunan Abi Dawud, on Sunnah.com",
+      "url": "https://sunnah.com/abudawud:832",
+      "reference": "Sunan Abi Dawud 832"
+    },
+    "grading": {
+      "grade": "Hasan",
+      "by": "al-Albani"
+    }
+  },
+  {
+    "id": "learning-3",
+    "arabic": {
+      "text": "وَلاَ إِلَهَ إِلاَّ اللَّهُ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Wa lā ilāha illa llāh",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "And there is no god but Allah",
+      "status": "draft"
+    },
+    "source": {
+      "type": "hadith",
+      "name": "Sunan Abi Dawud, on Sunnah.com",
+      "url": "https://sunnah.com/abudawud:832",
+      "reference": "Sunan Abi Dawud 832"
+    },
+    "grading": {
+      "grade": "Hasan",
+      "by": "al-Albani"
+    }
+  },
+  {
+    "id": "learning-4",
+    "arabic": {
+      "text": "وَاللَّهُ أَكْبَرُ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Wallāhu akbar",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "And Allah is the greatest",
+      "status": "draft"
+    },
+    "source": {
+      "type": "hadith",
+      "name": "Sunan Abi Dawud, on Sunnah.com",
+      "url": "https://sunnah.com/abudawud:832",
+      "reference": "Sunan Abi Dawud 832"
+    },
+    "grading": {
+      "grade": "Hasan",
+      "by": "al-Albani"
+    }
+  },
+  {
+    "id": "learning-5",
+    "arabic": {
+      "text": "وَلاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ",
+      "status": "draft"
+    },
+    "transliteration": {
+      "text": "Wa lā ḥawla wa lā quwwata illā billāh",
+      "status": "draft"
+    },
+    "meaning": {
+      "text": "And there is no power or strength except through Allah",
+      "status": "draft"
+    },
+    "source": {
+      "type": "hadith",
+      "name": "Sunan Abi Dawud, on Sunnah.com",
+      "url": "https://sunnah.com/abudawud:832",
+      "reference": "Sunan Abi Dawud 832"
+    },
+    "grading": {
+      "grade": "Hasan",
+      "by": "al-Albani"
+    }
   }
 ]
