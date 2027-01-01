@@ -1,0 +1,14 @@
+{
+  "arabic": {
+    "name": "Tanzil Quran Text",
+    "version": "Uthmani, Version 1.1",
+    "url": "https://tanzil.net",
+    "credit": "Tanzil Quran Text (Uthmani, Version 1.1). Copyright © 2007-2026 Tanzil Project. License: Creative Commons Attribution 3.0. Verbatim copies may be shared, but changing the text is not allowed."
+  },
+  "translation": {
+    "name": "Pickthall",
+    "version": "September 4, 2010",
+    "url": "https://tanzil.net/trans/en.pickthall",
+    "credit": "Marmaduke Pickthall, The Meaning of the Glorious Koran (1930), as published by Tanzil (last updated September 4, 2010)."
+  }
+}

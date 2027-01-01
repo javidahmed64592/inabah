@@ -71,7 +71,11 @@ describe("Settings", () => {
     expect(
       screen.getByRole("link", { name: "tanzil.net", hidden: true }),
     ).toBeOnTheScreen();
-    expect(screen.getByText(/Pickthall/, { hidden: true })).toBeOnTheScreen();
+    expect(
+      screen.getByText(/Pickthall.*last updated September 4, 2010/, {
+        hidden: true,
+      }),
+    ).toBeOnTheScreen();
   });
 
   test("a new theme is applied straight away and kept after a restart", async () => {

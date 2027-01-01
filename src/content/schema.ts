@@ -219,3 +219,36 @@ export const guidesFileSchema = z.strictObject({
   guides: z.array(guideSchema),
 });
 export type GuidesFile = z.infer<typeof guidesFileSchema>;
+
+/**
+ * The full text of the Qur'an, or a translation of it, made from its source
+ * file by scripts/build-quran.js. `verbatim` means that it is copied from a
+ * public, trusted source, and that a test shows it matches exactly, so it
+ * needs no named reviewer. Only these files can have it: a text written for
+ * this app is a `draft` until it is reviewed.
+ */
+export const quranTextSchema = z.strictObject({
+  status: z.literal("verbatim"),
+  /** The source file's own notice, line by line, kept as its terms ask. */
+  notice: z.array(z.string()).min(1),
+  /** The verses of each surah, in order. */
+  surahs: z
+    .array(z.array(z.string().trim().min(1)).min(1))
+    .length(114)
+    .refine((surahs) => surahs.flat().length === 6236, "not 6,236 verses"),
+});
+export type QuranText = z.infer<typeof quranTextSchema>;
+
+const quranSourceSchema = z.strictObject({
+  name: z.string().trim().min(1),
+  version: z.string().trim().min(1),
+  url: z.url({ protocol: /^https$/ }),
+  /** What the app shows to credit it, with any notice its terms ask for. */
+  credit: z.string().trim().min(1),
+});
+
+/** Where the Qur'an's text and translation come from. */
+export const quranSourcesSchema = z.strictObject({
+  arabic: quranSourceSchema,
+  translation: quranSourceSchema,
+});

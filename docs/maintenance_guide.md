@@ -142,7 +142,7 @@ The development build and the release APK have the same application ID but diffe
 
 ### Draft Content and Public Releases
 
-A public release can't contain religious content still marked `draft`. `npm run build:apk` makes a **test build** (it passes `-PinabahTestBuild` to Gradle), which may contain drafts and shows "Draft, not yet reviewed" on each of them. Any other release build, such as `./gradlew assembleRelease` or `./gradlew bundleRelease` for Google Play, is a **public release**: before it builds anything, it runs `scripts/check-release-content.js`, and fails with a list of every draft text if there is one:
+A public release can't contain religious content still marked `draft`. `npm run build:apk` makes a **test build** (it passes `-PinabahTestBuild` to Gradle), which may contain drafts and shows "Draft, not yet reviewed" on each of them. Any other release build, such as `./gradlew assembleRelease` or `./gradlew bundleRelease` for Google Play, is a **public release**: before it builds anything, it runs `scripts/check-release-content.js`, and fails with a list of every draft text if there is one. It also fails if the Qur'an files don't match their sources exactly:
 
 ```
 A public release can't contain content still marked draft. 3 texts are not reviewed yet:
@@ -284,7 +284,20 @@ Show a reviewed text's status with `DraftLabel` (`src/components/draft-label.tsx
 
 A new file must be listed in `src/content/index.ts`. `npm run validate:content` (and CI's "Validate content" step) checks every file with `validateContent()` in `src/content/validate.ts`, and fails on a missing source, an invalid status, an unknown field, an id used twice, a line or part id that doesn't exist, a part that no prayer uses, a file whose school doesn't match its name, or a file that isn't listed. Each problem names the file and where in it. `src/content/samples/` holds content used only to check rendering, and isn't checked.
 
-`__tests__/prayer-content-test.ts` checks the prayer's steps against the plan. It also compares the Qur'an passages character by character with Tanzil's own file, kept unchanged in `test-utils/tanzil/quran-uthmani.txt`. Never edit that file; to update it, download it again from [tanzil.net/download](https://tanzil.net/download/) (Uthmani, "Text (with aya numbers)", the page's default options). Points for the reviewer to settle are in `docs/reviewer_questions.md`.
+`__tests__/prayer-content-test.ts` checks the prayer's steps against the plan. It also compares the Qur'an passages character by character with Tanzil's own file, kept unchanged in `test-utils/tanzil/quran-uthmani.txt`. Never edit that file; to update it, see [The Qur'an and Its Translation](#the-quran-and-its-translation), and download it from [tanzil.net/download](https://tanzil.net/download/) (Uthmani, "Text (with aya numbers)", the page's default options). Points for the reviewer to settle are in `docs/reviewer_questions.md`.
+
+### The Qur'an and Its Translation
+
+`src/content/quran/` holds all 6,236 verses: `arabic.json` (Tanzil's Uthmani text), `translation.json` (Pickthall, as published by Tanzil) and `sources.json` (the name, version, address and credit of each). `scripts/build-quran.js` makes the first two from the files kept unchanged in `test-utils/tanzil/`, each checked against its hash. Their status is `verbatim`, which needs no named reviewer because `__tests__/quran-test.ts` shows that what the app gets is the same as the source files, character by character. The schema doesn't allow that status anywhere else.
+
+To change the translation, or update either text:
+
+1. Check the new source's terms: that a free, offline app may include it, and what it must show.
+2. Save its file in `test-utils/tanzil/`, or a folder named after its source, without changing it. It needs a line for each verse, as `surah|ayah|text`; for another format, change `parseSource()` in the script.
+3. Change the file's name and hash in `TEXTS` in `scripts/build-quran.js`, its entry in `sources.json`, and the file's name in `__tests__/quran-test.ts`.
+4. Run `npm run build:quran`, then `npm run check`, and update `THIRD_PARTY.md`.
+
+The verses of the prayer in `lines.json` have their own copies of the Arabic and the meaning, each with its source, so change those too.
 
 ### Religious Review
 
