@@ -2,5 +2,8 @@ package-lock.json
 coverage/
 # Made by scripts/build-city-list.js.
 src/location/cities.json
+# Made by scripts/build-quran.js.
+src/content/quran/arabic.json
+src/content/quran/translation.json
 # Another tool's files on the owner's computer, ignored by git.
 .github/modernize/

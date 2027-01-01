@@ -3,9 +3,15 @@
 // plugins/with-release-content-check.js); test builds skip it, and show a
 // "Draft, not yet reviewed" label on each draft instead.
 //
+// The Qur'an and its translation need no reviewer, since they are copied from
+// public, trusted sources, but only while they match those sources exactly:
+// this fails if they don't.
+//
 // Run it with `npm run check:release-content`.
 const fs = require("node:fs");
 const path = require("node:path");
+
+const { findChangedTexts } = require("./build-quran");
 
 const CONTENT_DIR = path.join(__dirname, "..", "src", "content");
 
@@ -54,6 +60,13 @@ function findDrafts(dir = CONTENT_DIR) {
 }
 
 if (require.main === module) {
+  const changed = findChangedTexts();
+  if (changed.length > 0) {
+    console.error(
+      `These files don't match their sources exactly: ${changed.join(", ")}. Run \`npm run build:quran\` to make them again.`,
+    );
+    process.exit(1);
+  }
   const drafts = findDrafts();
   if (drafts.length > 0) {
     console.error(

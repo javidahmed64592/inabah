@@ -1,14 +1,14 @@
 import { Link } from "expo-router";
 import { StyleSheet, Text, View } from "react-native";
 
+import { quranSources } from "@/content/quran";
 import { useColors } from "@/theme/use-colors";
 
-const TANZIL_NOTICE =
-  "Tanzil Quran Text (Uthmani, Version 1.1). Copyright © 2007-2026 Tanzil Project. License: Creative Commons Attribution 3.0. Verbatim copies may be shared, but changing the text is not allowed.";
+const { arabic, translation } = quranSources;
 
 /** What a source's terms ask to be shown with it, by the source's address. */
 export const sourceNotices: Record<string, string | undefined> = {
-  "https://tanzil.net": TANZIL_NOTICE,
+  [arabic.url]: arabic.credit,
 };
 
 /**
@@ -26,7 +26,7 @@ export function Credits() {
       >
         Credits
       </Text>
-      <Text style={body}>Arabic Qur&apos;an text: {TANZIL_NOTICE}</Text>
+      <Text style={body}>Arabic Qur&apos;an text: {arabic.credit}</Text>
       <Link
         href="https://tanzil.net"
         style={[styles.link, { color: colors.primary }]}
@@ -34,8 +34,7 @@ export function Credits() {
         <Text>tanzil.net</Text>
       </Link>
       <Text style={body}>
-        English meaning of the Qur&apos;an: Marmaduke Pickthall, The Meaning of
-        the Glorious Koran (1930).
+        English meaning of the Qur&apos;an: {translation.credit}
       </Text>
     </View>
   );

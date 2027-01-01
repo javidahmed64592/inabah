@@ -19,6 +19,7 @@
     "test:watch": "jest --watchAll",
     "build:apk": "expo prebuild --platform android && cd android && ./gradlew assembleRelease -PinabahTestBuild",
     "build:cities": "node scripts/build-city-list.js",
+    "build:quran": "node scripts/build-quran.js",
     "build:review": "node scripts/build-review-checklist.js",
     "check:release-content": "node scripts/check-release-content.js"
   },
