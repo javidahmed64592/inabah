@@ -3,6 +3,9 @@
 // the drafts if any is. A test build (`-PinabahTestBuild`, which
 // `npm run build:apk` passes) may contain drafts, and labels them instead.
 //
+// Content that the build leaves out, which is Learn to Pray for now, isn't
+// checked (scripts/learn-to-pray.js).
+//
 // The check runs before `preReleaseBuild`, the first task of a release build,
 // so a blocked build stops before anything is compiled or packaged.
 const { withAppBuildGradle } = require("expo/config-plugins");
@@ -23,6 +26,11 @@ tasks.matching { it.name == "preReleaseBuild" }.configureEach {
     if (!inabahTestBuild) {
         dependsOn(inabahCheckReleaseContent)
     }
+}
+// Bundle the app again when this changes, or a public release could reuse the
+// bundle of a test build, which has Learn to Pray.
+tasks.matching { it.name == "createBundleReleaseJsAndAssets" }.configureEach {
+    inputs.property("inabahLeaveOutLearnToPray", providers.environmentVariable("EXPO_PUBLIC_LEAVE_OUT_LEARN_TO_PRAY").orElse(""))
 }
 `;
 

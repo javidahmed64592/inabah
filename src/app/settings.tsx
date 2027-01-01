@@ -7,6 +7,7 @@ import { ChoiceList, type Choice } from "@/components/choice-list";
 import { Credits } from "@/components/credits";
 import { LocationLink } from "@/components/location-link";
 import { NotificationsLink } from "@/components/notifications-link";
+import { hasLearnToPray } from "@/release";
 import type { SettingKey, Settings } from "@/storage/settings";
 import { useSettings } from "@/storage/settings-provider";
 import { useColors } from "@/theme/use-colors";
@@ -47,13 +48,15 @@ export default function SettingsScreen() {
         { paddingBottom: insets.bottom + 20 },
       ]}
     >
-      <ChoiceList
-        title="School of law"
-        choices={schools}
-        selected={settings.school}
-        onSelect={(school) => change("school", school)}
-        note="The guidance follows the Hanafi school. Other schools will be added."
-      />
+      {hasLearnToPray && (
+        <ChoiceList
+          title="School of law"
+          choices={schools}
+          selected={settings.school}
+          onSelect={(school) => change("school", school)}
+          note="The guidance follows the Hanafi school. Other schools will be added."
+        />
+      )}
       <ChoiceList
         title="Theme"
         choices={themes}

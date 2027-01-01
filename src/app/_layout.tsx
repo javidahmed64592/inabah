@@ -5,6 +5,7 @@ import { StatusBar } from "expo-status-bar";
 import { useCallback, useEffect, useState } from "react";
 
 import { PrayerNotifications } from "@/components/prayer-notifications";
+import { hasLearnToPray } from "@/release";
 import { SettingsProvider } from "@/storage/settings-provider";
 import { StorageProvider } from "@/storage/storage-provider";
 import { colors } from "@/theme/colors";
@@ -87,30 +88,41 @@ function Navigation() {
           options={{ title: "Prayer notifications" }}
         />
         <Stack.Screen name="location" options={{ title: "Location" }} />
-        <Stack.Screen
-          name="practice"
-          options={{ title: "Practise the prayer" }}
-        />
-        <Stack.Screen
-          name="practice-options"
-          options={{ title: "Practice options" }}
-        />
-        <Stack.Screen name="words" options={{ title: "Words of the prayer" }} />
-        <Stack.Screen
-          name="still-learning"
-          options={{ title: "Still learning Al-Fatihah?" }}
-        />
-        <Stack.Screen name="wudu" options={{ title: "Wudu" }} />
-        <Stack.Screen
-          name="sources"
-          options={{ title: "Sources and review" }}
-        />
-        <Stack.Screen name="arabic-check" options={{ title: "Arabic text" }} />
-        <Stack.Screen name="storage-check" options={{ title: "Saved data" }} />
-        <Stack.Screen
-          name="figure-check"
-          options={{ title: "Prayer figure" }}
-        />
+        <Stack.Protected guard={hasLearnToPray}>
+          <Stack.Screen
+            name="practice"
+            options={{ title: "Practise the prayer" }}
+          />
+          <Stack.Screen
+            name="practice-options"
+            options={{ title: "Practice options" }}
+          />
+          <Stack.Screen
+            name="words"
+            options={{ title: "Words of the prayer" }}
+          />
+          <Stack.Screen
+            name="still-learning"
+            options={{ title: "Still learning Al-Fatihah?" }}
+          />
+          <Stack.Screen name="wudu" options={{ title: "Wudu" }} />
+          <Stack.Screen
+            name="sources"
+            options={{ title: "Sources and review" }}
+          />
+          <Stack.Screen
+            name="arabic-check"
+            options={{ title: "Arabic text" }}
+          />
+          <Stack.Screen
+            name="storage-check"
+            options={{ title: "Saved data" }}
+          />
+          <Stack.Screen
+            name="figure-check"
+            options={{ title: "Prayer figure" }}
+          />
+        </Stack.Protected>
       </Stack>
       <PrayerNotifications />
     </ThemeProvider>
