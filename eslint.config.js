@@ -7,8 +7,8 @@ module.exports = defineConfig([
   expoConfig,
   eslintPluginPrettierRecommended,
   {
-    // Scripts run in Node, from npm scripts and the Android build.
-    files: ["scripts/**/*.js"],
+    // These run in Node, from npm scripts, Metro and the Android build.
+    files: ["scripts/**/*.js", "metro.config.js"],
     languageOptions: { globals: { __dirname: "readonly" } },
   },
   {

@@ -9,7 +9,7 @@
     "start": "expo start",
     "android": "expo prebuild --platform android && expo run:android",
     "ios": "expo run:ios",
-    "check": "npm run typecheck && npm run lint && npm run format:check && npm test",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test && npm run check:release-bundle",
     "typecheck": "tsc --noEmit",
     "lint": "expo lint . --max-warnings 0",
     "format": "prettier --write .",
@@ -18,9 +18,11 @@
     "validate:content": "jest content-files",
     "test:watch": "jest --watchAll",
     "build:apk": "expo prebuild --platform android && cd android && ./gradlew assembleRelease -PinabahTestBuild",
+    "build:release": "expo prebuild --platform android && cd android && EXPO_PUBLIC_LEAVE_OUT_LEARN_TO_PRAY=1 ./gradlew assembleRelease",
     "build:cities": "node scripts/build-city-list.js",
     "build:review": "node scripts/build-review-checklist.js",
-    "check:release-content": "node scripts/check-release-content.js"
+    "check:release-content": "EXPO_PUBLIC_LEAVE_OUT_LEARN_TO_PRAY=1 node scripts/check-release-content.js",
+    "check:release-bundle": "EXPO_PUBLIC_LEAVE_OUT_LEARN_TO_PRAY=1 expo export --platform android --no-bytecode --output-dir dist"
   },
   "jest": {
     "preset": "jest-expo",

@@ -2,8 +2,6 @@
 // has, so the tabs switch to short labels when the system font size would make
 // the full ones too wide for a tab.
 
-export const TAB_COUNT = 3;
-
 // The width, in dp, the longest full label ("Learn to Pray") needs per unit of
 // font scale. Measured on a phone 411dp wide with four tabs of about 103dp, where
 // the full labels fit at font scale 1.3 and are cut off from 1.4.
@@ -28,10 +26,14 @@ const shortLabels: TabLabels = {
 };
 
 /**
- * The tab labels for a screen `width` dp wide at the system's `fontScale`:
- * the full ones if they fit, otherwise the short ones.
+ * The tab labels for `tabCount` tabs on a screen `width` dp wide at the
+ * system's `fontScale`: the full ones if they fit, otherwise the short ones.
  */
-export function tabLabels(width: number, fontScale: number): TabLabels {
-  const tabWidth = width / TAB_COUNT;
+export function tabLabels(
+  width: number,
+  fontScale: number,
+  tabCount: number,
+): TabLabels {
+  const tabWidth = width / tabCount;
   return tabWidth >= FULL_LABEL_WIDTH * fontScale ? fullLabels : shortLabels;
 }

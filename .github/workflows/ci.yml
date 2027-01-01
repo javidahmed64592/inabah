@@ -5,6 +5,8 @@ on:
     branches:
       - main
   pull_request:
+  # The release workflow runs the same checks first.
+  workflow_call:
 
 jobs:
   validate:
@@ -36,3 +38,6 @@ jobs:
 
       - name: Run tests
         run: npm test
+
+      - name: Bundle the public release
+        run: npm run check:release-bundle

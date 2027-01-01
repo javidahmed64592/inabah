@@ -3,11 +3,17 @@
 // plugins/with-release-content-check.js); test builds skip it, and show a
 // "Draft, not yet reviewed" label on each draft instead.
 //
+// Content that the build leaves out of the app isn't checked (see
+// learn-to-pray.js).
+//
 // Run it with `npm run check:release-content`.
 const fs = require("node:fs");
 const path = require("node:path");
 
-const CONTENT_DIR = path.join(__dirname, "..", "src", "content");
+const { learnToPrayFiles, leavesOutLearnToPray } = require("./learn-to-pray");
+
+const ROOT = path.join(__dirname, "..");
+const CONTENT_DIR = path.join(ROOT, "src", "content");
 
 /** Writes a path such as `prayers[0].steps[2].instruction`. */
 function formatPath(parts) {
@@ -21,14 +27,16 @@ function formatPath(parts) {
 /**
  * Every text marked draft in the JSON files in `dir`, apart from `samples/`
  * (which only development builds load), as `file path (ids)`: the ids are
- * those of the items it is in, such as a prayer and its step.
+ * those of the items it is in, such as a prayer and its step. `leftOut` has
+ * the full paths of files that won't be in the app.
  */
-function findDrafts(dir = CONTENT_DIR) {
+function findDrafts(dir = CONTENT_DIR, leftOut = []) {
   const drafts = [];
   const files = fs
     .readdirSync(dir, { recursive: true })
     .map((file) => file.split(path.sep).join("/"))
     .filter((file) => file.endsWith(".json") && !file.startsWith("samples/"))
+    .filter((file) => !leftOut.includes(path.join(dir, file)))
     .sort();
 
   for (const file of files) {
@@ -54,7 +62,10 @@ function findDrafts(dir = CONTENT_DIR) {
 }
 
 if (require.main === module) {
-  const drafts = findDrafts();
+  const leftOut = leavesOutLearnToPray()
+    ? learnToPrayFiles.map((file) => path.join(ROOT, file))
+    : [];
+  const drafts = findDrafts(CONTENT_DIR, leftOut);
   if (drafts.length > 0) {
     console.error(
       [

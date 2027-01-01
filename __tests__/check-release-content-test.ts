@@ -80,4 +80,13 @@ describe("findDrafts", () => {
 
     expect(findDrafts(dir.path(""))).toEqual([]);
   });
+
+  test("ignores files that are left out of the app, and no others", () => {
+    write("lines.json", [{ id: "first", meaning: draft("(meaning)") }]);
+    write("other.json", [{ id: "second", meaning: draft("(meaning)") }]);
+
+    expect(findDrafts(dir.path(""), [dir.path("lines.json")])).toEqual([
+      "other.json [0].meaning (second)",
+    ]);
+  });
 });

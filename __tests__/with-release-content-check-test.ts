@@ -22,6 +22,15 @@ describe("addReleaseContentCheck", () => {
     expect(result).toContain("dependsOn(inabahCheckReleaseContent)");
   });
 
+  test("bundles again when what is left out changes", () => {
+    const result = addReleaseContentCheck(generated);
+
+    expect(result).toContain('it.name == "createBundleReleaseJsAndAssets"');
+    expect(result).toMatch(
+      /inputs\.property\(.*"EXPO_PUBLIC_LEAVE_OUT_LEARN_TO_PRAY"/,
+    );
+  });
+
   test("adds the check only once", () => {
     const once = addReleaseContentCheck(generated);
 

@@ -2,6 +2,7 @@ import { NativeTabs } from "expo-router/native-tabs";
 import { useWindowDimensions } from "react-native";
 
 import { tabLabels } from "@/components/tab-labels";
+import { hasLearnToPray } from "@/release";
 import { useColors } from "@/theme/use-colors";
 
 // Android's tab bar holds at most five tabs. Labels always show, because
@@ -11,7 +12,7 @@ import { useColors } from "@/theme/use-colors";
 export default function TabLayout() {
   const colors = useColors();
   const { width, fontScale } = useWindowDimensions();
-  const labels = tabLabels(width, fontScale);
+  const labels = tabLabels(width, fontScale, hasLearnToPray ? 3 : 2);
   return (
     <NativeTabs
       backgroundColor={colors.surface}
@@ -24,12 +25,14 @@ export default function TabLayout() {
       }}
       rippleColor={colors.border}
     >
-      <NativeTabs.Trigger name="index">
-        <NativeTabs.Trigger.Label>
-          {labels.learnToPray}
-        </NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon md="self_improvement" />
-      </NativeTabs.Trigger>
+      {hasLearnToPray && (
+        <NativeTabs.Trigger name="index">
+          <NativeTabs.Trigger.Label>
+            {labels.learnToPray}
+          </NativeTabs.Trigger.Label>
+          <NativeTabs.Trigger.Icon md="self_improvement" />
+        </NativeTabs.Trigger>
+      )}
       <NativeTabs.Trigger name="prayer-times">
         <NativeTabs.Trigger.Label>
           {labels.prayerTimes}
