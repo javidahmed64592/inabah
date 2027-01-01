@@ -6,6 +6,7 @@ import { CalculationLink } from "@/components/calculation-link";
 import { ChoiceList, type Choice } from "@/components/choice-list";
 import { Credits } from "@/components/credits";
 import { LocationLink } from "@/components/location-link";
+import { NotificationsLink } from "@/components/notifications-link";
 import type { SettingKey, Settings } from "@/storage/settings";
 import { useSettings } from "@/storage/settings-provider";
 import { useColors } from "@/theme/use-colors";
@@ -76,6 +77,7 @@ export default function SettingsScreen() {
           Prayer times
         </Text>
         <CalculationLink />
+        <NotificationsLink />
       </View>
       <Credits />
       {__DEV__ && (

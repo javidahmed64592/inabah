@@ -28,6 +28,7 @@ describe("settings", () => {
         highLatitudeRule: "automatic",
         adjustments: {},
       },
+      prayerNotifications: [],
       hijriShift: 0,
       earlierFasts: 0,
       practicePrayer: "fajr",

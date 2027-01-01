@@ -4,6 +4,7 @@ import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { useCallback, useEffect, useState } from "react";
 
+import { PrayerNotifications } from "@/components/prayer-notifications";
 import { SettingsProvider } from "@/storage/settings-provider";
 import { StorageProvider } from "@/storage/storage-provider";
 import { colors } from "@/theme/colors";
@@ -81,6 +82,10 @@ function Navigation() {
           options={{ title: "Times and Hijri dates" }}
         />
         <Stack.Screen name="fasting" options={{ title: "Fasts to make up" }} />
+        <Stack.Screen
+          name="notifications"
+          options={{ title: "Prayer notifications" }}
+        />
         <Stack.Screen name="location" options={{ title: "Location" }} />
         <Stack.Screen
           name="practice"
@@ -107,6 +112,7 @@ function Navigation() {
           options={{ title: "Prayer figure" }}
         />
       </Stack>
+      <PrayerNotifications />
     </ThemeProvider>
   );
 }

@@ -8,6 +8,7 @@ import { FastPicker } from "@/components/fast-picker";
 import { FastWeek } from "@/components/fast-week";
 import { FastingLink } from "@/components/fasting-link";
 import { MosqueFinder } from "@/components/mosque-finder";
+import { NotificationsLink } from "@/components/notifications-link";
 import { PrayerTimesDay } from "@/components/prayer-times-day";
 import { PrayerTimesMonth } from "@/components/prayer-times-month";
 import { PrayerTimesTable } from "@/components/prayer-times-table";
@@ -297,6 +298,7 @@ export function PrayerTimesViews({ location, settings, hijriShift }: Props) {
         Ramadan is shaded.
       </Text>
       <CalculationLink />
+      <NotificationsLink />
       {datesWithTimes.some((shown) => {
         const times = calculatePrayerTimes(location, shown, settings);
         return timeNames.some((name) => times[name] == null);
