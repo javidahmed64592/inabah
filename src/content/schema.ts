@@ -138,31 +138,57 @@ export const positions = [
 ] as const;
 export type Position = (typeof positions)[number];
 
-/** One step of a prayer. */
-export const prayerStepSchema = z.strictObject({
+/** One step of a part of a prayer. */
+export const partStepSchema = z.strictObject({
   id: idSchema,
-  /** The rakah this step is in, from 1, or `closing` after the last one. */
-  rakah: z.union([z.int().min(1), z.literal("closing")]),
   position: z.enum(positions),
   title: z.string().trim().min(1),
   instruction: reviewedTextSchema,
   lines: z.array(lineUseSchema),
 });
-export type PrayerStep = z.infer<typeof prayerStepSchema>;
+export type PartStep = z.infer<typeof partStepSchema>;
 
-/** A prayer, as an ordered list of steps. */
+/**
+ * Steps that prayers share, such as bowing and prostrating. Each is written
+ * once, however many rakahs and prayers it is in.
+ */
+export const prayerPartSchema = z.strictObject({
+  id: idSchema,
+  /** Where the way of praying comes from. */
+  source: sourceSchema,
+  steps: z.array(partStepSchema).min(1),
+});
+export type PrayerPart = z.infer<typeof prayerPartSchema>;
+
+/** A part of a prayer, and the rakah it is in. */
+export const partUseSchema = z.strictObject({
+  part: idSchema,
+  /** From 1, or `closing` after the last rakah. */
+  rakah: z.union([z.int().min(1), z.literal("closing")]),
+});
+export type PartUse = z.infer<typeof partUseSchema>;
+
+/** A prayer, as an ordered list of parts. */
 export const prayerSchema = z.strictObject({
   id: idSchema,
   title: z.string().trim().min(1),
-  /** Where the way of praying comes from. */
+  /** Where its number of rakahs comes from. */
   source: sourceSchema,
-  steps: z.array(prayerStepSchema).min(1),
+  parts: z.array(partUseSchema).min(1),
 });
-export type Prayer = z.infer<typeof prayerSchema>;
+export type PrayerOutline = z.infer<typeof prayerSchema>;
+
+/** A step in its place in a prayer. */
+export type PrayerStep = PartStep & Pick<PartUse, "rakah">;
+
+/** A prayer with its parts put together; see `prayerSteps()`. */
+export type Prayer = Omit<PrayerOutline, "parts"> & { steps: PrayerStep[] };
 
 /** A file of one school's prayers. */
 export const prayersFileSchema = z.strictObject({
   school: z.enum(schools),
+  /** What the prayers are put together from. */
+  parts: z.array(prayerPartSchema),
   prayers: z.array(prayerSchema),
 });
 export type PrayersFile = z.infer<typeof prayersFileSchema>;

@@ -2,18 +2,21 @@ import { Stack, useIsFocused, useRouter } from "expo-router";
 import { Pressable, ScrollView, StyleSheet, Text } from "react-native";
 
 import { PrayerPractice } from "@/components/prayer-practice";
+import { PrayerPicker } from "@/components/prayer-picker";
 import { Body } from "@/components/screen";
 import { useKnownLines } from "@/components/use-known-lines";
-import { findPrayer } from "@/content/prayers";
+import { findPrayers } from "@/content/prayers";
 import { useSettings } from "@/storage/settings-provider";
 import { useColors } from "@/theme/use-colors";
 
-/** The two-rakah prayer of the chosen school of law, to practise. */
+/** The five daily prayers of the chosen school of law, to practise. */
 export default function PracticeScreen() {
   const isFocused = useIsFocused();
   const { settings, changeSetting } = useSettings();
   const { known } = useKnownLines();
-  const prayer = findPrayer(settings.school, "two-rakah");
+  const prayers = findPrayers(settings.school);
+  const prayer =
+    prayers.find(({ id }) => id === settings.practicePrayer) ?? prayers[0];
   if (prayer == null) {
     return (
       <ScrollView contentContainerStyle={styles.none}>
@@ -28,6 +31,17 @@ export default function PracticeScreen() {
       {known != null && (
         <PrayerPractice
           prayer={prayer}
+          picker={
+            <PrayerPicker
+              prayers={prayers}
+              selected={prayer.id}
+              onSelect={(id) => {
+                // The place was in the last prayer.
+                changeSetting("practiceStep", null).catch(() => {});
+                changeSetting("practicePrayer", id).catch(() => {});
+              }}
+            />
+          }
           initialStep={settings.practiceStep}
           pace={settings.practicePace}
           help={settings.practiceHelp}

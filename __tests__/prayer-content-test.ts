@@ -5,10 +5,11 @@
 import { readFileSync } from "node:fs";
 
 import { contentFiles } from "@/content";
-import type { GuidesFile, Line, PrayersFile } from "@/content/schema";
+import { findPrayers, rakahCount } from "@/content/prayers";
+import type { GuidesFile, Line, PrayerStep } from "@/content/schema";
 
 const lines = contentFiles.lines["lines.json"] as Line[];
-const { prayers } = contentFiles.prayers["prayers/hanafi.json"] as PrayersFile;
+const prayers = findPrayers("hanafi");
 const { guides } = contentFiles.guides["guides/hanafi.json"] as GuidesFile;
 
 const byId = (id: string) => lines.find((line) => line.id === id)!;
@@ -116,7 +117,7 @@ test("the other words of the prayer name their hadith, link and grading", () => 
   }
 });
 
-describe("the two-rakah prayer", () => {
+describe("the prayers", () => {
   // A line, how many times it is said, and when.
   type Use = [line: string, repeat?: number, cue?: string];
   const once = (ids: string[]): Use[] => ids.map((id) => [id]);
@@ -144,7 +145,21 @@ describe("the two-rakah prayer", () => {
   const tashahhud = [1, 2, 3, 4].map((n) => `tashahhud-${n}`);
   const blessings = [1, 2, 3, 4, 5, 3].map((n) => `blessings-${n}`);
 
-  const expected: [number | "closing", string, string, Use[]][] = [
+  type Step = [PrayerStep["rakah"], string, string, Use[]];
+  const bowAndProstrate = (rakah: number): Step[] => [
+    [rakah, "Bow", "bowing", bow],
+    [rakah, "Stand up from bowing", "standing", rise],
+    [rakah, "First prostration", "prostrating", prostrate],
+    [rakah, "Sit between prostrations", "sitting", sit],
+    [rakah, "Second prostration", "prostrating", prostrate],
+  ];
+  const standAndRecite = (rakah: number): Step => [
+    rakah,
+    "Stand and recite Al-Fatihah",
+    "standing-hands-folded",
+    [["takbir", 1, "as you stand up"], ...quietFatihah],
+  ];
+  const firstTwo: Step[] = [
     [
       1,
       "Begin the prayer",
@@ -167,28 +182,29 @@ describe("the two-rakah prayer", () => {
       "standing-hands-folded",
       once(["quran-1-1", ...kawthar]),
     ],
-    [1, "Bow", "bowing", bow],
-    [1, "Stand up from bowing", "standing", rise],
-    [1, "First prostration", "prostrating", prostrate],
-    [1, "Sit between prostrations", "sitting", sit],
-    [1, "Second prostration", "prostrating", prostrate],
-    [
-      2,
-      "Stand and recite Al-Fatihah",
-      "standing-hands-folded",
-      [["takbir", 1, "as you stand up"], ...quietFatihah],
-    ],
+    ...bowAndProstrate(1),
+    standAndRecite(2),
     [
       2,
       "Recite a short surah",
       "standing-hands-folded",
       once(["quran-1-1", ...ikhlas]),
     ],
-    [2, "Bow", "bowing", bow],
-    [2, "Stand up from bowing", "standing", rise],
-    [2, "First prostration", "prostrating", prostrate],
-    [2, "Sit between prostrations", "sitting", sit],
-    [2, "Second prostration", "prostrating", prostrate],
+    ...bowAndProstrate(2),
+  ];
+  // Only in prayers of three or four rakahs: the tashahhud without the
+  // blessings, then rakahs with Al-Fatihah and no surah.
+  const firstSitting: Step = [
+    2,
+    "Sit for the first tashahhud",
+    "sitting",
+    [["takbir", 1, "as you sit up"], ...once(tashahhud)],
+  ];
+  const laterRakah = (rakah: number): Step[] => [
+    standAndRecite(rakah),
+    ...bowAndProstrate(rakah),
+  ];
+  const closing: Step[] = [
     [
       "closing",
       "Sit for the tashahhud",
@@ -201,42 +217,84 @@ describe("the two-rakah prayer", () => {
     ["closing", "Salam to the left", "sitting-head-left", once(["salam"])],
   ];
 
-  const steps = prayers.find((prayer) => prayer.id === "two-rakah")!.steps;
+  const four = [
+    ...firstTwo,
+    firstSitting,
+    ...laterRakah(3),
+    ...laterRakah(4),
+    ...closing,
+  ];
+  const expected: [id: string, rakahs: number, steps: Step[]][] = [
+    ["fajr", 2, [...firstTwo, ...closing]],
+    ["dhuhr", 4, four],
+    ["asr", 4, four],
+    ["maghrib", 3, [...firstTwo, firstSitting, ...laterRakah(3), ...closing]],
+    ["isha", 4, four],
+  ];
 
-  test("has the 21 steps in order, with their positions, lines and repeats", () => {
-    expect(
-      steps.map((step) => [
-        step.rakah,
-        step.title,
-        step.position,
-        step.lines.map(({ line, repeat = 1, cue }) => [
-          line,
-          repeat,
-          cue?.text,
-        ]),
-      ]),
-    ).toEqual(
-      expected.map(([rakah, title, position, uses]) => [
-        rakah,
-        title,
-        position,
-        uses.map(([line, repeat = 1, cue]) => [line, repeat, cue]),
-      ]),
-    );
+  test("are the five daily prayers, in order", () => {
+    expect(prayers.map(({ id }) => id)).toEqual(expected.map(([id]) => id));
   });
+
+  test.each(expected)(
+    "%s has %i rakahs, with every step in order",
+    (id, rakahs, expectedSteps) => {
+      const prayer = prayers.find((item) => item.id === id)!;
+
+      expect(rakahCount(prayer)).toBe(rakahs);
+      expect(
+        prayer.steps.map((step) => [
+          step.rakah,
+          step.title,
+          step.position,
+          step.lines.map(({ line, repeat = 1, cue }) => [
+            line,
+            repeat,
+            cue?.text,
+          ]),
+        ]),
+      ).toEqual(
+        expectedSteps.map(([rakah, title, position, uses]) => [
+          rakah,
+          title,
+          position,
+          uses.map(([line, repeat = 1, cue]) => [line, repeat, cue]),
+        ]),
+      );
+      // One sitting for the tashahhud at the end, and one after the second
+      // rakah of a longer prayer.
+      const sittings = prayer.steps.filter((step) =>
+        step.lines.some(({ line }) => line === "tashahhud-1"),
+      );
+      expect(sittings.map((step) => step.rakah)).toEqual(
+        rakahs > 2 ? [2, "closing"] : ["closing"],
+      );
+      expect(new Set(prayer.steps.map((step) => step.id)).size).toBe(
+        prayer.steps.length,
+      );
+    },
+  );
+
+  // Isha has every part there is.
+  const { steps } = prayers.find((prayer) => prayer.id === "isha")!;
 
   test("names a Hanafi source for each Hanafi detail", () => {
     const step = (id: string) => steps.find((s) => s.id === id)!;
     const texts = [
-      ...["rakah-1-opening", "rakah-1-fatihah", "dua"].map(
-        (id) => step(id).instruction,
-      ),
+      ...[
+        "rakah-1-opening",
+        "rakah-1-fatihah",
+        "rakah-2-tashahhud",
+        "rakah-3-fatihah",
+        "rakah-4-fatihah",
+        "dua",
+      ].map((id) => step(id).instruction),
       ...steps
         .flatMap((s) => s.lines.map(({ cue }) => cue))
         .filter((cue) => cue?.text === "quietly"),
     ];
 
-    expect(texts).toHaveLength(9);
+    expect(texts).toHaveLength(16);
     for (const text of texts) {
       expect(text?.source?.type).toBe("scholarly");
     }

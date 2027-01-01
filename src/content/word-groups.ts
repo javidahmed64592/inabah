@@ -1,4 +1,4 @@
-import { findPrayer } from "./prayers";
+import { findPrayers } from "./prayers";
 import type { School } from "./schools";
 
 export type WordGroup = {
@@ -29,11 +29,11 @@ const groups: WordGroup[] = [
   { title: "Salam", lines: ["salam"] },
 ];
 
-/** The words of a school's two-rakah prayer, each line once, in groups. */
+/** The words of a school's prayers, each line once, in groups. */
 export function wordGroups(school: School): WordGroup[] {
   const said = new Set(
-    findPrayer(school, "two-rakah")?.steps.flatMap((step) =>
-      step.lines.map(({ line }) => line),
+    findPrayers(school).flatMap(({ steps }) =>
+      steps.flatMap((step) => step.lines.map(({ line }) => line)),
     ),
   );
   return groups

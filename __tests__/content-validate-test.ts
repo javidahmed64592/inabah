@@ -25,10 +25,9 @@ function line(id: string): Line {
 function prayers(): PrayersFile {
   return {
     school: "hanafi",
-    prayers: [
+    parts: [
       {
-        id: "two-rakah",
-        title: "Two rakahs",
+        id: "standing-part",
         source: {
           type: "scholarly",
           name: "A book of fiqh",
@@ -38,7 +37,6 @@ function prayers(): PrayersFile {
         steps: [
           {
             id: "opening",
-            rakah: 1,
             position: "standing",
             title: "Opening",
             instruction: draft("(instruction)"),
@@ -46,12 +44,27 @@ function prayers(): PrayersFile {
           },
           {
             id: "bowing",
-            rakah: 1,
             position: "bowing",
             title: "Bowing",
             instruction: draft("(instruction)"),
             lines: [{ line: "second", repeat: 3 }],
           },
+        ],
+      },
+    ],
+    prayers: [
+      {
+        id: "fajr",
+        title: "Fajr",
+        source: {
+          type: "scholarly",
+          name: "A book of fiqh",
+          url: "https://example.org/fiqh",
+          reference: "Chapter 1",
+        },
+        parts: [
+          { part: "standing-part", rakah: 1 },
+          { part: "standing-part", rakah: 2 },
         ],
       },
     ],
@@ -200,10 +213,10 @@ describe("validateContent", () => {
       const files = content();
       (
         files.prayers["prayers/hanafi.json"] as Loose
-      ).prayers[0].steps[1].lines[0].line = "third";
+      ).parts[0].steps[1].lines[0].line = "third";
 
       expect(validateContent(files)).toEqual([
-        'prayers/hanafi.json prayers[0].steps[1].lines[0].line: unknown line "third"',
+        'prayers/hanafi.json parts[0].steps[1].lines[0].line: unknown line "third"',
       ]);
     });
 
@@ -264,17 +277,17 @@ describe("validateContent", () => {
       file.prayers.push({ ...file.prayers[0] });
 
       expect(validateContent(files)).toEqual([
-        'prayers/hanafi.json prayers[1].id: duplicate id "two-rakah", also at prayers/hanafi.json prayers[0].id',
+        'prayers/hanafi.json prayers[1].id: duplicate id "fajr", also at prayers/hanafi.json prayers[0].id',
       ]);
     });
 
-    test("of a step in the same prayer", () => {
+    test("of a step in the same part", () => {
       const files = content();
       const file = files.prayers["prayers/hanafi.json"] as PrayersFile;
-      file.prayers[0].steps[1].id = "opening";
+      file.parts[0].steps[1].id = "opening";
 
       expect(validateContent(files)).toEqual([
-        'prayers/hanafi.json prayers[0].steps[1].id: duplicate id "opening", also at prayers/hanafi.json prayers[0].steps[0].id',
+        'prayers/hanafi.json parts[0].steps[1].id: duplicate id "opening", also at prayers/hanafi.json parts[0].steps[0].id',
       ]);
     });
 
@@ -321,11 +334,11 @@ describe("validateContent", () => {
 
     test("that is missing", () => {
       const files = content();
-      delete (files.prayers["prayers/hanafi.json"] as Loose).prayers[0].steps[0]
+      delete (files.prayers["prayers/hanafi.json"] as Loose).parts[0].steps[0]
         .instruction.status;
 
       expect(validateContent(files)).toEqual([
-        "prayers/hanafi.json prayers[0].steps[0].instruction.status: missing",
+        "prayers/hanafi.json parts[0].steps[0].instruction.status: missing",
       ]);
     });
 
@@ -396,11 +409,11 @@ describe("validateContent", () => {
     ]);
   });
 
-  test("a prayer step can be in the closing, and a guide step can have a count", () => {
+  test("a part can be in the closing, and a guide step can have a count", () => {
     const files = content();
     (
       files.prayers["prayers/hanafi.json"] as PrayersFile
-    ).prayers[0].steps[1].rakah = "closing";
+    ).prayers[0].parts[1].rakah = "closing";
     const step = (files.guides["guides/hanafi.json"] as GuidesFile).guides[0]
       .steps[0];
     step.times = 3;
@@ -414,18 +427,64 @@ describe("validateContent", () => {
     ]);
   });
 
-  test("a step's rakah, position and repeat count", () => {
+  test("a part's rakah, and a step's position and repeat count", () => {
     const files = content();
-    const step = (files.prayers["prayers/hanafi.json"] as Loose).prayers[0]
-      .steps[0];
-    step.rakah = 0;
-    step.position = "lying";
-    step.lines[0].repeat = 1.5;
+    const file = files.prayers["prayers/hanafi.json"] as Loose;
+    file.prayers[0].parts[0].rakah = 0;
+    file.parts[0].steps[0].position = "lying";
+    file.parts[0].steps[0].lines[0].repeat = 1.5;
 
     expect(validateContent(files)).toEqual([
-      expect.stringMatching(/steps\[0\]\.rakah: /),
-      expect.stringMatching(/steps\[0\]\.position: /),
-      expect.stringMatching(/steps\[0\]\.lines\[0\]\.repeat: /),
+      expect.stringMatching(/ parts\[0\]\.steps\[0\]\.position: /),
+      expect.stringMatching(/ parts\[0\]\.steps\[0\]\.lines\[0\]\.repeat: /),
+      expect.stringMatching(/ prayers\[0\]\.parts\[0\]\.rakah: /),
     ]);
+  });
+
+  describe("the parts of a prayer", () => {
+    const withFile = (change: (file: PrayersFile) => void) => {
+      const files = content();
+      change(files.prayers["prayers/hanafi.json"] as PrayersFile);
+      return validateContent(files);
+    };
+
+    test("one that doesn't exist", () => {
+      expect(
+        withFile((file) => {
+          file.prayers[0].parts[1].part = "missing";
+        }),
+      ).toEqual([
+        'prayers/hanafi.json prayers[0].parts[1].part: unknown part "missing"',
+      ]);
+    });
+
+    test("one that no prayer uses", () => {
+      expect(
+        withFile((file) => {
+          file.parts.push({ ...file.parts[0], id: "spare" });
+        }),
+      ).toEqual(['prayers/hanafi.json parts[1].id: no prayer uses "spare"']);
+    });
+
+    test("two with the same id", () => {
+      expect(
+        withFile((file) => {
+          file.parts.push(file.parts[0]);
+        }),
+      ).toEqual([
+        'prayers/hanafi.json parts[1].id: duplicate id "standing-part", also at prayers/hanafi.json parts[0].id',
+      ]);
+    });
+
+    test("one used twice in the same rakah", () => {
+      const problems = withFile((file) => {
+        file.prayers[0].parts[1].rakah = 1;
+      });
+
+      expect(problems).toHaveLength(2);
+      expect(problems[0]).toBe(
+        'prayers/hanafi.json prayers[0].parts[1]: duplicate id "rakah-1-opening", also at prayers/hanafi.json prayers[0].parts[0]',
+      );
+    });
   });
 });

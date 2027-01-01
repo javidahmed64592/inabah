@@ -30,6 +30,7 @@ describe("settings", () => {
       },
       hijriShift: 0,
       earlierFasts: 0,
+      practicePrayer: "fajr",
       practiceStep: null,
       practicePace: "slow",
       practiceHelp: "all",

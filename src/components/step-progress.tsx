@@ -26,23 +26,27 @@ export function StepProgress({ steps, current, onSelect }: Props) {
         const isCurrent =
           current >= part.start && current < part.start + part.steps.length;
         return (
-          <View key={part.start} style={{ flex: part.steps.length }}>
+          <View
+            key={part.start}
+            style={[styles.part, { flexGrow: part.steps.length }]}
+          >
             <Pressable
               accessibilityRole="button"
               accessibilityLabel={`Go to the start: ${name}`}
               onPress={() => onSelect(part.start)}
               style={styles.name}
             >
-              {/* The rakah is also written in full size above the title, so
-                  this can stop growing before it no longer fits. */}
+              {/* A word to a line, so that five parts fit side by side. The
+                  rakah is also written in full size above the title, so this
+                  can stop growing before it no longer fits. */}
               <Text
-                maxFontSizeMultiplier={1.3}
+                maxFontSizeMultiplier={1.2}
                 style={[
                   styles.nameText,
                   { color: isCurrent ? colors.primary : colors.textMuted },
                 ]}
               >
-                {name}
+                {name.replace(" ", "\n")}
               </Text>
             </Pressable>
             <View style={styles.segments}>
@@ -82,15 +86,21 @@ export function StepProgress({ steps, current, onSelect }: Props) {
 }
 
 const styles = StyleSheet.create({
-  // Lined up at the bottom, so the segments are level when a name wraps.
+  // Lined up at the bottom, so the segments are level under one-word names.
   bar: {
     alignItems: "flex-end",
     flexDirection: "row",
-    gap: 10,
+    gap: 8,
+  },
+  // As wide as its name, and then wider for each step.
+  part: {
+    flexBasis: "auto",
+    flexShrink: 1,
   },
   name: {
     justifyContent: "flex-end",
     minHeight: 32,
+    paddingTop: 6,
   },
   // The same weight whether current or not, so nothing moves.
   nameText: {
