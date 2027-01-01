@@ -316,6 +316,13 @@ Tests can't show that the compass points the right way, so check it on a phone, 
 5. Hold the phone near a magnet or something large made of metal: a warning should appear under the dial with how to recalibrate. Move away and follow it: the warning should go. Some phones don't report a poor reading, so if it never appears, note the phone's model.
 6. Refuse the location permission: the turn from north should still be there. With the largest font size, no text should be cut off.
 
+## Mosque Finder
+
+Tests check the link for each platform, but not that a maps app opens it, so check that on a phone:
+
+1. Open **Prayer Times** and tap **Find a mosque nearby**: the maps app should open with mosques near you. Go back: Inabah should be as you left it.
+2. On Android, turn off every maps app in the phone's settings and tap it again: the note under the button should say what to do, and nothing under it should move. Turn them back on afterwards.
+
 ## CI
 
 `.github/workflows/ci.yml` runs on every pull request and on pushes to `main`. It installs the dependencies with `npm ci`, then runs the type check, lint, format check, content check and tests as separate steps, so a failed run shows which one failed.
