@@ -31,6 +31,7 @@ type Row = {
   covers: object[];
   reviewed: object[];
   sameWordsAs?: number;
+  title?: string;
   instruction?: string;
   text?: string;
 };
@@ -119,7 +120,7 @@ describe("buildChecklist", () => {
     ]);
   });
 
-  test("makes a rakah repeated in another prayer one row", () => {
+  test("makes each rakah repeated in another prayer one row, in one table", () => {
     const step = {
       position: "bowing",
       title: "Bow",
@@ -141,11 +142,15 @@ describe("buildChecklist", () => {
     });
 
     expect(sections).toHaveLength(1);
-    const [, first, second] = (sections as Section[])[0].parts;
-    for (const { rows } of [first, second]) {
-      expect(rows).toHaveLength(1);
-      expect(rows[0].instruction).toBe("The same as One, rakah 1.");
-      expect(rows[0].covers).toHaveLength(2);
+    const { parts } = (sections as Section[])[0];
+    expect(parts).toHaveLength(2);
+    expect(parts[1].rows.map(({ title }) => title)).toEqual([
+      "Two, rakah 1",
+      "Two, rakah 2",
+    ]);
+    for (const row of parts[1].rows) {
+      expect(row.instruction).toBe("The same as One, rakah 1.");
+      expect(row.covers).toHaveLength(2);
     }
   });
 
