@@ -140,9 +140,21 @@ The certificate should show your name, not `CN=Android Debug`.
 
 The development build and the release APK have the same application ID but different keys, so one has to be uninstalled before the other can be installed on the same phone.
 
+### Learn to Pray and Public Releases
+
+Learn to Pray, with the wudu guide, hasn't been reviewed yet, so a public release leaves it out and opens on Prayer Times instead. Development builds and `npm run build:apk` still have it. To build what the public gets:
+
+```sh
+npm run build:release
+```
+
+It sets `EXPO_PUBLIC_LEAVE_OUT_LEARN_TO_PRAY=1`, and `scripts/learn-to-pray.js` lists the files that are left out. `metro.config.js` hides those files from the bundler, so neither the screens nor their content are inside the APK, and the build fails if any other code needs them. `npm run check:release-bundle` checks this in a few seconds without an Android build, and CI runs it. Code that shows or links to Learn to Pray asks `hasLearnToPray` in `src/release.ts`. A new screen or content file that belongs to it goes in the list.
+
+Once Learn to Pray is reviewed, take the variable out of the `build:release` and `check:` scripts in `package.json`, and it's in the next release.
+
 ### Draft Content and Public Releases
 
-A public release can't contain religious content still marked `draft`. `npm run build:apk` makes a **test build** (it passes `-PinabahTestBuild` to Gradle), which may contain drafts and shows "Draft, not yet reviewed" on each of them. Any other release build, such as `./gradlew assembleRelease` or `./gradlew bundleRelease` for Google Play, is a **public release**: before it builds anything, it runs `scripts/check-release-content.js`, and fails with a list of every draft text if there is one:
+A public release can't contain religious content still marked `draft`. `npm run build:apk` makes a **test build** (it passes `-PinabahTestBuild` to Gradle), which may contain drafts and shows "Draft, not yet reviewed" on each of them. Any other release build, such as `npm run build:release`, or `./gradlew bundleRelease` for Google Play, is a **public release**: before it builds anything, it runs `scripts/check-release-content.js`, and fails with a list of every draft text if there is one:
 
 ```
 A public release can't contain content still marked draft. 3 texts are not reviewed yet:
@@ -150,7 +162,37 @@ A public release can't contain content still marked draft. 3 texts are not revie
   ...
 ```
 
-The config plugin `plugins/with-release-content-check.js` adds this check to the Android build. Run it on its own with `npm run check:release-content`. Content in `src/content/samples/` isn't checked, because only development builds load it.
+The config plugin `plugins/with-release-content-check.js` adds this check to the Android build. Run it on its own with `npm run check:release-content`. Content that the build leaves out isn't checked. Content in `src/content/samples/` isn't checked, because only development builds load it.
+
+### Releasing on GitHub
+
+The **Release** workflow (`.github/workflows/release.yml`) builds the public APK on GitHub, signed with the upload key, and attaches it to a **draft** release. Only people who can edit the repository see a draft; nothing is public until someone presses **Publish release**. It runs only when started by hand, and only from `main`.
+
+Set it up once:
+
+1. Make the upload key, if you haven't yet, and back it up (see [Release APK](#release-apk)). Use the same key on GitHub as on your computer: Android refuses an update signed with another one.
+2. On GitHub, open **Settings → Environments → New environment** and name it `release`. Under **Deployment branches and tags**, choose **Selected branches and tags** and add `main`, so that no other branch can use the key.
+3. Add the key and its passwords to that environment as secrets. On the computer that has the key, with the [GitHub CLI](https://cli.github.com) signed in, run these in the repository's folder. The last three ask for the value, so it doesn't stay in the shell's history:
+
+   ```sh
+   base64 -w0 ~/.keystores/inabah-upload.jks | gh secret set INABAH_UPLOAD_KEYSTORE_BASE64 --env release
+   gh secret set INABAH_UPLOAD_KEY_ALIAS --env release        # inabah-upload
+   gh secret set INABAH_UPLOAD_STORE_PASSWORD --env release
+   gh secret set INABAH_UPLOAD_KEY_PASSWORD --env release     # the same password
+   ```
+
+   GitHub never shows a secret again, so this isn't a backup of the key.
+
+To release a version:
+
+1. Raise `version` in `app.json` and `package.json` (the same in both, such as `0.2.0`), run `npm install` to update the lock file, and merge that. `plugins/with-android-version-code.js` works out Android's version code from it, so a later version always installs over an earlier one.
+2. On GitHub, open **Actions → Release → Run workflow**. It runs every check, builds the APK and stops if a secret is missing, the version is already released, any content is a draft, or the APK isn't signed with the upload key. Running it again replaces the draft.
+3. Open the draft in **Releases**, download the APK and try it on a phone. The development build and a test build signed with another key have to be uninstalled first, which **deletes what was saved in them**: fasts, ticks and settings.
+4. Write the notes, then press **Publish release**. GitHub adds the tag, such as `v0.2.0`, at that moment.
+
+The APK is for ARM processors, which nearly all Android phones have; an emulator on a PC usually needs the one from `npm run build:release`.
+
+Before publishing, check Google's rules for [developer verification](https://developer.android.com/blog/posts/android-developer-verification-rolling-out-to-all-developers-on-play-console-and-android-developer-console). Since 30 September 2026, Android in Brazil, Indonesia, Singapore and Thailand puts extra steps in front of apps from developers Google hasn't verified, even outside Google Play, and Google plans this everywhere from 2027.
 
 ## Testing, Linting and Formatting
 
@@ -180,6 +222,9 @@ npm run test:watch
 
 # Check the content files (also part of npm test)
 npm run validate:content
+
+# Check that the public release can be bundled without Learn to Pray
+npm run check:release-bundle
 ```
 
 Prettier uses its default style (`.prettierrc`); editors that format with Prettier pick it up from there.
@@ -325,16 +370,19 @@ Tests check the link for each platform, but not that a maps app opens it, so che
 
 ## CI
 
-`.github/workflows/ci.yml` runs on every pull request and on pushes to `main`. It installs the dependencies with `npm ci`, then runs the type check, lint, format check, content check and tests as separate steps, so a failed run shows which one failed.
+`.github/workflows/ci.yml` runs on every pull request and on pushes to `main`. It installs the dependencies with `npm ci`, then runs the type check, lint, format check, content check, tests and a bundle of the public release as separate steps, so a failed run shows which one failed.
+
+`.github/workflows/release.yml` runs the same checks, then builds a release; see [Releasing on GitHub](#releasing-on-github).
 
 ## Project Layout
 
 ```
 inabah/
-├── .github/workflows/  # CI: type check, lint, format check and tests
+├── .github/workflows/  # CI, and the release build
 ├── __tests__/          # Tests (*-test.tsx)
 ├── app.json            # App name, version, identifiers, icons and Expo plugins
 ├── assets/images/      # App icon, notification icon and splash image
+├── metro.config.js     # The bundler's settings: leaves Learn to Pray out of public releases
 ├── plugins/            # Expo config plugins, which change the generated native projects
 ├── scripts/            # Node scripts, such as the check for draft content in public releases
 ├── docs/               # This guide
