@@ -119,6 +119,36 @@ describe("buildChecklist", () => {
     ]);
   });
 
+  test("makes a rakah repeated in another prayer one row", () => {
+    const step = {
+      position: "bowing",
+      title: "Bow",
+      instruction: draft("(instruction)"),
+      lines: [{ line: "first" }],
+    };
+    const steps = (rakah: number) => [
+      { ...step, id: `a-${rakah}`, rakah },
+      { ...step, id: `b-${rakah}`, rakah, title: "Rise" },
+    ];
+    const { sections } = buildChecklist({
+      lines: [{ id: "first", source, ...drafts }],
+      prayers: [
+        { id: "one", title: "One", source, steps: steps(1) },
+        { id: "two", title: "Two", source, steps: [...steps(1), ...steps(2)] },
+      ],
+      guides: [],
+      questions: "",
+    });
+
+    expect(sections).toHaveLength(1);
+    const [, first, second] = (sections as Section[])[0].parts;
+    for (const { rows } of [first, second]) {
+      expect(rows).toHaveLength(1);
+      expect(rows[0].instruction).toBe("The same as One, rakah 1.");
+      expect(rows[0].covers).toHaveLength(2);
+    }
+  });
+
   test("leaves out reviewed texts from what a row covers", () => {
     const [, first] = rowsOf(
       build({ ...drafts, arabic: reviewed("(Arabic)") }, 1),

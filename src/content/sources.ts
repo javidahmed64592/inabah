@@ -79,18 +79,33 @@ export function sourcesAndReview(
   }
 
   const instructions: ReviewedText[] = [];
+  // The parts of the prayers, not the whole prayers, so that a text used in
+  // several rakahs is counted once.
   const items = [
-    ...prayerFiles.flatMap((file) => file.prayers),
-    ...guideFiles.flatMap((file) => file.guides),
+    ...prayerFiles.flatMap(({ parts, prayers }) =>
+      parts.map(({ id, source, steps }) => ({
+        titles: prayers
+          .filter((prayer) => prayer.parts.some(({ part }) => part === id))
+          .map((prayer) => prayer.title),
+        source,
+        steps,
+      })),
+    ),
+    ...guideFiles
+      .flatMap((file) => file.guides)
+      .map(({ title, source, steps }) => ({ titles: [title], source, steps })),
   ];
-  for (const { title, source, steps } of items) {
+  for (const { title, source } of prayerFiles.flatMap((f) => f.prayers)) {
     add(source, [title]);
+  }
+  for (const { titles, source, steps } of items) {
+    add(source, titles);
     for (const step of steps) {
       const uses: LineUse[] = step.lines;
       const texts = [step.instruction, ...uses.flatMap(({ cue }) => cue ?? [])];
       for (const text of texts) {
         instructions.push(text);
-        if (text.source != null) add(text.source, [title]);
+        if (text.source != null) add(text.source, titles);
       }
     }
   }

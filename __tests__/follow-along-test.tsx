@@ -20,7 +20,7 @@ jest.mock("expo-keep-awake", () => ({
   deactivateKeepAwake: jest.fn(async () => {}),
 }));
 
-const prayer = findPrayer("hanafi", "two-rakah")!;
+const prayer = findPrayer("hanafi", "fajr")!;
 const { steps } = prayer;
 
 const lineOf = (length: number) =>

@@ -82,8 +82,8 @@ describe("the drawings", () => {
 
   test("every position named in the content files has a drawing", () => {
     for (const file of Object.values(contentFiles.prayers)) {
-      for (const prayer of prayersFileSchema.parse(file).prayers) {
-        for (const step of prayer.steps) {
+      for (const part of prayersFileSchema.parse(file).parts) {
+        for (const step of part.steps) {
           expect(joints).toHaveProperty([step.position]);
         }
       }

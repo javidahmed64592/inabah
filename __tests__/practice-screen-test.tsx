@@ -22,7 +22,8 @@ beforeEach(async () => {
   await migrate(mockDb);
 });
 
-const { steps } = findPrayer("hanafi", "two-rakah")!;
+const fajr = findPrayer("hanafi", "fajr")!;
+const { steps } = fajr;
 const last = steps.length - 1;
 
 const open = () => renderRouter("./src/app", { initialUrl: "/practice" });
@@ -30,7 +31,7 @@ const button = (name: string | RegExp) => screen.getByRole("button", { name });
 const tap = (name: string | RegExp) => fireEvent.press(button(name));
 
 /** Checks the screen shows this step, all of it, and marks it on the bar. */
-function expectStep(index: number) {
+function expectStep(index: number, steps = fajr.steps) {
   const step = steps[index];
   expect(
     screen.getByText(
@@ -107,6 +108,72 @@ describe("the practice screen", () => {
       await tap(`Go to the start: ${name}`);
       expectStep(steps.findIndex((step) => step.id === id));
     }
+  });
+
+  test("another prayer can be chosen, starts at the beginning, and is kept", async () => {
+    const dhuhr = findPrayer("hanafi", "dhuhr")!;
+    const first = await open();
+    expect(screen.getByRole("radio", { name: "Fajr, 2 rakahs" })).toBeChecked();
+    await tap(/^Step 21,/);
+
+    await fireEvent.press(
+      screen.getByRole("radio", { name: "Dhuhr, 4 rakahs" }),
+    );
+
+    expect(
+      screen.getByRole("radio", { name: "Dhuhr, 4 rakahs" }),
+    ).toBeChecked();
+    expect(
+      screen.getByRole("radio", { name: "Fajr, 2 rakahs" }),
+    ).not.toBeChecked();
+    expectStep(0, dhuhr.steps);
+    for (const [name, id] of [
+      ["Third rakah", "rakah-3-fatihah"],
+      ["Fourth rakah", "rakah-4-fatihah"],
+      ["Closing", "tashahhud"],
+    ]) {
+      await tap(`Go to the start: ${name}`);
+      expectStep(
+        dhuhr.steps.findIndex((step) => step.id === id),
+        dhuhr.steps,
+      );
+    }
+
+    // From the end of a long prayer to a shorter one.
+    await tap(new RegExp(`^Step ${dhuhr.steps.length},`));
+    await fireEvent.press(
+      screen.getByRole("radio", { name: "Maghrib, 3 rakahs" }),
+    );
+    const maghrib = findPrayer("hanafi", "maghrib")!;
+    expectStep(0, maghrib.steps);
+    await tap("Next");
+    await first.unmount();
+
+    await open();
+
+    expect(
+      screen.getByRole("radio", { name: "Maghrib, 3 rakahs" }),
+    ).toBeChecked();
+    expectStep(1, maghrib.steps);
+  });
+
+  test("choosing another prayer stops playing", async () => {
+    await open();
+    await tap("Play");
+
+    await fireEvent.press(screen.getByRole("radio", { name: /^Asr/ }));
+
+    expect(button("Play")).toBeOnTheScreen();
+    expect(screen.queryByTestId("marked-line")).toBeNull();
+  });
+
+  test("shows the first prayer if the saved one no longer exists", async () => {
+    await setSetting(mockDb, "practicePrayer", "no-such-prayer");
+
+    await open();
+
+    expect(screen.getByRole("radio", { name: /^Fajr/ })).toBeChecked();
+    expectStep(0);
   });
 
   test("shows when to say a line and how many times", async () => {

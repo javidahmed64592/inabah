@@ -30,6 +30,8 @@ export type Settings = {
   hijriShift: HijriShift;
   /** How many fasts there were to make up before any were recorded here. */
   earlierFasts: number;
+  /** The id of the prayer to practise. */
+  practicePrayer: string;
   /** The id of the step last shown when practising the prayer. */
   practiceStep: string | null;
   /** How fast the prayer's follow-along goes. */
@@ -51,6 +53,7 @@ export const defaultSettings: Settings = {
   prayerNotifications: [],
   hijriShift: 0,
   earlierFasts: 0,
+  practicePrayer: "fajr",
   practiceStep: null,
   practicePace: "slow",
   practiceHelp: "all",
@@ -72,7 +75,9 @@ const checks: Record<SettingKey, (value: unknown) => boolean> = {
     Number.isInteger(value) &&
     Number(value) >= 0 &&
     Number(value) <= MAX_EARLIER_FASTS,
-  // The practice screen starts from the beginning if there is no such step.
+  // The practice screen shows the first prayer if there is no such prayer.
+  practicePrayer: (value) => typeof value === "string",
+  // It starts from the beginning if there is no such step.
   practiceStep: (value) => value === null || typeof value === "string",
   practicePace: isOneOf(paces),
   practiceHelp: isOneOf(helpLevels),

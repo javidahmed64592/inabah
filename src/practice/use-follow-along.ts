@@ -21,9 +21,17 @@ type State = Place & {
   following: boolean;
 };
 
+const beginning: State = {
+  step: 0,
+  line: 0,
+  repeat: 0,
+  playing: false,
+  following: false,
+};
+
 type Options = {
   steps: PrayerStep[];
-  /** The step to start at, from 0. */
+  /** The step to start at, from 0. Other steps given later start at the first. */
   initialStep: number;
   pace: Pace;
   /** Whether the screen is showing; if not, playing waits until it is. */
@@ -46,13 +54,18 @@ export function useFollowAlong({
   onStepChange,
   speaker = timedSpeaker,
 }: Options) {
-  const [state, setState] = useState<State>({
+  const [shownSteps, setShownSteps] = useState(steps);
+  const [lastState, setState] = useState<State>({
+    ...beginning,
     step: initialStep,
-    line: 0,
-    repeat: 0,
-    playing: false,
-    following: false,
   });
+  // Another prayer starts from its beginning. The last prayer's place isn't
+  // used even once, since this one may be shorter.
+  const state = steps === shownSteps ? lastState : beginning;
+  if (steps !== shownSteps) {
+    setShownSteps(steps);
+    setState(beginning);
+  }
   const { step, line, repeat, playing } = state;
   const running = playing && isFocused;
 

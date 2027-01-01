@@ -10,7 +10,7 @@ export default function LearnToPrayScreen() {
       <GuideLink
         href="/practice"
         title="Practise the prayer"
-        description="Two rakahs, step by step: the positions and the words."
+        description="The five daily prayers, step by step: the positions and the words."
       />
       <GuideLink
         href="/words"
