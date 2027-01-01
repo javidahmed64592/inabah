@@ -185,7 +185,7 @@ function buildChecklist({ lines, prayers, guides, questions }) {
             row(
               {
                 type: "step",
-                title: "Every step",
+                title,
                 instruction: `The same as ${earlierRakah}.`,
                 when: "",
               },
@@ -222,6 +222,21 @@ function buildChecklist({ lines, prayers, guides, questions }) {
     return parts;
   };
 
+  /** Puts whole rakahs that come again, one after another, in one table. */
+  const joinRepeats = (parts) => {
+    const joined = [];
+    for (const part of parts) {
+      if (part.isRepeat && joined.at(-1)?.isRepeat) {
+        joined.at(-1).rows.push(...part.rows);
+      } else if (part.isRepeat) {
+        joined.push({ ...part, title: "The same as earlier parts" });
+      } else {
+        joined.push(part);
+      }
+    }
+    return joined;
+  };
+
   const asked = parseQuestions(questions);
   const take = (title) => {
     const index = asked.findIndex((section) => section.title === title);
@@ -239,7 +254,7 @@ function buildChecklist({ lines, prayers, guides, questions }) {
   if (prayers.length > 0) {
     sections.push({
       title: "The daily prayers",
-      parts: prayers.flatMap(prayerParts),
+      parts: joinRepeats(prayers.flatMap(prayerParts)),
       blocks: numbered(take("Prayer")),
     });
   }
